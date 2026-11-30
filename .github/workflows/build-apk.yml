@@ -39,11 +39,29 @@ jobs:
           python3 -m pip install pillow
           python3 make-icons.py
 
-      - name: Sync web files
-        run: npx cap sync android
+      - name: Use fixed signing key
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
 
       - name: Build APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x android/gradlew
+          if [ -f google-services.json ]; then
+            echo "google-services.json found: building WITH Google sign-in"
+            npm install @capacitor-firebase/authentication@^6 firebase
+            cp google-services.json android/app/google-services.json
+            npx cap sync android
+            if (cd android && ./gradlew assembleDebug); then
+              echo "Built with Google sign-in"
+              exit 0
+            fi
+            echo "Google sign-in build failed. Building without it (email login only)."
+            npm uninstall @capacitor-firebase/authentication firebase
+            rm -f android/app/google-services.json
+          fi
+          npx cap sync android
+          cd android && ./gradlew assembleDebug
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Pocketly.apk
