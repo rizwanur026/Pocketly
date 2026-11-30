@@ -168,7 +168,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .login>*{position:relative}
 .mark{width:84px;height:84px;border-radius:26px;background:rgba(184,147,90,.14);border:1px solid var(--hero-edge);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
 .login h1{font-size:44px;margin:0 0 8px}
-.login p{margin:0 0 40px;color:var(--hero-sub);font-size:15px;max-width:260px}
+.login p{margin:0 0 30px;color:var(--hero-sub);font-size:15px;max-width:260px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;background:#fff;color:#1f2937;border:0;border-radius:16px;padding:15px;font-size:15.5px;font-weight:600;cursor:pointer;border:1px solid rgba(80,60,25,.12);box-shadow:0 12px 28px rgba(80,60,25,.16)}
 .gbtn:active{transform:scale(.98)}
 .gbtn[disabled]{opacity:.7}
@@ -190,6 +190,13 @@ input:focus,select:focus{border-color:var(--accent)}
 .vbadge.ok{background:rgba(47,158,110,.12);color:var(--ok)}
 .vbadge.new{background:rgba(184,147,90,.2);color:var(--accent-text);font-weight:600}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.lform{width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px}
+.lform input{background:rgba(255,255,255,.75);color:#241e15;border-color:rgba(80,60,25,.14);text-align:left}
+:root[data-theme="dark"] .lform input{background:rgba(255,255,255,.08);color:var(--text)}
+.gbtn.ink{background:var(--ink);color:var(--ink-fg);border:0;box-shadow:var(--ink-shadow)}
+.llinks{display:flex;justify-content:space-between;margin-top:2px}
+.llinks button{background:none;border:0;color:var(--hero-sub);font-size:13px;cursor:pointer;padding:6px 2px;text-decoration:underline}
+.lor{margin:18px 0;font-size:12px;color:var(--hero-sub);letter-spacing:.14em;text-transform:uppercase}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slide{from{transform:translateY(100%)}to{transform:none}}
@@ -203,8 +210,15 @@ input:focus,select:focus{border-color:var(--accent)}
   <h1>Welcome</h1>
   <p>Your money, beautifully simple. Synced on every phone.</p>
   <button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="gTxt">Continue with Google</span></button>
+  <div class="lor" id="lor">or</div>
+  <div class="lform" id="lform">
+    <input id="lEmail" type="email" inputmode="email" placeholder="Your Gmail address" autocomplete="email" autocapitalize="off">
+    <input id="lPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+    <button class="gbtn ink" id="eBtn" type="button"><span id="eTxt">Sign in</span></button>
+    <div class="llinks"><button id="eSwitch" type="button">Create account</button><button id="eForgot" type="button">Forgot password?</button></div>
+  </div>
   <div class="lerr" id="lerr"></div>
-  <div class="lfoot">Your data is saved to your Google account and works offline too.</div>
+  <div class="lfoot">Your data is saved to your account and works offline too.</div>
 </div>
 
 <div id="app">
@@ -403,7 +417,7 @@ input:focus,select:focus{border-color:var(--accent)}
 (function(){
 "use strict";
 var CFG=window.FIREBASE_CONFIG||{};
-var CFG_OK=!!(CFG.apiKey&&CFG.apiKey.indexOf("PASTE")!==0&&CFG.projectId&&CFG.projectId.indexOf("PASTE")!==0)&&!isNative();
+var CFG_OK=!!(CFG.apiKey&&CFG.apiKey.indexOf("PASTE")!==0&&CFG.projectId&&CFG.projectId.indexOf("PASTE")!==0)&&true;
 var START="2026-12",START_DATE="2026-12-01";
 function now0(){var n=new Date(),st=new Date(2026,11,1);return n<st?st:n}
 var CATS=["Food","Transport","Books","Mobile","Rent","Fun","Health","Other"];
@@ -521,13 +535,37 @@ function setStatus(){
   else{t="All changes synced";c="ok"}
   $("syncTxt").textContent=t;$("syncDot").className="dot "+c;
 }
-window.addEventListener("online",function(){setStatus();flush()});
+window.addEventListener("online",function(){setStatus();if(CFG_OK&&!sdkReady)initCloud();flush()});
 window.addEventListener("offline",setStatus);
 
 /* ---------- login ---------- */
 function isNative(){try{if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())return true}catch(e){}return location.hostname==="localhost"&&/Android/.test(navigator.userAgent)}
-function showLogin(msg){$("login").classList.remove("hide");$("lerr").textContent=msg||"";$("gBtn").disabled=false;$("gTxt").textContent="Continue with Google"}
+function showLogin(msg){$("login").classList.remove("hide");$("lerr").textContent=msg||"";$("gBtn").disabled=false;$("gTxt").textContent="Continue with Google";$("eBtn").disabled=false;$("lPass").value="";setMode("in")}
 function hideLogin(){$("login").classList.add("hide")}
+var eMode="in";
+function setMode(m){eMode=m;$("eTxt").textContent=m==="in"?"Sign in":"Create account";$("eSwitch").textContent=m==="in"?"Create account":"I have an account";$("lPass").setAttribute("autocomplete",m==="in"?"current-password":"new-password");$("lerr").textContent=""}
+function emailError(e){
+  var c=e&&e.code||"";$("eBtn").disabled=false;$("eTxt").textContent=eMode==="in"?"Sign in":"Create account";
+  var m={"auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"No account with this email. Tap Create account.","auth/invalid-email":"That email address doesn't look right.","auth/email-already-in-use":"This email already has an account. Tap I have an account.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"No internet connection. Connect once to sign in.","auth/operation-not-allowed":"Email sign-in isn't enabled in Firebase yet.","auth/too-many-requests":"Too many tries. Wait a minute and try again.","auth/missing-password":"Enter your password."};
+  $("lerr").textContent=m[c]||"Sign-in failed. Please try again.";
+}
+function emailVal(){var v=$("lEmail").value.trim();return v}
+$("eSwitch").onclick=function(){setMode(eMode==="in"?"up":"in")};
+$("eBtn").onclick=function(){
+  var em=emailVal(),pw=$("lPass").value;
+  if(!/^\S+@\S+\.\S+$/.test(em)){$("lerr").textContent="Enter your email address.";return}
+  if(!pw){$("lerr").textContent="Enter your password.";return}
+  if(!navigator.onLine){$("lerr").textContent="You're offline. Connect once to sign in.";return}
+  if(!sdkReady){$("lerr").textContent="Still loading. Check your connection and try again.";return}
+  $("eBtn").disabled=true;$("eTxt").textContent=eMode==="in"?"Signing in…":"Creating…";$("lerr").textContent="";
+  (eMode==="in"?auth.signInWithEmailAndPassword(em,pw):auth.createUserWithEmailAndPassword(em,pw)).catch(emailError);
+};
+$("eForgot").onclick=function(){
+  var em=emailVal();
+  if(!/^\S+@\S+\.\S+$/.test(em)){$("lerr").textContent="Type your email above first.";return}
+  if(!sdkReady||!navigator.onLine){$("lerr").textContent="Connect to the internet first.";return}
+  auth.sendPasswordResetEmail(em).then(function(){$("lerr").textContent="Reset link sent. Check your email."}).catch(emailError);
+};
 function loginError(e){
   var c=e&&e.code||"";$("gBtn").disabled=false;$("gTxt").textContent="Continue with Google";
   if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"){$("lerr").textContent="";return}
@@ -535,8 +573,33 @@ function loginError(e){
     c==="auth/network-request-failed"?"No internet connection. Connect once to sign in.":
     c==="auth/operation-not-allowed"?"Google sign-in isn't enabled in Firebase yet.":"Sign-in failed. Please try again.";
 }
+var faP=null;
+function faCall(method,opts){
+  var C=window.Capacitor;
+  if(C&&C.Plugins&&C.Plugins.FirebaseAuthentication&&C.Plugins.FirebaseAuthentication[method])return C.Plugins.FirebaseAuthentication[method](opts);
+  if(C&&C.registerPlugin){faP=faP||C.registerPlugin("FirebaseAuthentication");return faP[method](opts)}
+  if(C&&C.nativePromise)return C.nativePromise("FirebaseAuthentication",method,opts);
+  return Promise.reject(new Error("not implemented"));
+}
+function nativeGoogle(){
+  if(!sdkReady){$("lerr").textContent="Still loading. Check your connection and try again.";return}
+  $("gBtn").disabled=true;$("gTxt").textContent="Signing in…";$("lerr").textContent="";
+  faCall("signInWithGoogle",{skipNativeAuth:true}).then(function(r){
+    var id=r&&r.credential&&r.credential.idToken;
+    if(!id)throw new Error("no token");
+    return auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(id));
+  }).catch(function(e){
+    $("gBtn").disabled=false;$("gTxt").textContent="Continue with Google";
+    var m=String(e&&(e.message||e.code)||"");
+    if(/cancel/i.test(m)){$("lerr").textContent="";return}
+    $("lerr").textContent=/not implemented|unimplemented|not available/i.test(m)?"Google sign-in isn't set up in this APK. Use email below.":"Google sign-in failed. Use email below or try again.";
+  });
+}
 $("gBtn").onclick=function(){
-  if(isNative()){$("lerr").textContent="Google sign-in doesn't work inside an APK. Open the website in Chrome and use Install app.";return}
+  if(isNative()){
+    if(!navigator.onLine){$("lerr").textContent="You're offline. Connect once to sign in.";return}
+    nativeGoogle();return;
+  }
   if(!navigator.onLine){$("lerr").textContent="You're offline. Connect once to sign in.";return}
   if(!sdkReady){$("lerr").textContent="Still loading. Check your connection and try again.";return}
   $("gBtn").disabled=true;$("gTxt").textContent="Signing in…";$("lerr").textContent="";
@@ -568,7 +631,9 @@ $("signOut").onclick=function(){
   if(auth)auth.signOut().catch(function(){});
   showLogin("");
 };
+var initing=false;
 function initCloud(){
+  if(initing||sdkReady)return;initing=true;
   var base="https://www.gstatic.com/firebasejs/10.12.2/";
   loadScript(base+"firebase-app-compat.js")
   .then(function(){return Promise.all([loadScript(base+"firebase-auth-compat.js"),loadScript(base+"firebase-firestore-compat.js")])})
@@ -577,6 +642,7 @@ function initCloud(){
     auth.getRedirectResult().catch(loginError);
     auth.onAuthStateChanged(function(u){if(u)enter(u);else leave()});
   }).catch(function(){
+    initing=false;
     if(!uid)showLogin(navigator.onLine?"Couldn't reach Google. Please try again.":"You're offline. Connect once to sign in.");
     setStatus();
   });
@@ -769,7 +835,7 @@ function renderAccount(){
     else av.textContent=(user.name||user.email||"K").charAt(0).toUpperCase();
     $("signOut").classList.remove("hide");
   }else{
-    $("aName").textContent="Local mode";$("aMail").textContent=isNative()?"Gmail sync works in the Chrome app":"Gmail sync is off";av.textContent="K";
+    $("aName").textContent="Local mode";$("aMail").textContent="Gmail sync is off";av.textContent="K";
     $("signOut").classList.add("hide");
   }
 }
@@ -857,7 +923,7 @@ $("bgSave").onclick=function(){saveBudget("bgInput",false)};
 /* ---------- boot ---------- */
 paintIcons();applyTheme();$("fDate").min=START_DATE;$("sDate").min=START_DATE;
 /* ---------- in-app updates ---------- */
-var APP_VERSION="2.2.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="2.4.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 if(isNative()){badge("APK","");$("chkUpd").classList.add("hide");$("verTxt").textContent="Version "+APP_VERSION+" · new versions come as a new APK"}
 function badge(t,c){$("verBadge").textContent=t;$("verBadge").className="vbadge "+(c||"")}
