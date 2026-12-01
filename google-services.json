@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "150775230849-2lrg6cofmfav14s9u10q3g5fd15v6cv1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pocketly.app",
+            "certificate_hash": "1ac2f1686b1c150baa02a2f27a36175918274fee"
+          }
+        },
+        {
           "client_id": "150775230849-0221oa59gh7musnp0v421rhsv9kgtm01.apps.googleusercontent.com",
           "client_type": 3
         }
