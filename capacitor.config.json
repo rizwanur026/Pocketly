@@ -1,11 +1,5 @@
 {
   "appId": "com.pocketly.app",
   "appName": "Pocketly",
-  "webDir": "www",
-  "plugins": {
-    "FirebaseAuthentication": {
-      "skipNativeAuth": true,
-      "providers": ["google.com"]
-    }
-  }
+  "webDir": "www"
 }
