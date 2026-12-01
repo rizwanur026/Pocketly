@@ -47,21 +47,46 @@ jobs:
       - name: Build APK
         run: |
           chmod +x android/gradlew
-          if [ -f google-services.json ]; then
-            echo "google-services.json found: building WITH Google sign-in"
-            npm install @capacitor-firebase/authentication@^6 firebase
+          export BUILD_NUM="$GITHUB_RUN_NUMBER"
+          cfg() { printf "window.UPDATE_REPO='%s';window.APP_BUILD=%s;window.NATIVE_GOOGLE=%s;window.NATIVE_NOTIF=%s;\n" "$GITHUB_REPOSITORY" "$GITHUB_RUN_NUMBER" "$1" "$2" > www/update-config.js; }
+          build() { (cd android && ./gradlew assembleDebug); }
+          setplugins() { node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));if(process.argv[1]==='google'){c.plugins={FirebaseAuthentication:{skipNativeAuth:true,providers:['google.com']}}}else{delete c.plugins};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))" "$1"; }
+
+          python3 make-native.py add
+
+          if [ -f enable-google-signin.txt ] && [ -f google-services.json ]; then
+            echo "Trying build with Google sign-in and reminders"
+            cfg true true
+            npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
+            setplugins google
             cp google-services.json android/app/google-services.json
             npx cap sync android
-            if (cd android && ./gradlew assembleDebug); then
-              echo "Built with Google sign-in"
-              exit 0
-            fi
-            echo "Google sign-in build failed. Building without it (email login only)."
+            build && exit 0
+            echo "Google build failed. Trying without it."
             npm uninstall @capacitor-firebase/authentication firebase
+            setplugins none
             rm -f android/app/google-services.json
+          else
+            npm install @capacitor/local-notifications@^6 || true
           fi
+
+          if [ -d node_modules/@capacitor/local-notifications ]; then
+            echo "Trying build with reminders"
+            cfg false true
+            npx cap sync android
+            build && exit 0
+            echo "Reminders build failed. Trying without it."
+            npm uninstall @capacitor/local-notifications
+          fi
+
+          cfg false false
           npx cap sync android
-          cd android && ./gradlew assembleDebug
+          build && exit 0
+
+          echo "Updater build failed. Building the basic app."
+          python3 make-native.py remove
+          npx cap sync android
+          build
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Pocketly.apk
