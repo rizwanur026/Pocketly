@@ -41,8 +41,23 @@ jobs:
 
       - name: Use fixed signing key
         run: |
+          set -e
           mkdir -p ~/.android
           cp debug.keystore ~/.android/debug.keystore
+          SHA=$(keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep 'SHA256:' | head -1 | sed 's/.*SHA256: *//')
+          echo "Keystore SHA-256: $SHA"
+          echo "KS_SHA256=$SHA" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import os, re
+          p = "android/app/build.gradle"
+          s = open(p).read()
+          ks = os.path.join(os.environ["GITHUB_WORKSPACE"], "debug.keystore")
+          blk = ('android {\n    signingConfigs {\n        debug {\n            storeFile file("%s")\n'
+                 '            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }\n' % ks)
+          assert re.search(r"^android \{\n", s, re.M), "android block not found"
+          s = re.sub(r"^android \{\n", lambda m: blk, s, count=1, flags=re.M)
+          open(p, "w").write(s)
+          PY
 
       - name: Build APK
         run: |
@@ -91,6 +106,19 @@ jobs:
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Pocketly.apk
 
+      - name: Check signing key
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          OUT=$($APKSIGNER verify --print-certs Pocketly.apk)
+          echo "$OUT" | grep -i "SHA-256"
+          GOT=$(echo "$OUT" | grep -i 'certificate SHA-256 digest' | head -1 | sed 's/.*: *//' | tr 'A-F' 'a-f')
+          WANT=$(echo "$KS_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::APK is signed with a different key ($GOT). Phones would refuse to update. Not publishing."
+            exit 1
+          fi
+          echo "Signing key OK: $GOT"
+
       - name: Upload APK file
         uses: actions/upload-artifact@v4
         with:
@@ -103,3 +131,48 @@ jobs:
           tag_name: apk-${{ github.run_number }}
           name: Pocketly APK ${{ github.run_number }}
           files: Pocketly.apk
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Pocketly-apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write test script
+        run: |
+          cat > smoke.sh <<'SH'
+          adb install -r Pocketly.apk
+          adb logcat -c
+          adb shell monkey -p com.pocketly.app -c android.intent.category.LAUNCHER 1
+          sleep 25
+          adb logcat -d > logcat.txt
+          adb exec-out screencap -p > screen.png
+          echo "=== PROCESS CHECK ==="
+          adb shell pidof com.pocketly.app && echo "APP IS RUNNING" || echo "APP IS NOT RUNNING (crashed)"
+          echo "=== CRASH LOG ==="
+          grep -n -A30 "FATAL EXCEPTION" logcat.txt | head -120 || true
+          echo "=== CAPACITOR / CHROMIUM ERRORS ==="
+          grep -n -i "Capacitor.*\(error\|exception\)\|Console.*Error\|UnsatisfiedLink\|ClassNotFound\|Resources\$NotFound\|InflateException" logcat.txt | head -40 || true
+          exit 0
+          SH
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: bash smoke.sh
+      - name: Save test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test
+          path: |
+            logcat.txt
+            screen.png
