@@ -268,6 +268,23 @@ nav .tab.on::after{content:"";position:absolute;bottom:-3px;width:5px;height:5px
 
 .ev .ci{width:36px;height:36px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center}
 .btn.alt+.btn.alt{margin-top:8px}
+.login{background:#eaf0f8;color:var(--text);padding:20px;overflow:auto}
+:root[data-theme="dark"] .login{background:#060b13}
+.login::before,.login::after{display:none}
+.lcard{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:36px 22px 24px;box-shadow:0 24px 60px rgba(15,42,74,.16);text-align:center;position:relative}
+.lcard::before{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(184,147,90,.8),transparent)}
+.login h1{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--text);margin:0}
+.login p{margin:10px auto 28px;color:var(--muted);font-size:15.5px;max-width:none}
+.gbtn{max-width:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:17px;font-size:17px;font-weight:700;box-shadow:none}
+.gbtn.ink{background:var(--ink);color:#fff;border:0;box-shadow:var(--ink-shadow),inset 0 1px 0 rgba(232,211,168,.45)}
+.lform{max-width:none}
+.lform input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15.5px}
+.lor{display:flex;align-items:center;gap:12px;margin:22px 0;letter-spacing:0}
+.lor::before,.lor::after{content:"";flex:1;height:1px;background:var(--line)}
+.lor span{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.lerr{color:var(--danger);max-width:none;margin-top:12px}
+.lfoot{color:var(--muted);max-width:none;margin-top:22px}
+.llinks button{color:var(--accent-text)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slide{from{transform:translateY(100%)}to{transform:none}}
@@ -277,11 +294,11 @@ nav .tab.on::after{content:"";position:absolute;bottom:-3px;width:5px;height:5px
 </head>
 <body>
 
-<div class="login hide" id="login">
-  <h1>Welcome</h1>
-  <p>Your money, beautifully simple. Synced on every phone.</p>
+<div class="login hide" id="login"><div class="lcard">
+  <h1>Log In</h1>
+  <p>Access your budget and calendar securely.</p>
   <button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="gTxt">Continue with Google</span></button>
-  <div class="lor" id="lor">or</div>
+  <div class="lor" id="lor"><span>OR</span></div>
   <div class="lform" id="lform">
     <input id="lEmail" type="email" inputmode="email" placeholder="Your Gmail address" autocomplete="email" autocapitalize="off">
     <input id="lPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
@@ -290,7 +307,7 @@ nav .tab.on::after{content:"";position:absolute;bottom:-3px;width:5px;height:5px
   </div>
   <div class="lerr" id="lerr"></div>
   <div class="lfoot">Your data is saved to your account and works offline too.</div>
-</div>
+</div></div>
 
 <div id="app">
   <header id="mainHeader" class="hide">
@@ -1358,7 +1375,7 @@ function inAppReminders(){
 setInterval(inAppReminders,60000);setTimeout(inAppReminders,2500);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){inAppReminders();renderCal()}});
 
-var APP_VERSION="2.6.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="2.6.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative()){badge("Up to date","ok");$("verTxt").textContent="Version "+APP_VERSION+(APK.build?" · build "+APK.build:"")}
