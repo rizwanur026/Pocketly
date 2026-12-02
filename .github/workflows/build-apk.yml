@@ -132,6 +132,22 @@ jobs:
           name: Pocketly APK ${{ github.run_number }}
           files: Pocketly.apk
 
+      - name: Build Google variant for crash test
+        continue-on-error: true
+        run: |
+          set -x
+          [ -f google-services.json ] || { echo "no google-services.json"; exit 1; }
+          cp Pocketly.apk Pocketly-main.apk
+          export BUILD_NUM="$GITHUB_RUN_NUMBER"
+          python3 make-native.py add
+          npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={FirebaseAuthentication:{skipNativeAuth:true,providers:['google.com']}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))"
+          cp google-services.json android/app/google-services.json
+          printf "window.UPDATE_REPO='%s';window.APP_BUILD=%s;window.NATIVE_GOOGLE=true;window.NATIVE_NOTIF=true;\n" "$GITHUB_REPOSITORY" "$GITHUB_RUN_NUMBER" > www/update-config.js
+          npx cap sync android
+          (cd android && ./gradlew assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk Pocketly-google.apk
+
       - name: Build plain variant for crash test
         continue-on-error: true
         run: |
@@ -152,6 +168,7 @@ jobs:
           name: test-apks
           path: |
             Pocketly-main.apk
+            Pocketly-google.apk
             Pocketly-plain.apk
 
   smoke:
@@ -172,7 +189,7 @@ jobs:
         run: |
           cat > smoke.sh <<'SH'
           : > summary.txt
-          for V in main plain; do
+          for V in main google plain; do
             F="Pocketly-$V.apk"
             [ -f "$F" ] || { echo "== $V: file missing" >> summary.txt; continue; }
             adb uninstall com.pocketly.app >/dev/null 2>&1
@@ -210,6 +227,8 @@ jobs:
           files: |
             summary.txt
             logcat-main.txt
+            logcat-google.txt
             logcat-plain.txt
             screen-main.png
+            screen-google.png
             screen-plain.png
