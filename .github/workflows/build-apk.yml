@@ -69,7 +69,7 @@ jobs:
 
           python3 make-native.py add
 
-          if [ -f enable-google-signin.txt ] && [ -f google-services.json ]; then
+          if [ -f enable-google-signin.txt ] && grep -qi yes enable-google-signin.txt && [ -f google-services.json ]; then
             echo "Trying build with Google sign-in and reminders"
             cfg true true
             npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
@@ -132,14 +132,37 @@ jobs:
           name: Pocketly APK ${{ github.run_number }}
           files: Pocketly.apk
 
+      - name: Build plain variant for crash test
+        continue-on-error: true
+        run: |
+          set -x
+          cp Pocketly.apk Pocketly-main.apk
+          python3 make-native.py remove
+          npm uninstall @capacitor-firebase/authentication firebase @capacitor/local-notifications || true
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));delete c.plugins;fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))"
+          rm -f android/app/google-services.json
+          printf "window.UPDATE_REPO='%s';window.APP_BUILD=%s;window.NATIVE_GOOGLE=false;window.NATIVE_NOTIF=false;\n" "$GITHUB_REPOSITORY" "$GITHUB_RUN_NUMBER" > www/update-config.js
+          npx cap sync android
+          (cd android && ./gradlew assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk Pocketly-plain.apk
+
+      - name: Upload test APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-apks
+          path: |
+            Pocketly-main.apk
+            Pocketly-plain.apk
+
   smoke:
     needs: build
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: Pocketly-apk
+          name: test-apks
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -148,18 +171,25 @@ jobs:
       - name: Write test script
         run: |
           cat > smoke.sh <<'SH'
-          adb install -r Pocketly.apk
-          adb logcat -c
-          adb shell monkey -p com.pocketly.app -c android.intent.category.LAUNCHER 1
-          sleep 25
-          adb logcat -d > logcat.txt
-          adb exec-out screencap -p > screen.png
-          echo "=== PROCESS CHECK ==="
-          adb shell pidof com.pocketly.app && echo "APP IS RUNNING" || echo "APP IS NOT RUNNING (crashed)"
-          echo "=== CRASH LOG ==="
-          grep -n -A30 "FATAL EXCEPTION" logcat.txt | head -120 || true
-          echo "=== CAPACITOR / CHROMIUM ERRORS ==="
-          grep -n -i "Capacitor.*\(error\|exception\)\|Console.*Error\|UnsatisfiedLink\|ClassNotFound\|Resources\$NotFound\|InflateException" logcat.txt | head -40 || true
+          : > summary.txt
+          for V in main plain; do
+            F="Pocketly-$V.apk"
+            [ -f "$F" ] || { echo "== $V: file missing" >> summary.txt; continue; }
+            adb uninstall com.pocketly.app >/dev/null 2>&1
+            echo "== $V: install" >> summary.txt
+            adb install -r "$F" >> summary.txt 2>&1
+            adb logcat -c
+            adb shell monkey -p com.pocketly.app -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+            sleep 25
+            adb logcat -d > "logcat-$V.txt"
+            adb exec-out screencap -p > "screen-$V.png"
+            if adb shell pidof com.pocketly.app >/dev/null 2>&1 && [ -n "$(adb shell pidof com.pocketly.app)" ]; then echo "== $V: APP IS RUNNING" >> summary.txt; else echo "== $V: APP IS NOT RUNNING (crashed)" >> summary.txt; fi
+            echo "-- $V fatal log --" >> summary.txt
+            grep -n -A30 "FATAL EXCEPTION" "logcat-$V.txt" | head -90 >> summary.txt
+            echo "-- $V capacitor/chromium errors --" >> summary.txt
+            grep -n -i "Capacitor.*\(error\|exception\)\|Console.*Error\|UnsatisfiedLink\|ClassNotFound\|NotFoundException\|InflateException\|Process .* has died\|Force finishing" "logcat-$V.txt" | head -40 >> summary.txt
+          done
+          cat summary.txt
           exit 0
           SH
       - uses: reactivecircus/android-emulator-runner@v2
@@ -168,11 +198,18 @@ jobs:
           arch: x86_64
           target: google_apis
           script: bash smoke.sh
-      - name: Save test output
+      - name: Publish test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: softprops/action-gh-release@v2
         with:
-          name: smoke-test
-          path: |
-            logcat.txt
-            screen.png
+          tag_name: diag
+          name: Crash test report (not an app update)
+          body: "Automatic crash test of build ${{ github.run_number }}. Not an app release."
+          prerelease: true
+          make_latest: false
+          files: |
+            summary.txt
+            logcat-main.txt
+            logcat-plain.txt
+            screen-main.png
+            screen-plain.png
