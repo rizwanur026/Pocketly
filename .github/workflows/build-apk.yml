@@ -67,6 +67,8 @@ jobs:
           build() { (cd android && ./gradlew assembleDebug); }
           setplugins() { node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));if(process.argv[1]==='google'){c.plugins={FirebaseAuthentication:{skipNativeAuth:true,providers:['google.com']}}}else{delete c.plugins};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))" "$1"; }
 
+          addgms() { grep -q "play-services-auth" android/app/build.gradle || sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.gms:play-services-auth:21.2.0"/' android/app/build.gradle; }
+
           python3 make-native.py add
 
           if [ -f enable-google-signin.txt ] && grep -qi yes enable-google-signin.txt && [ -f google-services.json ]; then
@@ -75,6 +77,7 @@ jobs:
             npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
             setplugins google
             cp google-services.json android/app/google-services.json
+            addgms
             npx cap sync android
             build && exit 0
             echo "Google build failed. Trying without it."
@@ -143,6 +146,7 @@ jobs:
           npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.plugins={FirebaseAuthentication:{skipNativeAuth:true,providers:['google.com']}};fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))"
           cp google-services.json android/app/google-services.json
+          grep -q "play-services-auth" android/app/build.gradle || sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.gms:play-services-auth:21.2.0"/' android/app/build.gradle
           printf "window.UPDATE_REPO='%s';window.APP_BUILD=%s;window.NATIVE_GOOGLE=true;window.NATIVE_NOTIF=true;\n" "$GITHUB_REPOSITORY" "$GITHUB_RUN_NUMBER" > www/update-config.js
           npx cap sync android
           (cd android && ./gradlew assembleDebug)
