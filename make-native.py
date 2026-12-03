@@ -2,9 +2,12 @@
 #   python3 make-native.py add      -> adds the in-app updater (download + install) and sets the app version
 #   python3 make-native.py remove   -> puts the plain Capacitor MainActivity back (used if the build fails)
 import glob
+import math
 import os
 import re
+import struct
 import sys
+import wave
 
 APP_ID = "com.pocketly.app"
 JAVA_DIR = os.path.join("android", "app", "src", "main", "java", *APP_ID.split("."))
@@ -165,6 +168,29 @@ FILE_PATHS = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 
 
+def make_alarm_wav(path):
+    """A loud ~5 second alarm tone (alternating two notes), used by the Alarms notification channel."""
+    rate = 22050
+    frames = bytearray()
+    def tone(freq, secs, vol=0.9):
+        n = int(rate * secs)
+        for i in range(n):
+            env = min(1.0, i / 200.0, (n - i) / 200.0)
+            v = math.sin(2 * math.pi * freq * i / rate)
+            v = 1.0 if v > 0 else -1.0 if vol > 0 else 0
+            frames.extend(struct.pack("<h", int(v * vol * env * 20000)))
+    def gap(secs):
+        frames.extend(b"\x00\x00" * int(rate * secs))
+    for _ in range(6):
+        tone(880, 0.18); gap(0.05); tone(1320, 0.18); gap(0.05); tone(880, 0.18); gap(0.22)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(bytes(frames))
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -180,11 +206,12 @@ def add():
     write(os.path.join(JAVA_DIR, "UpdaterPlugin.java"), PLUGIN)
     write(main_activity_path(), MAIN_WITH)
     write(os.path.join(RES, "xml", "file_paths.xml"), FILE_PATHS)
+    make_alarm_wav(os.path.join(RES, "raw", "alarm.wav"))
 
     with open(MANIFEST, encoding="utf-8") as f:
         m = f.read()
     changed = False
-    for name in ("REQUEST_INSTALL_PACKAGES", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "USE_EXACT_ALARM"):
+    for name in ("REQUEST_INSTALL_PACKAGES", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "USE_EXACT_ALARM", "SCHEDULE_EXACT_ALARM", "VIBRATE", "WAKE_LOCK"):
         if name not in m:
             m = m.replace("</manifest>", '    <uses-permission android:name="android.permission.' + name + '" />\n</manifest>')
             changed = True
@@ -196,7 +223,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.6.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "2.8.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
