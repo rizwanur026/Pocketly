@@ -71,7 +71,7 @@ jobs:
 
           python3 make-native.py add
 
-          if [ -f enable-google-signin.txt ] && grep -qi yes enable-google-signin.txt && [ -f google-services.json ]; then
+          if [ -f google-services.json ]; then
             echo "Trying build with Google sign-in and reminders"
             cfg true true
             npm install @capacitor-firebase/authentication@^6 firebase @capacitor/local-notifications@^6
