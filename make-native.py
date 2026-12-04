@@ -213,6 +213,8 @@ public class UpdaterPlugin extends Plugin {
 MAIN_WITH = '''package com.pocketly.app;
 
 import android.os.Bundle;
+import android.webkit.ValueCallback;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -220,6 +222,28 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(UpdaterPlugin.class);
         super.onCreate(savedInstanceState);
+        final BridgeActivity self = this;
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                final OnBackPressedCallback me = this;
+                if (getBridge() == null || getBridge().getWebView() == null) {
+                    me.setEnabled(false);
+                    self.getOnBackPressedDispatcher().onBackPressed();
+                    return;
+                }
+                getBridge().getWebView().evaluateJavascript("(window.__pkBack?window.__pkBack():false)", new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String v) {
+                        if (!"true".equals(v)) {
+                            me.setEnabled(false);
+                            self.getOnBackPressedDispatcher().onBackPressed();
+                            me.setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
     }
 }
 '''

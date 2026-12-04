@@ -2024,14 +2024,27 @@ $("hubSet").onclick=function(){show("settings")};
     }
     shown=n;
   }).observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
-  window.addEventListener("popstate",function(){
-    if(skip){skip=false;return}
-    var o=openSheets();if(!o.length){depth=0;return}
-    depth=Math.max(0,depth-1);byBack=true;
+  function closeTop(){
+    var o=openSheets();if(!o.length)return false;
     var t=o[o.length-1];
     if(t.id==="tSheetBg")closeTask();else if(t.id==="eSheetBg")closeEvent();else t.classList.remove("show");
     if(t.id==="fcSheetBg")fcPaint();
+    return true;
+  }
+  window.addEventListener("popstate",function(){
+    if(skip){skip=false;return}
+    if(!openSheets().length){depth=0;return}
+    depth=Math.max(0,depth-1);byBack=true;closeTop();
   });
+  /* called by the Android back button */
+  window.__pkBack=function(){
+    if(!$("alarmBg").classList.contains("hide")){stopAlarm();return true}
+    if(closeTop())return true;
+    if(!$("login").classList.contains("hide"))return false;
+    if(curView==="savings"||curView==="budget"){show(prevView||"home");return true}
+    if(curView!=="hub"){show("hub");return true}
+    return false;
+  };
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
