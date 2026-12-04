@@ -2074,7 +2074,7 @@ function checkApk(manual){
     else{badge("Up to date","ok");$("chkUpd").textContent="Check for updates";if(manual)toast("You're on the latest version")}
   }).catch(function(){
     $("chkUpd").textContent="Check for updates";
-    if(manual){badge("Not checked","");toast("Couldn't reach the update server. Check your internet and try again.")}
+    if(manual){badge("Not checked","");toast("Couldn't reach the update server"+(APK.err?" ("+APK.err.slice(0,40)+")":"")+". Try again.")}
   });
 }
 function ghJson(url){
@@ -2091,6 +2091,12 @@ function latestRelease(){
         var n=parseInt(x.tag_name.replace(/\D/g,""),10)||0;if(n>bn){bn=n;best=x}
       });
       if(!best)throw new Error("none");return best;
+    });
+  }).catch(function(e1){
+    APK.err=String(e1&&e1.message||e1);
+    return nat("latest",{repo:APK.repo}).then(function(r){
+      var m=/\/tag\/([^\/?#]+)/.exec(r.url||"");if(!m)throw new Error("no release page ("+r.code+")");
+      return {tag_name:m[1],assets:[{name:"Pocketly.apk",browser_download_url:"https://github.com/"+APK.repo+"/releases/download/"+m[1]+"/Pocketly.apk"}]};
     });
   });
 }

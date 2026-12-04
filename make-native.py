@@ -155,6 +155,37 @@ public class UpdaterPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void latest(final PluginCall call) {
+        final String repo = call.getString("repo");
+        if (repo == null || repo.length() == 0) {
+            call.reject("no repo");
+            return;
+        }
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/" + repo + "/releases/latest").openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(20000);
+                    c.setRequestProperty("User-Agent", "Pocketly");
+                    int code = c.getResponseCode();
+                    String u = c.getURL().toString();
+                    c.disconnect();
+                    JSObject r = new JSObject();
+                    r.put("url", u);
+                    r.put("code", code);
+                    call.resolve(r);
+                } catch (Exception e) {
+                    String m = e.getMessage();
+                    call.reject(m == null ? "latest failed" : m);
+                }
+            }
+        }).start();
+    }
+
+    @PluginMethod
     public void install(PluginCall call) {
         File f = new File(getContext().getCacheDir(), "update.apk");
         if (!f.exists()) {
