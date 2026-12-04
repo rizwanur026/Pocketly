@@ -445,6 +445,20 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf 1.9s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes conf{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 .srch{margin:14px 0 2px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.srow{display:flex;align-items:center;gap:13px}
+.srow .t{flex:1;min-width:0}
+.srow .t b{display:block;font-weight:500;font-size:15px}
+.srow .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sic{width:40px;height:40px;border-radius:13px;background:var(--ink);color:var(--ink-fg,#fff);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--ink-shadow)}
+.sic svg{width:20px;height:20px}
+.icseg{margin-top:14px}
+.icseg button{display:flex;align-items:center;justify-content:center;gap:7px}
+.icseg button svg{width:16px;height:16px}
+.switch{width:52px;height:31px;border-radius:16px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;padding:0;transition:background .2s}
+.switch i{position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.switch.on{background:linear-gradient(135deg,#2a6bb8,#1d4f91)}
+.switch.on i{transform:translateX(21px)}
+.card .btn.alt{margin-top:14px}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -549,11 +563,7 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
       <h2 class="eyebrow" style="margin-top:8px">Coming up</h2>
       <div class="list" id="hubSoon"></div>
     </div>
-    <button class="slink" id="goSettings" style="margin-top:6px">
-      <span class="coin ink" data-ic="sliders"></span>
-      <span class="t"><b>Settings</b><span id="hubSetSub">Account, theme, reminders, backup</span></span>
-      <span class="chev" data-ic="right"></span>
-    </button>
+    
   </section>
 
   <section id="v-cal" class="view hide">
@@ -578,11 +588,7 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
     <div class="tstats" id="tStats"></div>
     <div class="fchips" id="tFilter"></div>
     <div id="tGroups"></div>
-    <button class="slink" id="trGo" style="margin-top:14px">
-      <span class="coin ink" data-ic="bell"></span>
-      <span class="t"><b>Daily reminder</b><span id="trSub">Off</span></span>
-      <span class="chev" data-ic="right"></span>
-    </button>
+    
   </section>
 
   <section id="v-taskp" class="view hide">
@@ -604,6 +610,11 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
     <button class="slink" id="blink">
       <span class="coin ink" data-ic="wallet"></span>
       <span class="t"><b>Monthly budget</b><span id="blSub">Set your monthly budget</span></span>
+      <span class="chev" data-ic="right"></span>
+    </button>
+    <button class="slink" id="slink" style="margin-top:12px">
+      <span class="coin" data-ic="coin"></span>
+      <span class="t"><b>Savings</b><span id="slSub">Start saving</span></span>
       <span class="chev" data-ic="right"></span>
     </button>
     <input class="srch" id="xSearch" type="search" placeholder="Search all expenses" autocomplete="off">
@@ -649,6 +660,8 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
       <input id="bgInput" type="number" inputmode="decimal" placeholder="6500">
       <button class="btn" id="bgSave">Save budget</button>
     </div>
+    <h2 class="eyebrow">Currency</h2>
+    <div class="card"><div class="chips" id="curChips"></div></div>
   </section>
 
   <section id="v-savings" class="view hide">
@@ -697,83 +710,33 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
         <div class="avatar" id="avatar">K</div>
         <div class="t"><b id="aName">Local mode</b><span id="aMail">Cloud sync is not set up</span></div>
       </div>
-      <div class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Local only</span></div>
       <button class="btn alt" id="signOut" style="margin-top:16px">Sign out</button>
     </div>
 
     <h2 class="eyebrow">Appearance</h2>
     <div class="card">
-      <label style="margin:0 0 8px">Theme</label>
-      <div class="seg" id="themeSeg"><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="auto">Auto</button></div>
-      <div class="verrow" style="margin-top:16px"><div><b>Reduce motion</b><span class="sub">Turn off animations</span></div><button type="button" class="chip tg" id="rmTg">Off</button></div>
-    </div>
-
-    <h2 class="eyebrow">Expenses</h2>
-    <div class="card">
-      <label style="margin-top:0">Monthly budget (<span class="cur">৳</span>)</label>
-      <input id="sBudget" type="number" inputmode="decimal" placeholder="6500">
-      <button class="btn" id="saveSettings">Save budget</button>
-      <label>Currency symbol</label>
-      <div class="chips" id="curChips"></div>
-    </div>
-    <button class="slink" id="slink" style="margin-top:12px">
-      <span class="coin" data-ic="coin"></span>
-      <span class="t"><b>Savings</b><span id="slSub">Start saving</span></span>
-      <span class="chev" data-ic="right"></span>
-    </button>
-
-    <h2 class="eyebrow">Calendar</h2>
-    <div class="card">
-      <label style="margin:0 0 8px">Week starts on</label>
-      <div class="seg" id="wkSeg"><button type="button" data-w="6">Sat</button><button type="button" data-w="0">Sun</button><button type="button" data-w="1">Mon</button></div>
-      <div class="verrow" style="margin-top:16px"><div><b>Alarm for exams</b><span class="sub">New exams ring like an alarm by default</span></div><button type="button" class="chip tg" id="exAlTg">Off</button></div>
-    </div>
-
-    <h2 class="eyebrow">Daily tasks</h2>
-    <div class="card">
-      <div class="verrow"><div><b>Remind me every day</b><span class="sub" id="trTxt"></span></div><button type="button" class="chip tg" id="trOn">Off</button></div>
-      <label>Time</label>
-      <input id="trTime" type="time" value="20:00">
-      <div class="verrow" style="margin-top:14px"><div><b>Ring like an alarm</b><span class="sub">Louder sound and long vibration</span></div><button type="button" class="chip tg" id="trAlarm">Off</button></div>
+      <div class="srow"><span class="sic" data-ic="sun"></span><div class="t"><b>Theme</b><span id="themeSub">Follows your phone</span></div></div>
+      <div class="seg icseg" id="themeSeg">
+        <button type="button" data-t="light"><span data-ic="sun"></span>Light</button>
+        <button type="button" data-t="dark"><span data-ic="moon"></span>Dark</button>
+        <button type="button" data-t="auto"><span data-ic="monitor"></span>Auto</button>
+      </div>
     </div>
 
     <h2 class="eyebrow">Notifications</h2>
     <div class="card">
-      <div class="verrow"><div><b>Reminders and alarms</b><span class="sub" id="remTxt"></span></div><span class="vbadge" id="remBadge">-</span></div>
-      <button class="btn alt" id="remBtn">Enable reminders</button>
-      <button class="btn alt" id="remTest">Send a test reminder</button>
-      <button class="btn alt" id="remTestAlarm">Send a test alarm</button>
-      <details class="help">
-        <summary>Alarm not ringing? Fix it</summary>
-        <ul>
-          <li>Phone Settings, Apps, Pocketly: allow Notifications, and keep the Alarms channel on with sound.</li>
-          <li>Battery: set Pocketly to "No restrictions" (Xiaomi, Redmi, Poco, Oppo, Vivo and Realme need this).</li>
-          <li>Xiaomi and Redmi: turn on Autostart for Pocketly, and lock the app in the Recent apps screen.</li>
-          <li>Silent mode or Do Not Disturb can mute alarms. Allow Pocketly as an exception.</li>
-          <li>Use "Send a test alarm", then lock the phone to try it.</li>
-        </ul>
-      </details>
-    </div>
-
-    <h2 class="eyebrow">Privacy and data</h2>
-    <div class="card">
-      <div class="verrow"><div><b>App lock</b><span class="sub" id="lockTxt">Ask for a PIN when the app opens</span></div><button type="button" class="chip tg" id="lockTg">Off</button></div>
-      <button class="btn alt" id="bkSave">Save a backup</button>
-      <button class="btn alt" id="bkRestore">Restore from backup</button>
-      <button class="btn alt" id="csvSave">Export expenses (CSV)</button>
-      <div class="hintx">Your data already syncs to your Google account. A backup is an extra copy you keep yourself.</div>
+      <div class="srow"><span class="sic" data-ic="bell"></span><div class="t"><b>Enable reminders</b><span id="remTxt">Alerts for events, alarms and daily tasks</span></div><button type="button" class="switch" id="remTg" role="switch" aria-checked="false" aria-label="Enable reminders"><i></i></button></div>
     </div>
 
     <h2 class="eyebrow">App</h2>
     <div class="card">
-      <div class="verrow"><div><b>Updates</b><span class="sub" id="verTxt"></span></div><span class="vbadge" id="verBadge">Up to date</span></div>
+      <div class="srow"><span class="sic" data-ic="refresh"></span><div class="t"><b>Updates</b><span id="verTxt"></span></div><span class="vbadge" id="verBadge">Up to date</span></div>
       <button class="btn alt" id="chkUpd">Check for updates</button>
-      <details class="help">
+      <details class="help" id="whatsBox">
         <summary>What's new</summary>
         <ul id="whatsNew"></ul>
       </details>
     </div>
-    <p class="sub" style="margin:18px 6px 0">Everything is saved on this phone first and synced to your Google account automatically whenever you're online.</p>
   </section>
 </div>
 
@@ -897,29 +860,6 @@ details.help ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:1
   <button id="updBtn">Update</button>
   <button class="x2" id="updX" aria-label="Dismiss" data-ic="x"></button>
 </div>
-<div class="sheet-bg" id="bkSheetBg">
-  <div class="sheet">
-    <div class="grab"></div>
-    <h3>Restore from backup</h3>
-    <div class="hintx" style="margin-top:0">Paste the backup text below, or choose the backup file. Existing items stay, and backup items are added or updated.</div>
-    <label>Backup text</label>
-    <textarea id="bkText" rows="5" placeholder="Paste backup here" style="width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:14px;padding:12px;font-size:13px"></textarea>
-    <label>Or choose a file</label>
-    <input id="bkFile" type="file" accept=".json,application/json,text/plain">
-    <button class="btn" id="bkGo">Restore</button>
-    <button class="btn alt" id="bkCancel">Cancel</button>
-  </div>
-</div>
-<div class="lock hide" id="lock">
-  <div class="lk">
-    <h2 id="lkT">Enter PIN</h2>
-    <p id="lkS">Your data is locked</p>
-    <div class="dots4" id="lkDots"><i></i><i></i><i></i><i></i></div>
-    <div class="pad" id="lkPad"></div>
-    <button class="lkx" id="lkForgot">Forgot PIN?</button>
-    <button class="lkx hide" id="lkCancel">Cancel</button>
-  </div>
-</div>
 <div class="alarm hide" id="alarmBg"><div>
   <div class="al-ic" id="alIc"></div>
   <h2 id="alT">Alarm</h2>
@@ -941,6 +881,8 @@ var HUE={Food:35,Transport:215,Books:265,Mobile:175,Rent:345,Fun:310,Health:5,Ot
 var SAT={Other:8};
 var COLLS=["expenses","savings","months","meta","events","tasks","taskdone","focus"];
 var P={
+ monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
  book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
  dumbbell:'<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
  drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
@@ -999,8 +941,8 @@ function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clear
 function byNew(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0)}
 
 /* ---------- theme ---------- */
-var themePref="light",theme="light";
-try{themePref=localStorage.getItem("khoroch_theme")||"light"}catch(e){}
+var themePref="auto",theme="light";
+try{themePref=localStorage.getItem("khoroch_theme")||"auto"}catch(e){}
 function effTheme(){return themePref==="auto"?((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"):themePref}
 function applyTheme(){theme=effTheme();document.documentElement.setAttribute("data-theme",theme);
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",theme==="dark"?"#070c14":"#0f2a4a")}
@@ -1070,7 +1012,6 @@ function setStatus(){
   else if(store&&store.ops.length){t="Syncing…";c="warn"}
   else if(!auth||!auth.currentUser){t="Connecting…";c="warn"}
   else{t="All changes synced";c="ok"}
-  $("syncTxt").textContent=t;$("syncDot").className="dot "+c;
 }
 window.addEventListener("online",function(){setStatus();if(CFG_OK&&!sdkReady)initCloud();flush()});
 window.addEventListener("offline",setStatus);
@@ -1315,7 +1256,7 @@ function render(){
   renderSavings(V,G,total,target);
   renderBudget(E,bud,key,spent,savM);
 
-  ["sBudget","bgInput"].forEach(function(id){if(document.activeElement!==$(id))$(id).value=cfg.budget||""});
+  ["bgInput"].forEach(function(id){if(document.activeElement!==$(id))$(id).value=cfg.budget||""});
   renderCal();syncNotifs();
   renderAccount();setStatus();
 }
@@ -1477,7 +1418,6 @@ function saveBudget(id,goHome){
   put("months",mkey(view),{budget:parseFloat($(id).value)||0});
   toast("Budget saved");if(goHome)show("home");
 }
-$("saveSettings").onclick=function(){saveBudget("sBudget",true)};
 $("bgSave").onclick=function(){saveBudget("bgInput",false)};
 
 /* ---------- boot ---------- */
@@ -1601,11 +1541,9 @@ function renderCal(){
   if(!store)return;
   var ev=list("events").filter(function(e){return e&&e.date&&e.title});
   renderGrid(ev);renderNext(ev);renderUp(ev);renderTask();renderHub(ev);renderRem();renderTaskRem();renderSettings();
-  document.querySelectorAll("#wkSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.w===wkStart)});
 }
 $("calPrev").onclick=function(){calView.setMonth(calView.getMonth()-1);renderCal()};
 $("calNext").onclick=function(){calView.setMonth(calView.getMonth()+1);renderCal()};
-document.querySelectorAll("#wkSeg button").forEach(function(b){b.onclick=function(){wkStart=+b.dataset.w;try{localStorage.setItem("pk_wk",String(wkStart))}catch(e){}renderCal()}});
 
 $("evSearch").oninput=function(){renderCal()};
 $("xSearch").oninput=function(){render()};
@@ -1617,7 +1555,7 @@ function renderETypes(){
     var b=document.createElement("button");b.type="button";b.className="cp"+(eType===t.k?" on":"");
     var i=document.createElement("span");i.className="ci";etone(i,t);i.innerHTML=ic(t.ic,14);
     var s=document.createElement("span");s.textContent=t.k;b.appendChild(i);b.appendChild(s);
-    b.onclick=function(){eType=t.k;if(!remTouched)eRemSel=t.rem.slice();if(!alarmTouched){eAlarm=(t.k==="Exam"&&flag("pk_exal"));$("eAlarm").classList.toggle("on",eAlarm)}renderETypes();renderETags();renderERem()};box.appendChild(b);
+    b.onclick=function(){eType=t.k;if(!remTouched)eRemSel=t.rem.slice();if(!alarmTouched){eAlarm=(t.k==="Exam"&&true);$("eAlarm").classList.toggle("on",eAlarm)}renderETypes();renderETags();renderERem()};box.appendChild(b);
   });
 }
 function renderETags(){
@@ -1638,7 +1576,7 @@ function openEvent(e,date){
   if(!store)return;
   editId=e?e.id:null;remTouched=!!e;
   eType=e?e.type:"Exam";eRemSel=e?(e.rem||[]).slice():etype("Exam").rem.slice();
-  alarmTouched=!!e;eAlarm=e?!!e.alarm:(eType==="Exam"&&flag("pk_exal"));$("eAlarm").classList.toggle("on",eAlarm);
+  alarmTouched=!!e;eAlarm=e?!!e.alarm:(eType==="Exam"&&true);$("eAlarm").classList.toggle("on",eAlarm);
   $("eHead").textContent=e?"Edit event":"New event";
   $("eTitle").value=e?e.title:"";$("eDate").value=e?e.date:(date||todayStr());$("eTime").value=e?(e.time||""):"";$("eNote").value=e?(e.note||""):"";
   $("eDelete").classList.toggle("hide",!e);
@@ -1663,8 +1601,10 @@ function LN(){try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capa
 function notifAvail(){return isNative()&&!!window.NATIVE_NOTIF&&!!LN()}
 function hashId(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%100000}
 function remLabel(m){for(var i=0;i<REMS.length;i++)if(REMS[i][0]===m)return REMS[i][1];return ""}
+function remOn(){try{return localStorage.getItem("pk_remon")!=="0"}catch(e){return true}}
 function reminders(){
   var out=[],now=Date.now();
+  if(!remOn())return out;
   list("events").forEach(function(e){
     if(!e||e.done||!e.date||!e.title)return;
     var w=whenOf(e).getTime();
@@ -1713,26 +1653,16 @@ function syncNotifs(force){
     }).catch(function(){});
   },400);
 }
-$("remTestAlarm").onclick=function(){
-  if(!notifAvail()){ringAlarm("Alarm test","This is how an alarm looks.");return}
-  ensureNotif().then(function(ok){
-    if(!ok){toast("Allow notifications in phone settings");return}
-    ensureChannels().then(function(){return LN().schedule({notifications:[{id:NID_TEST+1,title:"Alarm · Pocketly",body:"This is a test alarm.",channelId:CH_ALARM,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]})}).then(function(){toast("Test alarm in 5 seconds. Lock your phone to try it.")}).catch(function(){toast("Couldn't schedule alarm")});
-  });
-};
 function renderRem(){
-  var on=notifAvail();
-  $("remTxt").textContent=on?"Alerts arrive even when the app is closed.":"Reminders appear inside the app. Install the Android app for alerts while it is closed.";
-  $("remBadge").textContent=on?"Phone alerts":"In-app";
-  $("remBtn").classList.toggle("hide",!on);
+  var tg=$("remTg");tg.classList.toggle("on",remOn());tg.setAttribute("aria-checked",remOn()?"true":"false");
+  $("remTxt").textContent=remOn()?(notifAvail()?"On. Alerts arrive even when the app is closed":"On. Shown inside the app"):"Off. No alerts or alarms";
 }
-$("remBtn").onclick=function(){ensureNotif().then(function(ok){toast(ok?"Reminders are on":"Allow notifications in phone settings");if(ok)syncNotifs(true)})};
-$("remTest").onclick=function(){
-  if(!notifAvail()){toast("Reminder: this is how reminders look");return}
-  ensureNotif().then(function(ok){
-    if(!ok){toast("Allow notifications in phone settings");return}
-    ensureChannels().then(function(){return LN().schedule({notifications:[{id:NID_TEST,title:"Pocketly reminder",body:"This is a test reminder.",channelId:CH_REM,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]})}).then(function(){toast("Test reminder in 5 seconds")}).catch(function(){toast("Couldn't schedule reminder")});
-  });
+$("remTg").onclick=function(){
+  var v=!remOn();try{localStorage.setItem("pk_remon",v?"1":"0")}catch(e){}
+  renderRem();
+  if(v&&notifAvail())ensureNotif().then(function(ok){if(!ok)toast("Allow notifications in phone settings");syncNotifs(true);syncTaskRem()});
+  else{syncNotifs(true);syncTaskRem()}
+  toast(v?"Reminders on":"Reminders off");
 };
 var alCtx=null,alTimer=null,alStopT=null;
 function beepOnce(){try{
@@ -1749,8 +1679,8 @@ function stopAlarm(){clearInterval(alTimer);clearTimeout(alStopT);$("alarmBg").c
 $("alStop").onclick=stopAlarm;
 
 /* daily task reminder */
-function tremGet(){var d={on:false,time:"20:00",alarm:false};try{var s=JSON.parse(localStorage.getItem("pk_trem"));if(s)d=Object.assign(d,s)}catch(e){}return d}
-function tremSet(o){try{localStorage.setItem("pk_trem",JSON.stringify(o))}catch(e){}}
+function tremGet(){return {on:remOn(),time:"20:00",alarm:false}}
+function tremSet(o){}
 function syncTaskRem(){
   if(!notifAvail())return;
   var l=LN(),t=tremGet();
@@ -1762,17 +1692,9 @@ function syncTaskRem(){
     });
   }).catch(function(){});
 }
-function renderTaskRem(){
-  var t=tremGet();
-  $("trOn").textContent=t.on?"On":"Off";$("trOn").classList.toggle("on",t.on);
-  $("trAlarm").textContent=t.alarm?"On":"Off";$("trAlarm").classList.toggle("on",t.alarm);
-  $("trTime").value=t.time;if($("trSub"))$("trSub").textContent=t.on?"On · "+fmtTime(t.time)+(t.alarm?" · Alarm":""):"Off";
-  $("trTxt").textContent=notifAvail()?"A notification arrives every day, even when the app is closed.":"Shows when you open Pocketly. Install the Android app for alerts while it is closed.";
-}
-$("trOn").onclick=function(){var t=tremGet();t.on=!t.on;tremSet(t);renderTaskRem();syncTaskRem();toast(t.on?"Daily reminder on":"Daily reminder off")};
-$("trAlarm").onclick=function(){var t=tremGet();t.alarm=!t.alarm;tremSet(t);renderTaskRem();syncTaskRem()};
-$("trTime").onchange=function(){var t=tremGet();if($("trTime").value){t.time=$("trTime").value;tremSet(t);syncTaskRem()}};
+function renderTaskRem(){var t=tremGet();if($("trSub"))$("trSub").textContent=t.on?"On · "+fmtTime(t.time):"Off"}
 function inAppTaskTimes(){
+  if(!remOn())return;
   var td=todayStr(),seen={};try{seen=JSON.parse(localStorage.getItem("pk_ttseen"))||{}}catch(e){}
   var now=new Date(),ch=false,hit=null;
   tasksAll().forEach(function(t){
@@ -1799,7 +1721,7 @@ function inAppTask(){
 }
 var seenKey="pk_seen";
 function inAppReminders(){
-  if(!store)return;
+  if(!store||!remOn())return;
   inAppTask();
   if(notifAvail())return;
   var seen={};try{seen=JSON.parse(localStorage.getItem(seenKey))||{}}catch(e){}
@@ -2070,111 +1992,53 @@ function flag(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}
 function setFlag(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
 function tgSet(el,on){el.textContent=on?"On":"Off";el.classList.toggle("on",!!on)}
 var CURS=["৳","$","€","£","₹","Rs"];
+function renderCur(){
+  var box=$("curChips");box.innerHTML="";
+  CURS.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip"+(c===CUR?" on":"");b.textContent=c;b.onclick=function(){CUR=c;try{localStorage.setItem("pk_cur",c)}catch(e){}render();renderCur()};box.appendChild(b)});
+}
 function renderSettings(){
   document.querySelectorAll(".cur").forEach(function(e){e.textContent=CUR});
-  var box=$("curChips");box.innerHTML="";
-  CURS.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip"+(c===CUR?" on":"");b.textContent=c;b.onclick=function(){CUR=c;try{localStorage.setItem("pk_cur",c)}catch(e){}render()};box.appendChild(b)});
-  tgSet($("rmTg"),flag("pk_rm"));tgSet($("exAlTg"),flag("pk_exal"));tgSet($("lockTg"),pinSet());
-  $("lockTxt").textContent=pinSet()?"A PIN is asked when the app opens":"Ask for a PIN when the app opens";
+  renderCur();
   document.querySelectorAll("#themeSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.t===themePref)});
-  var wl=$("whatsNew");if(!wl.children.length)WHATS.forEach(function(t){var li=document.createElement("li");li.textContent=t;wl.appendChild(li)});
-  var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders, backup";
+  $("themeSub").textContent=themePref==="auto"?"Follows your phone":themePref==="dark"?"Always dark":"Always light";
+  var W=(typeof WHATS!=="undefined"&&WHATS)||[],wl=$("whatsNew");
+  if(!wl.children.length)W.forEach(function(t){var li=document.createElement("li");li.textContent=t;wl.appendChild(li)});
+  $("whatsBox").classList.toggle("hide",!W.length);
+  var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Settings: everything in one place, opened from Your spaces.","Daily tasks: repeat days, icons, times, focus timer and streaks.","Calendar: search events and jump back to today.","Expenses: search all spending, choose your currency.","App lock with a PIN, backups and CSV export.","Alarms and reminders for events and daily tasks."];
+var WHATS=["Back button now closes pop-ups instead of leaving the app.","Settings is simpler: theme, reminders and updates.","Savings and currency moved into the Expenses space.","One switch turns all reminders on or off.","Update check is more reliable."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
-if(flag("pk_rm"))document.documentElement.classList.add("rm");
-$("rmTg").onclick=function(){var v=!flag("pk_rm");setFlag("pk_rm",v);document.documentElement.classList.toggle("rm",v);renderSettings()};
-$("exAlTg").onclick=function(){setFlag("pk_exal",!flag("pk_exal"));renderSettings()};
-$("goSettings").onclick=$("hubSet").onclick=$("trGo").onclick=function(){show("settings")};
+$("hubSet").onclick=function(){show("settings")};
 
-/* backup + csv */
-function copyText(t){
-  var p=(navigator.clipboard&&navigator.clipboard.writeText)?navigator.clipboard.writeText(t).then(function(){return true}):Promise.reject();
-  return p.catch(function(){try{var x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();var ok=document.execCommand("copy");x.remove();return ok}catch(e){return false}});
-}
-function deliver(name,text,mime){
-  if(!isNative()){
-    try{var b=new Blob([text],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600);toast("Saved "+name);return}catch(e){}
-  }
-  copyText(text).then(function(ok){toast(ok?"Copied. Paste it into a note to keep it.":"Couldn't copy")});
-}
-function backupData(){var d={};COLLS.forEach(function(c){d[c]=mat(c)});return {app:"pocketly",version:1,saved:new Date().toISOString(),data:d}}
-$("bkSave").onclick=function(){if(!store)return;deliver("pocketly-backup-"+todayStr()+".json",JSON.stringify(backupData()),"application/json")};
-$("csvSave").onclick=function(){
-  if(!store)return;
-  var q=function(s){s=String(s==null?"":s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  var rows=list("expenses").sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)}).map(function(e){return [e.date,e.cat,e.note,e.amt].map(q).join(",")});
-  deliver("pocketly-expenses-"+todayStr()+".csv","Date,Category,Note,Amount\n"+rows.join("\n"),"text/csv");
-};
-$("bkRestore").onclick=function(){$("bkText").value="";$("bkFile").value="";$("bkSheetBg").classList.add("show")};
-$("bkCancel").onclick=function(){$("bkSheetBg").classList.remove("show")};
-$("bkSheetBg").onclick=function(e){if(e.target===this)this.classList.remove("show")};
-$("bkFile").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("bkText").value=r.result};r.readAsText(f)};
-$("bkGo").onclick=function(){
-  var j;try{j=JSON.parse($("bkText").value)}catch(e){toast("That is not a valid backup");return}
-  if(!j||j.app!=="pocketly"||!j.data){toast("That is not a Pocketly backup");return}
-  var n=0;COLLS.forEach(function(c){var d=j.data[c];if(!d||typeof d!=="object")return;Object.keys(d).forEach(function(id){if(d[id]&&typeof d[id]==="object"){put(c,id,d[id]);n++}})});
-  $("bkSheetBg").classList.remove("show");toast("Restored "+n+" items");
-};
-
-/* app lock */
-var PIN_KEY="pk_pin",lockMode="",lkBuf="",lkFirst="",hiddenAt=0;
-function pinSet(){try{return !!localStorage.getItem(PIN_KEY)}catch(e){return false}}
-function hashPin(p){
-  var s="pocketly:"+p;
-  if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")});
-  var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve("d"+h);
-}
-function lkDraw(){document.querySelectorAll("#lkDots i").forEach(function(d,i){d.classList.toggle("on",i<lkBuf.length)})}
-function lkText(t,s){$("lkT").textContent=t;$("lkS").textContent=s||""}
-function lkOpen(mode){
-  lockMode=mode;lkBuf="";lkFirst="";lkDraw();
-  if(mode==="unlock")lkText("Enter PIN","Your data is locked");
-  else if(mode==="create1")lkText("Create a PIN","Choose 4 digits");
-  else if(mode==="off")lkText("Enter PIN","Enter your PIN to turn the lock off");
-  $("lkCancel").classList.toggle("hide",mode==="unlock");
-  $("lkForgot").classList.toggle("hide",!(mode==="unlock"&&CFG_OK&&user));
-  $("lock").classList.remove("hide");
-}
-function lkClose(){$("lock").classList.add("hide");lockMode=""}
-function lkBad(msg){var d=$("lkDots");d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad");try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}lkBuf="";lkDraw();if(msg)$("lkS").textContent=msg}
-function lkDone(){
-  var pin=lkBuf;
-  if(lockMode==="create1"){lkFirst=pin;lkBuf="";lockMode="create2";lkText("Confirm PIN","Enter it again");lkDraw();return}
-  if(lockMode==="create2"){
-    if(pin!==lkFirst){lockMode="create1";lkFirst="";lkText("Create a PIN","The PINs did not match. Try again");lkBad();return}
-    hashPin(pin).then(function(h){try{localStorage.setItem(PIN_KEY,h)}catch(e){}lkClose();renderSettings();toast("App lock is on")});return;
-  }
-  hashPin(pin).then(function(h){
-    var cur="";try{cur=localStorage.getItem(PIN_KEY)||""}catch(e){}
-    if(h!==cur){lkBad("Wrong PIN");return}
-    if(lockMode==="off"){try{localStorage.removeItem(PIN_KEY)}catch(e){}lkClose();renderSettings();toast("App lock is off")}
-    else lkClose();
+/* back button closes pop-ups instead of leaving the app */
+(function(){
+  var shown=0,depth=0,byBack=false,skip=false;
+  function openSheets(){return [].slice.call(document.querySelectorAll(".sheet-bg.show"))}
+  new MutationObserver(function(){
+    var n=openSheets().length;
+    if(n>shown){try{history.pushState({pk:1},"")}catch(e){}depth++}
+    else if(n<shown){
+      if(byBack)byBack=false;
+      else if(depth>0){depth--;skip=true;try{history.back()}catch(e){skip=false}}
+    }
+    shown=n;
+  }).observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
+  window.addEventListener("popstate",function(){
+    if(skip){skip=false;return}
+    var o=openSheets();if(!o.length){depth=0;return}
+    depth=Math.max(0,depth-1);byBack=true;
+    var t=o[o.length-1];
+    if(t.id==="tSheetBg")closeTask();else if(t.id==="eSheetBg")closeEvent();else t.classList.remove("show");
+    if(t.id==="fcSheetBg")fcPaint();
   });
-}
-function lkKey(k){
-  if($("lock").classList.contains("hide"))return;
-  if(k==="del"){lkBuf=lkBuf.slice(0,-1);lkDraw();return}
-  if(lkBuf.length>=4)return;
-  lkBuf+=k;lkDraw();if(lkBuf.length===4)setTimeout(lkDone,120);
-}
-(function(){var pad=$("lkPad");["1","2","3","4","5","6","7","8","9","","0","del"].forEach(function(k){var b=document.createElement("button");b.type="button";if(!k){b.className="ph"}else if(k==="del"){b.innerHTML=ic("left",22);b.setAttribute("aria-label","Delete")}else{b.textContent=k}if(k)b.onclick=function(){lkKey(k)};pad.appendChild(b)})})();
-document.addEventListener("keydown",function(e){if($("lock").classList.contains("hide"))return;if(/^[0-9]$/.test(e.key))lkKey(e.key);else if(e.key==="Backspace")lkKey("del")});
-$("lockTg").onclick=function(){lkOpen(pinSet()?"off":"create1")};
-$("lkCancel").onclick=lkClose;
-$("lkForgot").onclick=function(){if(confirm("Sign out to reset the lock? Your data stays in your Google account.")){try{localStorage.removeItem(PIN_KEY)}catch(e){}lkClose();$("signOut").click()}};
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden){hiddenAt=Date.now();return}
-  if(pinSet()&&hiddenAt&&Date.now()-hiddenAt>20000&&$("lock").classList.contains("hide"))lkOpen("unlock");
-});
-if(pinSet())lkOpen("unlock");
+})();
 
-setTimeout(function(){syncTaskRem()},3000);
-var APP_VERSION="3.0.0",swReg=null,pendingSW=null,applying=false;
+setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
+var APP_VERSION="3.1.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
-if(isNative()){badge("Up to date","ok");$("verTxt").textContent="Version "+APP_VERSION+(APK.build?" · build "+APK.build:"")}
+if(isNative())badge("Up to date","ok");
 function badge(t,c){$("verBadge").textContent=t;$("verBadge").className="vbadge "+(c||"")}
 function offerUpdate(w){pendingSW=w;$("upd").classList.remove("hide");badge("Update ready","new");$("chkUpd").textContent="Install update"}
 function watch(w){
@@ -2203,12 +2067,32 @@ function checkApk(manual){
   if(!APK.repo||!APK.build){if(manual)toast("This build can't check for updates");return}
   if(!navigator.onLine){if(manual){badge("Offline","");toast("You're offline. Connect to check for updates.")}return}
   if(manual){badge("Checking…","");$("chkUpd").textContent="Checking…"}
-  fetch("https://api.github.com/repos/"+APK.repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(j){
+  latestRelease().then(function(j){
     var n=parseInt(String(j.tag_name||"").replace(/\D/g,""),10)||0;
     var a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name||"")})[0];
     if(n>APK.build&&a){APK.latest={n:n,url:a.browser_download_url};apkOffer()}
     else{badge("Up to date","ok");$("chkUpd").textContent="Check for updates";if(manual)toast("You're on the latest version")}
-  }).catch(function(){badge("Up to date","ok");$("chkUpd").textContent="Check for updates";if(manual)toast("Couldn't check right now. Try again.")});
+  }).catch(function(){
+    $("chkUpd").textContent="Check for updates";
+    if(manual){badge("Not checked","");toast("Couldn't reach the update server. Check your internet and try again.")}
+  });
+}
+function ghJson(url){
+  return fetch(url,{headers:{Accept:"application/vnd.github+json"}}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+  .catch(function(){return nat("fetchText",{url:url}).then(function(r){return JSON.parse(r.body)})});
+}
+function latestRelease(){
+  var base="https://api.github.com/repos/"+APK.repo+"/releases";
+  return ghJson(base+"/latest").catch(function(){
+    return ghJson(base+"?per_page=15").then(function(arr){
+      var best=null,bn=-1;
+      (arr||[]).forEach(function(x){
+        if(x.draft||x.prerelease||!/^apk-\d+/.test(x.tag_name||""))return;
+        var n=parseInt(x.tag_name.replace(/\D/g,""),10)||0;if(n>bn){bn=n;best=x}
+      });
+      if(!best)throw new Error("none");return best;
+    });
+  });
 }
 function installApk(){
   if(APK.busy||!APK.latest)return;

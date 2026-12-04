@@ -27,6 +27,7 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -108,6 +109,46 @@ public class UpdaterPlugin extends Plugin {
                     percent = -1;
                     String m = e.getMessage();
                     call.reject(m == null ? "download failed" : m);
+                }
+            }
+        }).start();
+    }
+
+    @PluginMethod
+    public void fetchText(final PluginCall call) {
+        final String link = call.getString("url");
+        if (link == null || link.length() == 0) {
+            call.reject("no url");
+            return;
+        }
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(link).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(20000);
+                    c.setRequestProperty("Accept", "application/vnd.github+json");
+                    c.setRequestProperty("User-Agent", "Pocketly");
+                    int code = c.getResponseCode();
+                    if (code != 200) {
+                        throw new Exception("HTTP " + code);
+                    }
+                    InputStream in = c.getInputStream();
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        bo.write(buf, 0, n);
+                    }
+                    in.close();
+                    c.disconnect();
+                    JSObject r = new JSObject();
+                    r.put("body", bo.toString("UTF-8"));
+                    call.resolve(r);
+                } catch (Exception e) {
+                    String m = e.getMessage();
+                    call.reject(m == null ? "fetch failed" : m);
                 }
             }
         }).start();
@@ -223,7 +264,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.0.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.1.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
