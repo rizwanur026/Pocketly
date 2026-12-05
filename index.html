@@ -639,6 +639,53 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
 .ci,.cr .ci,.ev .ci,:root[data-theme="dark"] .ci,:root[data-theme="dark"] .cr .ci{background:linear-gradient(145deg,hsl(var(--h) var(--s,70%) 58%),hsl(var(--h) var(--s,70%) 42%));color:#fff;box-shadow:0 3px 8px hsl(var(--h) var(--s,70%) 40%/.3)}
 .cp .ci{box-shadow:none}
 .pace .ph{align-items:flex-start}.pace .psent{font-size:13.5px;line-height:1.45}.pace .psent b{font-size:inherit;font-weight:700;font-family:inherit}.pace .psent b.neg{color:var(--danger)}.pace .psent b.pos{color:var(--ok)}.pace .pbar{margin:10px 0 0}
+.next{padding:13px 14px;gap:12px;border-radius:20px;align-items:stretch}
+.nx-main{flex:1.25;min-width:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.nx-main .eyebrow{margin:0 0 3px;font-size:10px}
+.nx-main h3{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.2;margin:0 0 3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nx-main .m{font-size:12px;color:rgba(255,255,255,.74)}
+.nx-cd{align-self:flex-start;margin-top:8px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#2a1f08;background:linear-gradient(135deg,#f4e6c6,#d9b878);border-radius:10px;padding:3px 10px}
+.nx-side{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;border-left:1px solid rgba(255,255,255,.16);padding-left:12px}
+.nx-mini{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;text-align:left;font-family:inherit;padding:0;cursor:pointer;min-width:0}
+.nx-mini i{width:7px;height:7px;border-radius:50%;flex:none}
+.nx-mini span{min-width:0;display:flex;flex-direction:column}
+.nx-mini b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-mini em{font-style:normal;font-size:11px;color:rgba(255,255,255,.62)}
+.next.empty{padding:14px 16px}
+.cd.today{background:linear-gradient(145deg,#15213d,#2a4a8c);box-shadow:var(--ink-shadow)}
+.cd.today .dn{color:#fff;font-weight:800}
+.cd.sel:not(.today){background:var(--accent-soft);box-shadow:inset 0 0 0 1.6px var(--gold)}
+.cd.sel:not(.today) .dn{color:var(--text)}
+.cd.sel.today{box-shadow:var(--ink-shadow),0 0 0 1.5px rgba(232,211,168,.9)}
+.cd.sel .dots i{box-shadow:0 0 0 1.3px var(--card)}
+.ccount{border:0;font-family:inherit;cursor:pointer}
+.ccount::after{content:" ›";font-weight:700}
+.cfloat{position:fixed;right:16px;bottom:96px;z-index:30;width:52px;height:56px;border-radius:16px;border:1px solid rgba(232,211,168,.6);background:linear-gradient(145deg,#15213d,#2a4a8c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(10,18,40,.4);cursor:pointer;font-family:inherit;animation:flo 2.6s ease-in-out infinite}
+.cfloat.hide{display:none}
+.cfd{font-family:var(--serif);font-size:21px;line-height:1}
+.cfm{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#e8d3a8;margin-top:2px}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cd{height:58px}
+.cd .cl{width:100%;padding:0 2px;font-size:8.5px;font-weight:600;line-height:1.12;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;color:hsl(var(--h) var(--s) 36%)}
+:root[data-theme="dark"] .cd .cl{color:hsl(var(--h) var(--s) 72%)}
+.cd.today .cl{color:#f4e6c6!important}
+.cd .cm{position:absolute;top:4px;right:5px;font-size:8.5px;font-weight:700;color:var(--muted)}
+.cd.today .cm{color:#e8d3a8}
+.tdcard{border-radius:22px;padding:14px 14px 6px;margin-bottom:14px;color:#fff;border:1px solid rgba(232,211,168,.45);background:linear-gradient(145deg,#0a1122,#1b2c55 60%,#2a4a8c);box-shadow:var(--ink-shadow)}
+.tdcard.hide{display:none}
+.tdh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tdh .eyebrow{color:#e8d3a8}.tdd{font-size:12px;color:rgba(255,255,255,.7)}
+.tdr{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);cursor:pointer}
+.tdr div{min-width:0;display:flex;flex-direction:column}.tdr b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tdr div span{font-size:12px;color:rgba(255,255,255,.68)}
+.tpl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tpl::-webkit-scrollbar{display:none}
+.tpl button{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:16px;padding:6px 12px 6px 6px;font-family:inherit;font-size:13px;cursor:pointer}
+.tpl .ti{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 70% 58%),hsl(var(--h) 70% 42%))}
+.more{display:block;width:100%;margin-top:16px;border:0;background:var(--accent-soft);color:var(--accent-text);border-radius:14px;padding:11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.more span{display:inline-block;transition:transform .2s}.more.open span{transform:rotate(180deg)}
+.tk{border-radius:0}
+.tk .tkic{background:linear-gradient(145deg,hsl(var(--h) 70% 58%),hsl(var(--h) 70% 42%));color:#fff;box-shadow:0 3px 8px hsl(var(--h) 70% 40%/.3)}
+:root[data-theme="dark"] .tk .tkic{color:#fff}
+.tk .tkchk{width:34px;height:34px;border-width:2px}
+.tk .tkt b{font-size:15px}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -722,6 +769,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
         <button class="round" id="hubSet" aria-label="Settings" data-ic="sliders"></button>
       </div>
     </div>
+    <div class="tdcard hide" id="hubTodayBox"></div>
     <button class="spc a" id="goExp">
       <span class="wm"></span>
       <span class="top"><span class="ico" data-ic="wallet"></span><h3>Expenses</h3><span class="go" data-ic="right"></span></span>
@@ -749,15 +797,18 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
   <section id="v-cal" class="view hide">
     <div class="next" id="nextCard"></div>
     <div class="card calcard">
-      <div class="calhead"><div><div class="cmon" id="cMon"></div><div class="cyr" id="cYr"></div></div><div class="ccount" id="cCount"></div></div>
+      <div class="calhead"><div><div class="cmon" id="cMon"></div><div class="cyr" id="cYr"></div></div><button class="ccount" id="cCount" type="button"></button></div>
       <div class="dow" id="dow"></div>
       <div class="cgrid" id="cgrid"></div>
       <div class="clegend" id="cLegend"></div>
     </div>
-    <button class="chip" id="calToday" style="margin:0 0 4px 4px">Jump to today</button>
     <h2 class="eyebrow" id="dayTitle">Today</h2>
     <div class="list" id="dayList"></div>
+    <h2 class="eyebrow" id="pastTitle">Past 7 days</h2>
+    <div class="list" id="pastList"></div>
   </section>
+
+  <button class="cfloat hide" id="calToday" type="button" aria-label="Jump to today"></button>
 
   <section id="v-up" class="view hide">
     <input class="srch" id="evSearch" type="search" placeholder="Search events" autocomplete="off">
@@ -870,6 +921,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
         <button type="button" data-t="dark"><span data-ic="moon"></span>Dark</button>
         <button type="button" data-t="auto"><span data-ic="monitor"></span>Auto</button>
       </div>
+      <div class="hintx" style="margin-top:12px">Tip: Light mode gives the best look and feel.</div>
     </div>
 
     <h2 class="eyebrow">Currency</h2>
@@ -881,6 +933,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
     <h2 class="eyebrow">Notifications</h2>
     <div class="card">
       <div class="srow"><span class="sic" data-ic="bell"></span><div class="t"><b>Enable reminders</b><span id="remTxt">Alerts for events, alarms and daily tasks</span></div><button type="button" class="switch" id="remTg" role="switch" aria-checked="false" aria-label="Enable reminders"><i></i></button></div>
+      <div class="srow"><span class="sic" data-ic="calendar"></span><div class="t"><b>3-day heads-up</b><span id="preTxt">8:00 AM notification for 3 days before each event</span></div><button type="button" class="switch" id="preTg" role="switch" aria-checked="true" aria-label="3-day heads-up"><i></i></button></div>
     </div>
 
     <h2 class="eyebrow">App</h2>
@@ -929,22 +982,26 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
     <h3 id="tHead">New daily task</h3>
     <label>Task</label>
     <input id="tTitle" type="text" placeholder="Study 2 hours" autocomplete="off">
-    <div class="chips" id="tChips" style="margin-top:10px"></div>
-    <label>Icon and colour</label>
-    <div class="icgrid" id="tIcons"></div>
-    <div class="swatches" id="tColors"></div>
+    <label>Ready-made</label>
+    <div class="tpl" id="tChips"></div>
     <label>Repeat on</label>
     <div class="dowrow" id="tDays"></div>
     <div class="chips" id="tPresets" style="margin-top:10px"></div>
     <label>Time (optional)</label>
     <input id="tTime" type="time">
-    <label>Part of the day</label>
-    <div class="seg" id="tPart"><button type="button" data-p="any">Anytime</button><button type="button" data-p="morning">Morning</button><button type="button" data-p="afternoon">Noon</button><button type="button" data-p="evening">Evening</button></div>
-    <div class="hintx" id="tHint"></div>
-    <div class="verrow" style="margin-top:14px"><div><b>Important</b><span class="sub">Shows first with a star</span></div><button type="button" class="chip tg" id="tPrio">Off</button></div>
-    <div class="verrow" style="margin-top:12px"><div><b>Alert at the time</b><span class="sub">Needs a time. Rings like an alarm</span></div><button type="button" class="chip tg" id="tAlarm">Off</button></div>
-    <label>Note</label>
-    <input id="tNote" type="text" placeholder="Chapter 4 problems" autocomplete="off">
+    <button type="button" class="more" id="tMoreBtn">More options <span>▾</span></button>
+    <div class="hide" id="tMore">
+      <label>Icon and colour</label>
+      <div class="icgrid" id="tIcons"></div>
+      <div class="swatches" id="tColors"></div>
+      <label>Part of the day</label>
+      <div class="seg" id="tPart"><button type="button" data-p="any">Anytime</button><button type="button" data-p="morning">Morning</button><button type="button" data-p="afternoon">Noon</button><button type="button" data-p="evening">Evening</button></div>
+      <div class="hintx" id="tHint"></div>
+      <div class="verrow" style="margin-top:14px"><div><b>Important</b><span class="sub">Shows first with a star</span></div><button type="button" class="chip tg" id="tPrio">Off</button></div>
+      <div class="verrow" style="margin-top:12px"><div><b>Alert at the time</b><span class="sub">Needs a time. Rings like an alarm</span></div><button type="button" class="chip tg" id="tAlarm">Off</button></div>
+      <label>Note</label>
+      <input id="tNote" type="text" placeholder="Chapter 4 problems" autocomplete="off">
+    </div>
     <button class="btn" id="tSave">Save task</button>
     <button class="btn alt" id="tCancel">Cancel</button>
     <button class="btn danger hide" id="tDelete">Delete task</button>
@@ -974,7 +1031,10 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
     <div class="rail" id="eTypes"></div>
     <label>Title</label>
     <input id="eTitle" type="text" placeholder="Physics final" autocomplete="off">
-    <div class="chips" id="eChips" style="margin-top:10px"></div>
+    <label>Quick tags</label>
+    <div class="chips" id="eChips"></div>
+    <label>Notes (optional)</label>
+    <input id="eNote" type="text" placeholder="Chapters 1 to 5, room 302" autocomplete="off">
     <label>Date</label>
     <input id="eDate" type="date">
     <label>Time (optional)</label>
@@ -982,11 +1042,9 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
     <label>Remind me</label>
     <div class="chips" id="eRem"></div>
     <div class="hintx" id="eHint">No time set, so reminders use 9:00 AM.</div>
-    <label>Alarm</label>
-    <div class="chips"><button type="button" class="chip tg" id="eAlarm">Ring like an alarm</button></div>
-    <div class="hintx">Louder sound and long vibration. Good for exams and deadlines.</div>
-    <label>Note</label>
-    <input id="eNote" type="text" placeholder="Chapters 1 to 5, room 302" autocomplete="off">
+    <label>Alert type</label>
+    <div class="chips" id="eAlSeg"><button type="button" class="chip" id="eAlN">Notification</button><button type="button" class="chip" id="eAlA">Alarm</button></div>
+    <div class="hintx" id="eAlHint"></div>
     <button class="btn" id="eSave">Save event</button>
     <button class="btn alt" id="eCancel">Cancel</button>
     <button class="btn danger hide" id="eDelete">Delete event</button>
@@ -1283,6 +1341,7 @@ function show(v){
   $("v-settings").setAttribute("data-mode",mode);
   $("fab").setAttribute("aria-label",mode==="cal"?"Add event":mode==="task"?"Add task":"Add expense");
   if(v==="allexp")renderAll();
+  if(v!=="cal")$("calToday").classList.add("hide");else if(store)renderCal();
   window.scrollTo(0,0);
 }
 $("hubBtn").onclick=$("calHubBtn").onclick=$("taskHubBtn").onclick=function(){show("hub")};
@@ -1600,18 +1659,17 @@ paintIcons();applyTheme();$("fDate").min=START_DATE;
 /* ---------- in-app updates ---------- */
 /* ---------- calendar ---------- */
 var ETYPES=[
- {k:"Exam",ic:"fileText",h:355,s:72,rem:[1440,60],tags:["Midterm","Final exam","Viva"]},
- {k:"CT",ic:"timer",h:24,s:85,rem:[1440],tags:["Class test 1","Class test 2","Quiz"]},
- {k:"Lab",ic:"flask",h:175,s:60,rem:[1440],tags:["Lab report","Lab test","Viva"]},
- {k:"Assignment",ic:"clip",h:215,s:70,rem:[1440,180],tags:["Assignment","Project","Presentation"]},
- {k:"Study goal",ic:"target",h:265,s:62,rem:[1440],tags:["Finish syllabus","Revise chapters","Complete notes"]},
- {k:"Class",ic:"cap",h:150,s:50,rem:[60],tags:["Extra class","Tutorial"]},
- {k:"Other",ic:"calendar",h:215,s:8,rem:[0],tags:["Fee deadline","Event"]}
-];
-var REMS=[[0,"On time"],[60,"1 hour"],[180,"3 hours"],[1440,"1 day"],[4320,"3 days"],[10080,"1 week"]];
+ {k:"CT",ph:"Class test 1",ic:"timer",h:24,s:85,rem:[1440],tags:["Class test 1","Class test 2","Quiz"]},
+ {k:"Exam",ph:"Physics final",ic:"fileText",h:355,s:72,rem:[1440,60],tags:["Midterm","Final exam","Viva"]},
+ {k:"Lab",ph:"Lab report 3",ic:"flask",h:175,s:60,rem:[1440],tags:["Lab report","Lab test","Viva"]},
+ {k:"Assignment",ph:"Chapter 2 assignment",ic:"clip",h:215,s:70,rem:[1440,180],tags:["Assignment","Project","Presentation"]},
+ {k:"Study goal",ph:"Finish syllabus",ic:"target",h:265,s:62,rem:[1440],tags:["Finish syllabus","Revise chapters","Complete notes"]},
+ {k:"Other",ph:"Fee deadline",ic:"calendar",h:215,s:8,rem:[0],tags:["Fee deadline","Event"]}
+],ECLASS={k:"Class",ic:"cap",h:150,s:50,rem:[60],tags:["Extra class","Tutorial"]};
+var REMS=[[60,"1 hour"],[180,"3 hours"],[1440,"1 day"],[4320,"3 days"],[10080,"1 week"]];
 var DAYN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var wkStart=6;try{var w0=parseInt(localStorage.getItem("pk_wk"),10);if(w0===0||w0===1||w0===6)wkStart=w0}catch(e){}
-function etype(k){for(var i=0;i<ETYPES.length;i++)if(ETYPES[i].k===k)return ETYPES[i];return ETYPES[6]}
+function etype(k){for(var i=0;i<ETYPES.length;i++)if(ETYPES[i].k===k)return ETYPES[i];return k==="Class"?ECLASS:ETYPES[5]}
 function etone(el,t){el.style.setProperty("--h",t.h);el.style.setProperty("--s",t.s+"%")}
 function ecolor(t){return "hsl("+t.h+" "+t.s+"% 52%)"}
 function todayStr(){return ymd(new Date())}
@@ -1622,15 +1680,15 @@ function whenOf(e){var p=e.date.split("-"),t=(e.time||"09:00").split(":");return
 function cdText(e){var n=dayDiff(e.date);return n<0?(n===-1?"Yesterday":-n+" days ago"):n===0?"Today":n===1?"Tomorrow":"In "+n+" days"}
 function evSort(a,b){var x=a.date+(a.time||"99:99"),y=b.date+(b.time||"99:99");return x<y?-1:x>y?1:0}
 var calView=new Date();calView.setDate(1);
-var calSel=todayStr(),editId=null,eType="Exam",eRemSel=[],remTouched=false,eAlarm=false,alarmTouched=false;
+var calSel=todayStr(),editId=null,eType="CT",eRemSel=[],remTouched=false,eAlarm=false,alarmTouched=false;
 
-function evRow(e,i,onOpen){
+function evRow(e,i,onOpen,noDate){
   var t=etype(e.type),d=document.createElement("div");d.className="ev"+(e.done?" done":"");d.style.animationDelay=Math.min(i||0,8)*30+"ms";etone(d,t);
   var sp=document.createElement("span");sp.className="spine";
   var ci=document.createElement("div");ci.className="ci";etone(ci,t);ci.innerHTML=ic(t.ic,19);
   var tx=document.createElement("div");tx.className="t";
   var b=document.createElement("b");b.textContent=e.title;
-  var s=document.createElement("span");s.textContent=e.type+(e.time?" · "+fmtTime(e.time):"")+(e.alarm?" · Alarm":"")+(e.note?" · "+e.note:"");
+  var s=document.createElement("span");s.textContent=(noDate?e.type:fmtDay(e.date))+(e.time?" · "+fmtTime(e.time):"")+(noDate?"":" · "+e.type)+(e.alarm?" · Alarm":"")+(e.note?" · "+e.note:"");
   tx.appendChild(b);tx.appendChild(s);
   var n=dayDiff(e.date),c=document.createElement("span");c.className="cdchip"+(e.done?"":(n<0?" late":n<=1?" soon":""));c.textContent=e.done?"Done":cdText(e);
   var k=document.createElement("button");k.className="chk";k.type="button";k.innerHTML=ic("check",16);k.setAttribute("aria-label",e.done?"Mark not done":"Mark done");
@@ -1639,15 +1697,27 @@ function evRow(e,i,onOpen){
   d.onclick=function(){(onOpen||openEvent)(e)};return d;
 }
 function renderNext(ev){
-  var box=$("nextCard"),up=ev.filter(function(e){return !e.done&&dayDiff(e.date)>=0}).sort(evSort)[0];
+  var box=$("nextCard"),ups=ev.filter(function(e){return !e.done&&dayDiff(e.date)>=0}).sort(evSort),up=ups[0];
   box.innerHTML="";box.className="next";
-  if(!up){box.className="next empty";box.innerHTML='<div class="eyebrow">Next up</div><div class="nx-empty">Nothing coming up. Tap + to add an exam, CT, lab or study goal.</div>';return}
-  var n=dayDiff(up.date),t=etype(up.type),frac=1-Math.min(n,30)/30,C=2*Math.PI*38;
-  box.innerHTML='<div class="nx-ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="38" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="5"/><circle cx="44" cy="44" r="38" fill="none" stroke="#e8d3a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 44 44)"/></svg><div class="nx-n"><b'+(n===0?' class="sm"':'')+'>'+(n===0?"Today":n)+'</b><span>'+(n===0?"":(n===1?"day":"days"))+'</span></div></div><div class="nx-t"><div class="eyebrow">Next up</div><h3></h3><div class="m"></div><span class="tag"></span></div>';
-  box.querySelector("h3").textContent=up.title;
-  box.querySelector(".m").textContent=fmtDay(up.date)+(up.time?" · "+fmtTime(up.time):"");
-  box.querySelector(".tag").textContent=up.type;
-  box.onclick=function(){openEvent(up)};
+  if(!up){box.className="next empty";box.innerHTML='<div class="eyebrow">Coming soon</div><div class="nx-empty">Nothing planned yet. Tap + to add one.</div>';return}
+  var m=document.createElement("div");m.className="nx-main";
+  var cd=cdText(up);
+  m.innerHTML='<div class="eyebrow">Coming soon</div><h3></h3><div class="m"></div><span class="nx-cd"></span>';
+  m.querySelector("h3").textContent=up.title;
+  m.querySelector(".m").textContent=fmtDay(up.date)+(up.time?" · "+fmtTime(up.time):"");
+  m.querySelector(".nx-cd").textContent=cd;
+  m.onclick=function(){openEvent(up)};box.appendChild(m);
+  var rest=ups.slice(1,3);
+  if(rest.length){
+    var sd=document.createElement("div");sd.className="nx-side";
+    rest.forEach(function(e){
+      var r=document.createElement("button");r.type="button";r.className="nx-mini";
+      var d=document.createElement("i");d.style.background=ecolor(etype(e.type));
+      var t=document.createElement("span");var b1=document.createElement("b");b1.textContent=e.title;var s1=document.createElement("em");s1.textContent=fmtDay(e.date);
+      t.appendChild(b1);t.appendChild(s1);r.appendChild(d);r.appendChild(t);r.onclick=function(){openEvent(e)};sd.appendChild(r);
+    });
+    box.appendChild(sd);
+  }
 }
 function renderGrid(ev){
   var y=calView.getFullYear(),m=calView.getMonth(),g=$("cgrid"),dw=$("dow");
@@ -1656,7 +1726,7 @@ function renderGrid(ev){
   var mk=y+"-"+pad(m+1),inM=ev.filter(function(e){return e.date.slice(0,7)===mk});
   $("cCount").textContent=inM.length?inM.length+(inM.length===1?" event":" events"):"No events";
   var lg={};inM.forEach(function(e){lg[etype(e.type).k]=etype(e.type)});
-  $("cLegend").innerHTML=Object.keys(lg).map(function(k){return '<span><i style="background:'+ecolor(lg[k])+'"></i>'+k+'</span>'}).join("");
+  $("cLegend").innerHTML="";
   dw.innerHTML="";for(var i=0;i<7;i++){var s=document.createElement("span");s.textContent=DAYN[(wkStart+i)%7];dw.appendChild(s)}
   g.innerHTML="";
   var lead=(new Date(y,m,1).getDay()-wkStart+7)%7,days=new Date(y,m+1,0).getDate(),by={};
@@ -1667,15 +1737,20 @@ function renderGrid(ev){
     var ds=y+"-"+pad(m+1)+"-"+pad(d),b=document.createElement("button");b.type="button";
     var col=(lead+d-1)%7,wd=(wkStart+col)%7;b.className="cd"+(ds===td?" today":"")+(ds===calSel?" sel":"")+(wd===5||wd===6?" we":"")+(ds<td?" past":"")+(by[ds]?" has":"");
     var n=document.createElement("span");n.className="dn";n.textContent=d;
-    var dots=document.createElement("span");dots.className="dots";
-    var seen={};(by[ds]||[]).forEach(function(e){var t=etype(e.type);if(!seen[t.k]&&Object.keys(seen).length<3){seen[t.k]=1;var i=document.createElement("i");i.style.background=ecolor(t);dots.appendChild(i)}});
-    b.appendChild(n);b.appendChild(dots);
+    b.appendChild(n);
+    var evs=(by[ds]||[]).slice().sort(evSort);
+    if(evs.length){var lb=document.createElement("span");lb.className="cl";etone(lb,etype(evs[0].type));lb.textContent=evs[0].title;b.appendChild(lb);
+      if(evs.length>1){var cm=document.createElement("span");cm.className="cm";cm.textContent="+"+(evs.length-1);b.appendChild(cm)}}
     b.onclick=function(){calSel=ds;renderCal()};g.appendChild(b);
   })(d)}
-  $("calToday").classList.toggle("hide",calSel===td&&calView.getMonth()===new Date().getMonth());
+  var tdp=td.split("-");$("calToday").innerHTML='<span class="cfd">'+(+tdp[2])+'</span><span class="cfm">'+new Date().toLocaleString("en-US",{month:"short"})+'</span>';
+  $("calToday").classList.toggle("hide",curView!=="cal"||calSel===td&&calView.getMonth()===new Date().getMonth()&&calView.getFullYear()===new Date().getFullYear());
+  var past=ev.filter(function(e){var n=dayDiff(e.date);return n<0&&n>=-7}).sort(function(a,b){return evSort(b,a)});
+  $("pastTitle").classList.toggle("hide",!past.length);$("pastList").classList.toggle("hide",!past.length);
+  $("pastList").innerHTML="";past.forEach(function(e,i){$("pastList").appendChild(evRow(e,i))});
   var day=ev.filter(function(e){return e.date===calSel}).sort(evSort);
   $("dayTitle").textContent=(calSel===td?"Today · "+fmtDay(calSel):fmtDay(calSel))+(day.length?" · "+day.length:"");
-  fillList($("dayList"),day,"Nothing planned. Tap + to add an event.",function(e,i){return evRow(e,i)});
+  fillList($("dayList"),day,"Nothing planned. Tap + to add an event.",function(e,i){return evRow(e,i,null,true)});
 }
 function renderUp(ev){
   var box=$("upBox");box.innerHTML="";
@@ -1714,6 +1789,15 @@ function renderHub(ev){
   var tAll=tasksAll(),tSt=dayStats(todayStr(),tAll);
   $("hubTask").textContent=tAll.length?(tSt.done===tSt.total?"All "+tSt.total+" done today":tSt.done+" of "+tSt.total+" done today"):"Build your daily routine";
   $("hubTaskBar").style.width=(tSt.total?tSt.done/tSt.total*100:0)+"%";
+  var tb=$("hubTodayBox"),tdE=ev.filter(function(e){return !e.done&&dayDiff(e.date)===0}).sort(evSort);
+  tb.classList.toggle("hide",!tdE.length);tb.innerHTML="";
+  if(tdE.length){
+    var hd=document.createElement("div");hd.className="tdh";hd.innerHTML='<span class="eyebrow" style="margin:0">Today</span><span class="tdd"></span>';hd.querySelector(".tdd").textContent=fmtDay(todayStr());tb.appendChild(hd);
+    tdE.forEach(function(e){var t=etype(e.type),r=document.createElement("div");r.className="tdr";etone(r,t);
+      r.innerHTML='<span class="ci">'+ic(t.ic,18)+'</span><div><b></b><span></span></div>';etone(r.firstChild,t);
+      r.querySelector("b").textContent=e.title;r.querySelector(":scope>div>span").textContent=e.type+(e.time?" · "+fmtTime(e.time):" · All day");
+      r.onclick=function(){calSel=e.date;var q=e.date.split("-");calView=new Date(+q[0],+q[1]-1,1);show("cal");renderCal()};tb.appendChild(r)});
+  }
   var soon=up.slice(0,3);$("hubSoonBox").classList.toggle("hide",!soon.length);
   var l=$("hubSoon");l.innerHTML="";soon.forEach(function(e,i){l.appendChild(evRow(e,i,function(x){calSel=x.date;var p=x.date.split("-");calView=new Date(+p[0],+p[1]-1,1);show("cal");renderCal()}))});
 }
@@ -1726,15 +1810,16 @@ $("calPrev").onclick=function(){calView.setMonth(calView.getMonth()-1);renderCal
 $("calNext").onclick=function(){calView.setMonth(calView.getMonth()+1);renderCal()};
 
 $("evSearch").oninput=function(){renderCal()};
+$("cCount").onclick=function(){show("up")};
 $("calToday").onclick=function(){calSel=todayStr();var p=calSel.split("-");calView=new Date(+p[0],+p[1]-1,1);renderCal()};
 /* event sheet */
 function renderETypes(){
-  var box=$("eTypes");box.innerHTML="";
+  var box=$("eTypes");box.innerHTML="";$("eTitle").placeholder=etype(eType).ph||"Event title";
   ETYPES.forEach(function(t){
     var b=document.createElement("button");b.type="button";b.className="cp"+(eType===t.k?" on":"");
     var i=document.createElement("span");i.className="ci";etone(i,t);i.innerHTML=ic(t.ic,14);
     var s=document.createElement("span");s.textContent=t.k;b.appendChild(i);b.appendChild(s);
-    b.onclick=function(){eType=t.k;if(!remTouched)eRemSel=t.rem.slice();if(!alarmTouched){eAlarm=(t.k==="Exam"&&true);$("eAlarm").classList.toggle("on",eAlarm)}renderETypes();renderETags();renderERem()};box.appendChild(b);
+    b.onclick=function(){eType=t.k;renderETypes();renderETags();renderERem()};box.appendChild(b);
   });
 }
 function renderETags(){
@@ -1743,19 +1828,26 @@ function renderETags(){
 }
 function renderERem(){
   var box=$("eRem");box.innerHTML="";
+  var au=document.createElement("button");au.type="button";au.className="chip on";au.textContent="Auto";box.appendChild(au);
   REMS.forEach(function(r){
     var b=document.createElement("button");b.type="button";b.className="chip"+(eRemSel.indexOf(r[0])>=0?" on":"");b.textContent=r[1];
     b.onclick=function(){remTouched=true;var i=eRemSel.indexOf(r[0]);if(i>=0)eRemSel.splice(i,1);else eRemSel.push(r[0]);renderERem()};box.appendChild(b);
   });
-  $("eHint").textContent=$("eTime").value?"Reminders are counted from "+fmtTime($("eTime").value)+".":"No time set, so reminders use 9:00 AM.";
+  var tm=$("eTime").value;
+  $("eHint").textContent=tm?"Auto: 8:00 AM for 3 days before, then "+fmtTime(tm)+" on the day.":"No time set, so auto uses 8:00 AM.";
 }
+function paintAlert(){
+  $("eAlN").classList.toggle("on",!eAlarm);$("eAlA").classList.toggle("on",eAlarm);
+  $("eAlHint").textContent=eAlarm?"Alarm: beep beep, 10 times, on the event day.":"Notification: your phone's normal notification sound.";
+}
+$("eAlN").onclick=function(){eAlarm=false;alarmTouched=true;paintAlert()};
+$("eAlA").onclick=function(){eAlarm=true;alarmTouched=true;paintAlert()};
 $("eTime").oninput=renderERem;
-$("eAlarm").onclick=function(){alarmTouched=true;eAlarm=!eAlarm;this.classList.toggle("on",eAlarm)};
 function openEvent(e,date){
   if(!store)return;
   editId=e?e.id:null;remTouched=!!e;
-  eType=e?e.type:"Exam";eRemSel=e?(e.rem||[]).slice():etype("Exam").rem.slice();
-  alarmTouched=!!e;eAlarm=e?!!e.alarm:(eType==="Exam"&&true);$("eAlarm").classList.toggle("on",eAlarm);
+  eType=e?e.type:"CT";eRemSel=e?(e.rem||[]).filter(function(m){return m>0}):[];
+  alarmTouched=!!e;eAlarm=e?!!e.alarm:false;paintAlert();
   $("eHead").textContent=e?"Edit event":"New event";
   $("eTitle").value=e?e.title:"";$("eDate").value=e?e.date:(date||todayStr());$("eTime").value=e?(e.time||""):"";$("eNote").value=e?(e.note||""):"";
   $("eDelete").classList.toggle("hide",!e);
@@ -1780,16 +1872,25 @@ function LN(){try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capa
 function notifAvail(){return isNative()&&!!window.NATIVE_NOTIF&&!!LN()}
 function hashId(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%100000}
 function remLabel(m){for(var i=0;i<REMS.length;i++)if(REMS[i][0]===m)return REMS[i][1];return ""}
+function pre3On(){try{return localStorage.getItem("pk_pre3")!=="0"}catch(e){return true}}
 function remOn(){try{return localStorage.getItem("pk_remon")!=="0"}catch(e){return true}}
 function reminders(){
   var out=[],now=Date.now();
   if(!remOn())return out;
   list("events").forEach(function(e){
     if(!e||e.done||!e.date||!e.title)return;
-    var w=whenOf(e).getTime();
+    var w=whenOf(e).getTime(),p=e.date.split("-"),hid=hashId(e.id)*10,tm=e.time?" · "+fmtTime(e.time):"";
+    function at8(n){return new Date(+p[0],+p[1]-1,+p[2]-n,8,0,0).getTime()}
+    if(pre3On())[3,2,1].forEach(function(n){
+      var at=at8(n);if(at<=now)return;
+      out.push({id:hid+(9-n),at:at,m:n*1440,e:e,alarm:false,title:e.type+": "+e.title,body:(n===1?"Tomorrow":"In "+n+" days")+" · "+fmtDay(e.date)+tm});
+    });
+    var dat=e.time?w:at8(0);
+    if(dat>now)out.push({id:hid+9,at:dat,m:0,e:e,alarm:!!e.alarm,title:(e.alarm?"Alarm · ":"")+e.type+": "+e.title,body:"Today"+(e.time?" · "+fmtTime(e.time):"")});
     (e.rem||[]).forEach(function(m,i){
+      if(!(m>0))return;
       var at=w-m*60000;if(at<=now)return;
-      out.push({id:hashId(e.id)*10+Math.min(i,9),at:at,m:m,e:e,alarm:!!e.alarm,title:(e.alarm?"Alarm · ":"")+e.type+": "+e.title,body:m===0?"Starting now"+(e.time?" · "+fmtTime(e.time):""):"In "+remLabel(m).replace("1 hour","1 hour").toLowerCase()+(e.time?" · "+fmtTime(e.time):" · "+fmtDay(e.date))});
+      out.push({id:hid+Math.min(i,5),at:at,m:m,e:e,alarm:!!e.alarm,title:(e.alarm?"Alarm · ":"")+e.type+": "+e.title,body:"In "+remLabel(m).toLowerCase()+(e.time?" · "+fmtTime(e.time):" · "+fmtDay(e.date))});
     });
   });
   var all=tasksAll(),td=todayStr();
@@ -1810,11 +1911,11 @@ function ensureNotif(){
   return l.checkPermissions().then(function(p){if(p.display==="granted")return true;return l.requestPermissions().then(function(r){return r.display==="granted"})}).catch(function(){return false});
 }
 var notifSig="",notifTimer=null;
-var CH_ALARM="pk_alarm_v1",CH_REM="pk_remind_v1",chDone=false,NID_TASK=2000001,NID_TEST=2000002;
+var CH_ALARM="pk_alarm_v2",CH_REM="pk_remind_v1",chDone=false,NID_TASK=2000001,NID_TEST=2000002;
 function ensureChannels(){
   var l=LN();if(!l||chDone||!l.createChannel)return Promise.resolve();chDone=true;
   return Promise.all([
-    l.createChannel({id:CH_ALARM,name:"Alarms",description:"Loud alarms for exams and deadlines",importance:5,visibility:1,vibration:true,sound:"alarm.wav"}),
+    l.createChannel({id:CH_ALARM,name:"Alarms",description:"Beep beep alarms for events",importance:5,visibility:1,vibration:true,sound:"alarm.wav"}),
     l.createChannel({id:CH_REM,name:"Reminders",description:"Event and task reminders",importance:4,visibility:1,vibration:true})
   ]).catch(function(){});
 }
@@ -1822,7 +1923,7 @@ function syncNotifs(force){
   if(!notifAvail()||!store)return;
   clearTimeout(notifTimer);
   notifTimer=setTimeout(function(){
-    var l=LN(),r=reminders().slice(0,60),sig=r.map(function(x){return x.id+"@"+x.at+x.title+(x.alarm?"A":"")}).join("|");
+    var l=LN(),r=reminders().slice(0,100),sig=r.map(function(x){return x.id+"@"+x.at+x.title+(x.alarm?"A":"")}).join("|");
     if(sig===notifSig&&!force)return;
     l.checkPermissions().then(function(p){
       if(p.display!=="granted")return;
@@ -1832,10 +1933,12 @@ function syncNotifs(force){
     }).catch(function(){});
   },400);
 }
-function renderRem(){
+function renderRem(){renderPre();
   var tg=$("remTg");tg.classList.toggle("on",remOn());tg.setAttribute("aria-checked",remOn()?"true":"false");
   $("remTxt").textContent=remOn()?(notifAvail()?"On. Alerts arrive even when the app is closed":"On. Shown inside the app"):"Off. No alerts or alarms";
 }
+function renderPre(){var t=$("preTg");t.classList.toggle("on",pre3On());t.setAttribute("aria-checked",pre3On()?"true":"false");$("preTxt").textContent=pre3On()?"On. 8:00 AM notification each day, 3 days before an event":"Off. Reminders only on the event day"}
+$("preTg").onclick=function(){var v=!pre3On();try{localStorage.setItem("pk_pre3",v?"1":"0")}catch(e){}renderPre();syncNotifs(true);toast(v?"3-day heads-up on":"3-day heads-up off")};
 $("remTg").onclick=function(){
   var v=!remOn();try{localStorage.setItem("pk_remon",v?"1":"0")}catch(e){}
   renderRem();
@@ -1852,7 +1955,7 @@ function ringAlarm(title,sub){
   $("alT").textContent=title;$("alS").textContent=sub||"";$("alIc").innerHTML=ic("bell",44);$("alarmBg").classList.remove("hide");
   clearInterval(alTimer);clearTimeout(alStopT);beepOnce();alTimer=setInterval(beepOnce,1500);
   try{if(navigator.vibrate)navigator.vibrate([400,200,400,200,400])}catch(e){}
-  alStopT=setTimeout(stopAlarm,45000);
+  alStopT=setTimeout(stopAlarm,15500);
 }
 function stopAlarm(){clearInterval(alTimer);clearTimeout(alStopT);$("alarmBg").classList.add("hide");try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
 $("alStop").onclick=stopAlarm;
@@ -2083,7 +2186,9 @@ $("tPrev").onclick=function(){if(addDays(tDay,-1)<START_DATE)return;tDay=addDays
 $("tNext").onclick=function(){tDay=addDays(tDay,1);renderTask()};
 
 /* task sheet */
-function renderTTags(){var box=$("tChips");box.innerHTML="";TTAGS.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.onclick=function(){$("tTitle").value=s};box.appendChild(b)})}
+var TTPL=[["Study 2 hours","book",210,"morning"],["Exercise","dumbbell",35,"morning"],["Read 20 pages","book",265,"evening"],["Drink water","drop",190,"any"],["Revise notes","pen",145,"afternoon"],["Practice coding","code",210,"afternoon"],["Sleep early","moon",265,"evening"],["Walk 20 min","heart",350,"evening"]];
+function renderTTags(){var box=$("tChips");box.innerHTML="";TTPL.forEach(function(p){var b=document.createElement("button");b.type="button";b.style.setProperty("--h",p[2]);b.innerHTML='<span class="ti">'+ic(p[1],15)+'</span><span></span>';b.lastChild.textContent=p[0];b.onclick=function(){$("tTitle").value=p[0];if(tDraft){tDraft.icon=p[1];tDraft.hue=p[2];tDraft.part=p[3];paintTSheet()}};box.appendChild(b)})}
+$("tMoreBtn").onclick=function(){var m=$("tMore");m.classList.toggle("hide");this.classList.toggle("open",!m.classList.contains("hide"))};
 function paintTSheet(){
   var d=tDraft;
   var ib=$("tIcons");ib.innerHTML="";TICONS.forEach(function(n){var b=document.createElement("button");b.type="button";b.className=d.icon===n?"on":"";b.innerHTML=ic(n,19);b.onclick=function(){d.icon=n;paintTSheet()};ib.appendChild(b)});
@@ -2102,7 +2207,7 @@ function openTask(t){
   if(!store)return;tEditId=t?t.id:null;
   tDraft={icon:t&&t.icon||"target",hue:t&&t.hue!=null?t.hue:210,days:t?tDays(t).slice():[0,1,2,3,4,5,6],part:t&&t.part||"any",prio:!!(t&&t.prio),alarm:!!(t&&t.alarm)};
   $("tHead").textContent=t?"Edit task":"New daily task";$("tTitle").value=t?t.title:"";$("tTime").value=t&&t.time||"";$("tNote").value=t&&t.note||"";
-  $("tDelete").classList.toggle("hide",!t);renderTTags();paintTSheet();$("tSheetBg").classList.add("show");
+  $("tDelete").classList.toggle("hide",!t);$("tMore").classList.add("hide");$("tMoreBtn").classList.remove("open");renderTTags();paintTSheet();$("tSheetBg").classList.add("show");
   if(!t)setTimeout(function(){$("tTitle").focus()},120);
 }
 function closeTask(){$("tSheetBg").classList.remove("show")}
@@ -2186,7 +2291,7 @@ function renderSettings(){
   $("whatsBox").classList.toggle("hide",!W.length);
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Solid colour category icons, same look in light and dark.","Budget box has a small SET button.","At this pace card is shorter."];
+var WHATS=["Calendar dates show a short event title, no dots.","Auto reminders: 8 AM for 3 days before, then on the event day.","New event: Notification or Alarm (beep beep x10).","Event card on Your spaces on the event day.","Daily tasks: ready-made tasks and a simpler add sheet."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 $("hubSet").onclick=function(){show("settings")};
@@ -2229,7 +2334,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.5.1",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.7.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");

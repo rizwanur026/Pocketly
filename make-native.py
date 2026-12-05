@@ -265,7 +265,7 @@ FILE_PATHS = '''<?xml version="1.0" encoding="utf-8"?>
 
 
 def make_alarm_wav(path):
-    """A loud ~5 second alarm tone (alternating two notes), used by the Alarms notification channel."""
+    """Ten 'beep beep' pairs (about 11 seconds), used by the Alarms notification channel."""
     rate = 22050
     frames = bytearray()
     def tone(freq, secs, vol=0.9):
@@ -277,8 +277,8 @@ def make_alarm_wav(path):
             frames.extend(struct.pack("<h", int(v * vol * env * 20000)))
     def gap(secs):
         frames.extend(b"\x00\x00" * int(rate * secs))
-    for _ in range(6):
-        tone(880, 0.18); gap(0.05); tone(1320, 0.18); gap(0.05); tone(880, 0.18); gap(0.22)
+    for _ in range(10):
+        tone(1000, 0.16); gap(0.10); tone(1000, 0.16); gap(0.60)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
         w.setnchannels(1)
@@ -319,7 +319,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.5.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.7.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
