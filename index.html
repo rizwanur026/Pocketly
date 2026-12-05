@@ -638,6 +638,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
 .pace .note b.neg{color:var(--danger)}.pace .note b.pos{color:var(--ok)}
 .ci,.cr .ci,.ev .ci,:root[data-theme="dark"] .ci,:root[data-theme="dark"] .cr .ci{background:linear-gradient(145deg,hsl(var(--h) var(--s,70%) 58%),hsl(var(--h) var(--s,70%) 42%));color:#fff;box-shadow:0 3px 8px hsl(var(--h) var(--s,70%) 40%/.3)}
 .cp .ci{box-shadow:none}
+.pace .ph{align-items:flex-start}.pace .psent{font-size:13.5px;line-height:1.45}.pace .psent b{font-size:inherit;font-weight:700;font-family:inherit}.pace .psent b.neg{color:var(--danger)}.pace .psent b.pos{color:var(--ok)}.pace .pbar{margin:10px 0 0}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -1412,8 +1413,7 @@ function renderPace(bud,spent,savM,isCur,dim,now){
   else if(isCur&&elapsed>0&&spent>0){
     var proj=spent/elapsed*dim,diff=bud-proj,over=diff<0;
     var pw=Math.min(100,proj/bud*100),sw=Math.min(100,spent/bud*100);
-    h=head("At this pace you will spend <b>"+money(proj)+"</b>")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
-    h+='<div class="note"><b class="'+(over?"neg":"pos")+'">'+money(Math.abs(diff))+(over?" over":" under")+'</b> budget · spent <b>'+money(spent)+'</b> in '+elapsed+(elapsed===1?" day":" days")+'</div>';
+    h=head("At this pace you will spend <b>"+money(proj)+"</b> by month end, <b class=\""+(over?"neg":"pos")+"\">"+money(Math.abs(diff))+(over?" over":" under")+"</b> your budget.")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
   }else if(!isCur&&view<now){
     h=head("You spent <b>"+money(spent)+"</b> of "+money(bud))+'<div class="pbar"><i class="ps" style="width:'+Math.min(100,spent/bud*100)+'%"></i></div><div class="note">This month is over</div>';
   }else h=head("At this pace: add expenses to see")+'<div class="note">Your month-end estimate shows here.</div>';
@@ -2229,7 +2229,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.5.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.5.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
