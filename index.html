@@ -619,6 +619,14 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
 :root[data-theme="dark"] .cd{background:rgba(255,255,255,.045)}
 :root[data-theme="dark"] .cd.we{background:rgba(201,164,94,.14)}
 :root[data-theme="dark"] .cd.empty{background:none}
+.pace .psent{font-size:14.5px;line-height:1.45;margin-top:10px;color:var(--text)}
+.pace .psent b{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--accent-text)}
+.bstat .bgo{font-size:10.5px;padding:3px 9px}
+.bstat .bgo{top:auto;bottom:14px;right:12px}
+.bstat .bgo{position:static;display:inline-block;margin-top:8px;padding:3px 10px}
+.grid .stat{display:flex;flex-direction:column}
+.grid .stat:not(.bstat) .v{margin-top:2px}
+.bstat .bgo{align-self:flex-start}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -767,7 +775,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
     <div id="alert"></div>
     <div class="grid">
       <div class="stat"><div class="eyebrow">Today</div><div class="v" id="today">-</div></div>
-      <button class="stat bstat" id="blink" type="button"><div class="eyebrow">Budget</div><div class="v" id="blVal">-</div><span class="bgo" id="blGo">Edit</span></button>
+      <button class="stat bstat" id="blink" type="button"><div class="eyebrow">Budget</div><div class="v" id="blVal">-</div><span class="bgo" id="blGo">Set budget</span></button>
     </div>
     <div class="pace card" id="pace"></div>
     <div id="recent"></div>
@@ -1332,7 +1340,7 @@ function render(){
   var daysLeft=isCur?daysInMonth-now.getDate()+1:(view>now?daysInMonth:0);
   var todayStr=ymd(now),todaySpent=sum(list0.filter(function(e){return e.date===todayStr}));
   $("today").textContent=isCur?money(todaySpent):"-";
-  $("blVal").textContent=bud>0?money(bud):"Not set";$("blGo").textContent=bud>0?"Edit":"Set";
+  $("blVal").textContent=bud>0?money(bud):"Not set";$("blGo").textContent="Set budget";
   renderPace(bud,spent,savM,isCur,daysInMonth,now);
   renderRecent(E,list0,isCur,todayStr);
 
@@ -1387,17 +1395,17 @@ function renderBudget(E,bud,key,spent,savM){
 }
 function renderPace(bud,spent,savM,isCur,dim,now){
   var el=$("pace"),elapsed=isCur?now.getDate():(view<now?dim:0);
-  function head(v){return '<div class="ph"><div class="phl"><span class="sic sm" data-ic="chart"></span><div class="eyebrow" style="margin:0">At this pace</div></div><div class="pbig">'+v+'</div></div>'}
+  function head(v){return '<div class="ph"><div class="phl"><span class="sic sm" data-ic="chart"></span><div class="eyebrow" style="margin:0">At this pace</div></div></div><div class="psent">'+v+'</div>'}
   var h;
-  if(!(bud>0)){h=head("-")+'<div class="note">Set a budget to see how you are pacing.</div>'}
+  if(!(bud>0)){h=head("Set a budget to see how much you will spend by month end")+''}
   else if(isCur&&elapsed>0&&spent>0){
     var proj=spent/elapsed*dim,diff=bud-proj,over=diff<0;
     var pw=Math.min(100,proj/bud*100),sw=Math.min(100,spent/bud*100);
-    h=head(money(proj))+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
+    h=head("You will spend about <b>"+money(proj)+"</b> by the end of this month")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
     h+='<div class="note">By month end, <b class="'+(over?"neg":"pos")+'">'+money(Math.abs(diff))+(over?" over":" under")+'</b> your budget. Spent <b>'+money(spent)+'</b> in '+elapsed+(elapsed===1?" day":" days")+'.</div>';
   }else if(!isCur&&view<now){
-    h=head(money(spent))+'<div class="pbar"><i class="ps" style="width:'+Math.min(100,spent/bud*100)+'%"></i></div><div class="note">This month is over. Budget was <b>'+money(bud)+'</b>.</div>';
-  }else h=head("-")+'<div class="note">Add expenses to see your pace.</div>';
+    h=head("You spent <b>"+money(spent)+"</b> this month")+'<div class="pbar"><i class="ps" style="width:'+Math.min(100,spent/bud*100)+'%"></i></div><div class="note">This month is over. Budget was <b>'+money(bud)+'</b>.</div>';
+  }else h=head("Add expenses to see how much you will spend by month end")+'';
   el.innerHTML=h;paintIcons();
 }
 function dayHead(label,total){return '<div class="tgh"><h2 class="eyebrow" style="margin:0">'+label+'</h2><span>'+money(total)+'</span></div>'}
@@ -2167,7 +2175,7 @@ function renderSettings(){
   $("whatsBox").classList.toggle("hide",!W.length);
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["All expenses: tap a tag like Bus to see its history, monthly total and average.","Premium calendar look.","What's new shows only the latest update."];
+var WHATS=["At this pace now explains the amount in a sentence.","Budget box has a clear Set budget button."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 $("hubSet").onclick=function(){show("settings")};
@@ -2210,7 +2218,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.4.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.4.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
