@@ -17,7 +17,11 @@ GRADLE = os.path.join("android", "app", "build.gradle")
 
 PLUGIN = '''package com.pocketly.app;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -38,6 +42,35 @@ import java.net.URL;
 public class UpdaterPlugin extends Plugin {
 
     private static volatile int percent = -1;
+
+    @PluginMethod
+    public void widget(PluginCall call) {
+        SharedPreferences.Editor e = getContext().getSharedPreferences(TaskWidget.PREFS, Context.MODE_PRIVATE).edit();
+        e.putString("title", call.getString("title", "Daily tasks"));
+        e.putString("sub", call.getString("sub", ""));
+        e.putString("lines", call.getString("lines", ""));
+        e.apply();
+        TaskWidget.refresh(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void pinWidget(PluginCall call) {
+        boolean ok = false;
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                AppWidgetManager mgr = (AppWidgetManager) getContext().getSystemService(Context.APPWIDGET_SERVICE);
+                if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
+                    ok = mgr.requestPinAppWidget(new ComponentName(getContext(), TaskWidget.class), null, null);
+                }
+            }
+        } catch (Exception ex) {
+            ok = false;
+        }
+        JSObject r = new JSObject();
+        r.put("ok", ok);
+        call.resolve(r);
+    }
 
     @PluginMethod
     public void progress(PluginCall call) {
@@ -210,6 +243,109 @@ public class UpdaterPlugin extends Plugin {
 }
 '''
 
+WIDGET = '''package com.pocketly.app;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.view.View;
+import android.widget.RemoteViews;
+
+public class TaskWidget extends AppWidgetProvider {
+
+    static final String PREFS = "pk_widget";
+
+    static void update(Context c, AppWidgetManager m, int[] ids) {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        int[] rows = { R.id.wT1, R.id.wT2, R.id.wT3, R.id.wT4, R.id.wT5 };
+        String[] lines = sp.getString("lines", "").split("\\n");
+        for (int id : ids) {
+            RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_tasks);
+            v.setTextViewText(R.id.wTitle, sp.getString("title", "Daily tasks"));
+            v.setTextViewText(R.id.wSub, sp.getString("sub", "Open Pocketly to add tasks"));
+            for (int i = 0; i < rows.length; i++) {
+                String s = i < lines.length ? lines[i] : "";
+                v.setTextViewText(rows[i], s);
+                v.setViewVisibility(rows[i], s.length() > 0 ? View.VISIBLE : View.GONE);
+            }
+            Intent in = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            if (in != null) {
+                int fl = PendingIntent.FLAG_UPDATE_CURRENT;
+                if (Build.VERSION.SDK_INT >= 23) {
+                    fl |= PendingIntent.FLAG_IMMUTABLE;
+                }
+                PendingIntent pi = PendingIntent.getActivity(c, 0, in, fl);
+                v.setOnClickPendingIntent(R.id.wRoot, pi);
+            }
+            m.updateAppWidget(id, v);
+        }
+    }
+
+    static void refresh(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, TaskWidget.class));
+        if (ids != null && ids.length > 0) {
+            update(c, m, ids);
+        }
+    }
+
+    @Override
+    public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        update(c, m, ids);
+    }
+}
+'''
+
+def _row(n):
+    return ('    <TextView android:id="@+id/wT%d" android:layout_width="match_parent" android:layout_height="wrap_content" '
+            'android:textColor="#FFFFFF" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" android:paddingTop="2dp" />\n' % n)
+
+
+WIDGET_LAYOUT = ('''<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+    <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#F4E6C6" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#BFD0EA" android:textSize="12sp" android:maxLines="1" android:layout_marginBottom="6dp" />
+''' + "".join(_row(i) for i in range(1, 6)) + '''</LinearLayout>
+''')
+
+WIDGET_BG = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="#0B2140" android:endColor="#2A6BB8" />
+    <corners android:radius="22dp" />
+</shape>
+'''
+
+WIDGET_INFO = '''<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_tasks"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
+'''
+
+RECEIVER = '''    <receiver android:name="com.pocketly.app.TaskWidget" android:exported="true">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data android:name="android.appwidget.provider" android:resource="@xml/task_widget_info" />
+    </receiver>
+'''
+
 MAIN_WITH = '''package com.pocketly.app;
 
 import android.os.Bundle;
@@ -301,6 +437,10 @@ def main_activity_path():
 def add():
     write(os.path.join(JAVA_DIR, "UpdaterPlugin.java"), PLUGIN)
     write(main_activity_path(), MAIN_WITH)
+    write(os.path.join(JAVA_DIR, "TaskWidget.java"), WIDGET)
+    write(os.path.join(RES, "layout", "widget_tasks.xml"), WIDGET_LAYOUT)
+    write(os.path.join(RES, "drawable", "widget_bg.xml"), WIDGET_BG)
+    write(os.path.join(RES, "xml", "task_widget_info.xml"), WIDGET_INFO)
     write(os.path.join(RES, "xml", "file_paths.xml"), FILE_PATHS)
     make_alarm_wav(os.path.join(RES, "raw", "alarm.wav"))
 
@@ -311,6 +451,9 @@ def add():
         if name not in m:
             m = m.replace("</manifest>", '    <uses-permission android:name="android.permission.' + name + '" />\n</manifest>')
             changed = True
+    if "com.pocketly.app.TaskWidget" not in m:
+        m = m.replace("</application>", RECEIVER + "    </application>")
+        changed = True
     if changed:
         write(MANIFEST, m)
 
@@ -319,16 +462,17 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.7.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.8.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
 
 def remove():
     write(main_activity_path(), MAIN_PLAIN)
-    p = os.path.join(JAVA_DIR, "UpdaterPlugin.java")
-    if os.path.exists(p):
-        os.remove(p)
+    for n in ("UpdaterPlugin.java", "TaskWidget.java"):
+        p = os.path.join(JAVA_DIR, n)
+        if os.path.exists(p):
+            os.remove(p)
     print("updater removed")
 
 
