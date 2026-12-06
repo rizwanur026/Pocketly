@@ -2,6 +2,7 @@
 #   python3 make-native.py add      -> adds the in-app updater (download + install) and sets the app version
 #   python3 make-native.py remove   -> puts the plain Capacitor MainActivity back (used if the build fails)
 import glob
+import json
 import math
 import os
 import re
@@ -423,6 +424,44 @@ def make_alarm_wav(path):
         w.writeframes(bytes(frames))
 
 
+SOUNDS = json.loads(r'''{"A":[{"n":"Beep Beep","w":"square","p":[[1000,160,100],[1000,160,600]],"r":10},{"n":"Digital","w":"square","p":[[1400,100,100],[1400,100,100],[1400,100,100],[1400,100,800]],"r":8},{"n":"Siren","w":"sine","p":[[900,350,0],[1200,350,0]],"r":12},{"n":"Bell","w":"tri","p":[[880,300,100],[660,300,500]],"r":8},{"n":"Pulse","w":"square","p":[[600,500,300]],"r":10},{"n":"Rapid","w":"square","p":[[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,500]],"r":9},{"n":"Chime climb","w":"sine","p":[[523,180,40],[659,180,40],[784,180,40],[1047,300,900]],"r":7},{"n":"Retro","w":"square","p":[[440,120,40],[554,120,40],[659,120,40],[880,200,600]],"r":8},{"n":"Double low","w":"tri","p":[[500,250,100],[500,250,800]],"r":8},{"n":"Alert","w":"square","p":[[1000,200,0],[800,200,0],[1000,200,0],[800,200,500]],"r":7}],"N":[{"n":"Ding","w":"sine","p":[[1175,500,0]],"r":1},{"n":"Two tone","w":"sine","p":[[880,150,30],[1175,320,0]],"r":1},{"n":"Pop","w":"sine","p":[[700,110,20],[1000,140,0]],"r":1},{"n":"Drop","w":"sine","p":[[1200,100,10],[900,100,10],[600,220,0]],"r":1},{"n":"Chime","w":"sine","p":[[659,150,20],[880,150,20],[1319,380,0]],"r":1},{"n":"Knock","w":"tri","p":[[300,90,70],[300,110,0]],"r":1},{"n":"Tick tock","w":"sine","p":[[1000,70,140],[800,90,0]],"r":1},{"n":"Glass","w":"sine","p":[[1568,600,0]],"r":1},{"n":"Triple","w":"sine","p":[[1000,90,60],[1000,90,60],[1000,150,0]],"r":1},{"n":"Bubble","w":"sine","p":[[500,90,10],[800,90,10],[1100,180,0]],"r":1}]}''')
+
+
+def make_sound_wav(path, spec, alarm):
+    rate = 22050
+    frames = bytearray()
+    def tone(freq, ms, wave_kind):
+        n = int(rate * ms / 1000.0)
+        for i in range(n):
+            fade = min(1.0, i / 150.0, (n - i) / 300.0)
+            ph = 2 * math.pi * freq * i / rate
+            if wave_kind == "square":
+                v = 1.0 if math.sin(ph) > 0 else -1.0
+                amp = 0.55
+            elif wave_kind == "tri":
+                v = 2.0 / math.pi * math.asin(math.sin(ph))
+                amp = 0.9
+            else:
+                v = math.sin(ph)
+                amp = 0.9
+            if not alarm:
+                fade *= max(0.15, 1.0 - 0.8 * i / n)
+            frames.extend(struct.pack("<h", int(v * amp * fade * 24000)))
+    def gap(ms):
+        frames.extend(b"\x00\x00" * int(rate * ms / 1000.0))
+    for _ in range(spec["r"]):
+        for f, d, g in spec["p"]:
+            tone(f, d, spec["w"])
+            if g:
+                gap(g)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(bytes(frames))
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -443,6 +482,10 @@ def add():
     write(os.path.join(RES, "xml", "task_widget_info.xml"), WIDGET_INFO)
     write(os.path.join(RES, "xml", "file_paths.xml"), FILE_PATHS)
     make_alarm_wav(os.path.join(RES, "raw", "alarm.wav"))
+    for i, sp in enumerate(SOUNDS["A"]):
+        make_sound_wav(os.path.join(RES, "raw", "al%d.wav" % (i + 1)), sp, True)
+    for i, sp in enumerate(SOUNDS["N"]):
+        make_sound_wav(os.path.join(RES, "raw", "nt%d.wav" % (i + 1)), sp, False)
 
     with open(MANIFEST, encoding="utf-8") as f:
         m = f.read()
@@ -462,7 +505,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.8.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.9.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
