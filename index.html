@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f2a4a">
+<meta name="theme-color" content="#050f25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pocketly">
 <meta name="mobile-web-app-capable" content="yes">
@@ -846,6 +846,100 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
 .spc.sq:not(.wide) .sts{grid-template-columns:1fr;gap:6px}
 .spc.sq:not(.wide) .sts>span{flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px}
 .spc.sq:not(.wide) .sts b{font-size:13px}
+
+/* ---- v3.10 premium classic ---- */
+:root{
+  --bg:#f6f0e4;--card:#fffcf5;--text:#0e1a33;--muted:#7a7263;--line:rgba(98,76,36,.14);--track:rgba(14,26,51,.07);
+  --accent:#17345f;--accent-soft:rgba(23,52,95,.08);--accent-text:#17345f;--gold:#b8893f;
+  --shadow:0 1px 2px rgba(60,45,20,.05),0 10px 26px rgba(60,45,20,.09);
+  --hero:linear-gradient(150deg,#08142b 0%,#0f2347 55%,#17345f 100%);
+  --hero-fill:linear-gradient(90deg,#d9b46f,#f6e6bf);--hero-edge:rgba(217,180,111,.3);--hero-shadow:0 18px 40px rgba(8,20,43,.3);
+  --ink:linear-gradient(145deg,#0f2347,#1c3d72);--ink-fg:#fff;--ink-shadow:0 8px 20px rgba(15,35,71,.3);
+  --nav:rgba(250,245,234,.92);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;
+  --ring:rgba(184,137,63,.7);
+}
+:root[data-theme="dark"]{
+  --bg:#070d1a;--card:#0f1a2f;--text:#f2ecde;--muted:#98a1b3;--line:rgba(217,185,127,.14);--track:rgba(255,255,255,.08);
+  --accent:#d9b97f;--accent-soft:rgba(217,185,127,.13);--accent-text:#e8cf9f;--gold:#d9b97f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35);
+  --hero:linear-gradient(150deg,#0b1a33 0%,#12294d 60%,#1a3866 100%);--hero-edge:rgba(217,185,127,.22);--hero-shadow:0 18px 40px rgba(0,0,0,.5);
+  --ink:linear-gradient(145deg,#e6c98f,#b8893f);--ink-fg:#1b1305;--ink-shadow:0 8px 20px rgba(0,0,0,.45);
+  --nav:rgba(8,14,27,.92);--ring:rgba(217,185,127,.75);
+}
+.hero::after{background:linear-gradient(90deg,transparent,rgba(232,201,135,.7),transparent)}
+.card,.list,.stat,.slink{border-radius:22px}
+h2.eyebrow{position:relative;padding-left:12px;color:var(--text);letter-spacing:.18em;font-weight:600}
+h2.eyebrow::before{content:"";position:absolute;left:2px;top:16%;bottom:16%;width:2px;border-radius:2px;background:var(--gold)}
+nav{border-top:1px solid var(--line)}
+nav .tab.on::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--gold);margin-top:1px}
+.fab{box-shadow:0 10px 24px rgba(8,20,43,.4),0 0 0 3px var(--bg),0 0 0 4.5px var(--ring)}
+.sheet{border-top:1px solid rgba(217,180,111,.4)}
+.switch.on{background:linear-gradient(135deg,#e0bf80,#b8893f)}
+.btn{letter-spacing:.02em}
+/* event rows */
+.ev{padding:14px 14px 14px 20px;gap:13px}
+.ev .spine{width:5px;top:14px;bottom:14px;border-radius:0 4px 4px 0}
+:root .ev .ci,:root[data-theme="dark"] .ev .ci{width:46px;height:46px;border-radius:15px;color:#fff;background:linear-gradient(145deg,hsl(var(--h) var(--s,70%) 58%),hsl(var(--h) var(--s,70%) 42%));box-shadow:0 6px 12px hsl(var(--h) 60% 35%/.28)}
+.ev .t b{font-family:var(--serif);font-size:17px;font-weight:600}
+.ev .t span{font-size:12.5px}
+.cdchip{font-size:12.5px;padding:6px 14px;border-radius:16px;background:rgba(52,86,150,.12);color:#2f4c86}
+:root[data-theme="dark"] .cdchip{background:rgba(106,169,240,.14);color:#a9c8f5}
+.cdchip.soon{background:rgba(217,180,111,.3);color:#7a5516}
+:root[data-theme="dark"] .cdchip.soon{background:rgba(217,185,127,.2);color:#ecd29e}
+.cdchip.late{background:rgba(220,80,80,.14);color:var(--danger)}
+.chk{width:34px;height:34px;border-color:rgba(120,100,60,.28)}
+:root[data-theme="dark"] .chk{border-color:rgba(217,185,127,.3)}
+/* hub */
+#hubBanner{display:none;position:absolute;top:0;left:0;right:0;height:360px;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#050f25 0%,#0a1c3d 55%,#10294f 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+body.onhub #hubBanner{display:block}
+#hubBanner::before{content:"";position:absolute;inset:0;background:linear-gradient(104deg,transparent 52%,rgba(130,160,220,.09) 52%,rgba(130,160,220,.09) 66%,transparent 66%,transparent 70%,rgba(130,160,220,.06) 70%,rgba(130,160,220,.06) 84%,transparent 84%)}
+#hubBanner .bw{position:relative;max-width:480px;margin:0 auto;height:100%}
+#hubBanner svg{position:absolute;right:2px;top:66px;width:min(48vw,206px);height:auto;opacity:.95}
+#app{position:relative;z-index:1}
+.hubtop{margin:12px 2px 66px}
+.hubtop .eyebrow{color:rgba(246,230,191,.82);letter-spacing:.3em;font-size:11.5px}
+.hubtop h1{font-size:42px;line-height:1.08;margin:8px 0 0;background:linear-gradient(95deg,#ffffff 0%,#fbeccb 55%,#e2bd78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:4px}
+.hubtop .rule{width:150px;height:3px;margin-top:10px;background:linear-gradient(90deg,transparent,#d9b46f 28%,#f6e6bf 62%,transparent);transform:rotate(-1.5deg)}
+.hubtop .round{width:44px;height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(217,180,111,.4);color:#f2e2bd;box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hubgear{align-items:flex-start}
+.spc.sq{padding:16px;border-radius:26px;gap:13px;box-shadow:0 14px 28px rgba(5,15,40,.32),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -3px 0 -1px var(--gl)}
+.spc.sq.a{--gl:#5aa0e6}.spc.sq.b{--gl:#8a6be0}.spc.sq.c{--gl:#d9b46f}
+.spc.sq.a::before{background:linear-gradient(160deg,#18396d 0%,#0d2347 62%,#0a1a38 100%)}
+.spc.sq.b::before{background:linear-gradient(160deg,#37327e 0%,#252060 62%,#181545 100%)}
+.spc.sq.c::before{background:linear-gradient(160deg,#12305e 0%,#0b2045 70%,#08172f 100%)}
+.spc.sq .ico{width:44px;height:44px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.spc.sq .ico svg{width:22px;height:22px}
+.spc.sq.a .ico{background:linear-gradient(145deg,#f0f8ff,#9cc6f5);color:#14396e}
+.spc.sq.b .ico{background:linear-gradient(145deg,#f4f0ff,#b8a5f2);color:#3b2d8c}
+.spc.sq.c .ico{background:linear-gradient(145deg,#fbefd0,#d9b46f);color:#4a3510}
+.spc.sq h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.005em}
+.spc.sq .go{width:30px;height:30px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#f4e6c6}
+.spc.sq:not(.wide) .sts{grid-template-columns:1fr;gap:8px}
+.spc.sq:not(.wide) .sts>span{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+.sts>span{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.sts em{font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.68)}
+.sts b{font-family:var(--serif);font-size:18px;font-weight:500;color:#fff}
+.spc.sq.wide .sts b{font-size:24px}
+.spc.sq.wide::after{display:block;content:"";right:-8px;top:auto;bottom:-22px;left:auto;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.02) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,.16)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);z-index:-1}
+.hc2{border-radius:24px;padding:16px;gap:10px;background:linear-gradient(160deg,#12305e 0%,#0b2045 65%,#08172f 100%);box-shadow:0 12px 24px rgba(5,15,40,.28),inset 0 0 0 1px rgba(255,255,255,.1)}
+#hubTodayBox{background:linear-gradient(160deg,#12305e 0%,#0b2045 65%,#08172f 100%)}
+.hl1{color:#e8c987;letter-spacing:.16em;font-size:11px}
+.hst{gap:5px}.hst>span{min-width:0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:12px;padding:6px 6px}
+.hst em{font-size:8.5px;letter-spacing:.04em;color:rgba(255,255,255,.7)}
+.hst b{font-family:var(--serif);font-size:19px;font-weight:500}
+.hc2 .hbar{background:rgba(255,255,255,.12)}
+.hc2 .hbar i{background:linear-gradient(90deg,#d9b46f,#f6e6bf)}
+.hc2 .hsub{font-family:var(--serif);font-size:14px;color:#efe4c8}
+.tdt{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.tdm{font-size:13px;color:rgba(255,255,255,.8)}
+.tdc{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;color:#3b2a08;background:linear-gradient(145deg,#f6e3b5,#d9b46f);padding:5px 15px;border-radius:15px}
+.hh2{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.hh2 .hh{margin:0}
+.viewall{background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:15px;color:var(--gold);display:flex;align-items:center;gap:6px;padding:4px 2px}
+.viewall svg{width:16px;height:16px}
+#hubEvBox .list{border-radius:26px}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -866,6 +960,22 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
   <div class="lfoot">Your data is saved to your account and works offline too.</div>
 </div></div>
 
+<div id="hubBanner" aria-hidden="true"><div class="bw"><svg viewBox="0 0 200 190" fill="none">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3b5"/><stop offset="1" stop-color="#c79a4c"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3d74"/><stop offset="1" stop-color="#0a1a3a"/></linearGradient></defs>
+<rect x="10" y="140" width="186" height="34" rx="6" fill="url(#nv)" stroke="#6f88b8" stroke-opacity=".35"/>
+<rect x="150" y="144" width="42" height="26" rx="3" fill="#eadcb9"/><path d="M154 150h34M154 156h34M154 162h34" stroke="#b9a373" stroke-width="1"/>
+<rect x="24" y="143" width="6" height="28" fill="url(#gd)"/>
+<rect x="26" y="108" width="162" height="32" rx="6" fill="url(#nv)" stroke="#6f88b8" stroke-opacity=".35"/>
+<rect x="148" y="112" width="36" height="24" rx="3" fill="#eadcb9"/><path d="M152 118h28M152 124h28M152 130h28" stroke="#b9a373" stroke-width="1"/>
+<rect x="40" y="111" width="5" height="26" fill="url(#gd)"/>
+<rect x="38" y="78" width="140" height="30" rx="6" fill="#16325f" stroke="#6f88b8" stroke-opacity=".35"/>
+<rect x="140" y="82" width="34" height="22" rx="3" fill="#eadcb9"/><path d="M144 88h26M144 94h26M144 100h26" stroke="#b9a373" stroke-width="1"/>
+<rect x="52" y="81" width="5" height="24" fill="url(#gd)"/>
+<path d="M62 56v20c0 7 21 13 48 13s48-6 48-13V56" fill="#091733" stroke="#6f88b8" stroke-opacity=".3"/>
+<path d="M18 50L110 18l92 32-92 32z" fill="url(#nv)" stroke="#8fa8d6" stroke-opacity=".5"/>
+<path d="M110 50l62 4v34" stroke="url(#gd)" stroke-width="2.4" stroke-linecap="round"/><circle cx="110" cy="50" r="3.5" fill="url(#gd)"/>
+<path d="M168 86h8l2 22h-12z" fill="url(#gd)"/></svg></div></div>
 <div id="app">
   <header id="mainHeader" class="hide">
     <div class="hl">
@@ -945,7 +1055,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
       <div class="hc2 hide" id="hubTodayBox"></div>
     </div>
     <div id="hubEvBox">
-      <h2 class="eyebrow hh">Upcoming events</h2>
+      <div class="hh2"><h2 class="eyebrow hh">Upcoming events</h2><button class="viewall" id="hubAll" type="button">View All <span data-ic="right"></span></button></div>
       <div class="list" id="hubSoon"></div>
     </div>
   </section>
@@ -1304,7 +1414,7 @@ var themePref="auto",theme="light";
 try{themePref=localStorage.getItem("khoroch_theme")||"auto"}catch(e){}
 function effTheme(){return themePref==="auto"?((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"):themePref}
 function applyTheme(){theme=effTheme();document.documentElement.setAttribute("data-theme",theme);
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",theme==="dark"?"#070c14":"#0f2a4a")}
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",theme==="dark"?"#070d1a":"#050f25")}
 
 /* ---------- local-first store (per account) ---------- */
 var uid=null,user=null,store=null;
@@ -1506,7 +1616,7 @@ function show(v){
   $("fab").setAttribute("aria-label",mode==="cal"?"Add event":mode==="task"?"Add task":"Add expense");
   if(v==="allexp")renderAll();
   if(v!=="cal")$("calToday").classList.add("hide");else if(store)renderCal();
-  $("app").classList.toggle("hubv",v==="hub");
+  $("app").classList.toggle("hubv",v==="hub");document.body.classList.toggle("onhub",v==="hub");
   window.scrollTo(0,0);
 }
 $("hubBtn").onclick=$("calHubBtn").onclick=$("taskHubBtn").onclick=function(){show("hub")};
@@ -2189,7 +2299,7 @@ function syncNotifs(force){
     l.checkPermissions().then(function(p){
       if(p.display!=="granted")return;
       return ensureChannels().then(function(){return l.getPending()}).then(function(q){var old=(q.notifications||[]).filter(function(n){return +n.id<2000000});return old.length?l.cancel({notifications:old.map(function(n){return {id:n.id}})}):null})
-      .then(function(){return r.length?l.schedule({notifications:r.map(function(x){return {id:x.id,title:x.title,body:x.body,channelId:x.alarm?chAlarm():chNotif(),schedule:{at:new Date(x.at),allowWhileIdle:true}}})}):null})
+      .then(function(){return r.length?l.schedule({notifications:r.map(function(x){return {id:x.id,title:x.title,body:x.body,channelId:x.alarm?chAlarm():chNotif(),smallIcon:"ic_stat_pocketly",schedule:{at:new Date(x.at),allowWhileIdle:true}}})}):null})
       .then(function(){notifSig=sig});
     }).catch(function(){});
   },400);
@@ -2248,7 +2358,7 @@ function syncTaskRem(){
   l.checkPermissions().then(function(p){
     if(on&&p.display!=="granted")return;
     return l.getPending().then(function(q){var old=(q.notifications||[]).filter(function(n){return (+n.id>=TN_BASE&&+n.id<TN_BASE+1000)||+n.id===NID_TASK});return old.length?l.cancel({notifications:old.map(function(n){return {id:n.id}})}):null})
-    .then(function(){if(!list0.length)return null;return ensureChannels().then(function(){return l.schedule({notifications:list0.map(function(x){return {id:x.id,title:x.title,body:x.body,channelId:chTask(),schedule:{at:new Date(x.at),allowWhileIdle:true}}})})})})
+    .then(function(){if(!list0.length)return null;return ensureChannels().then(function(){return l.schedule({notifications:list0.map(function(x){return {id:x.id,title:x.title,body:x.body,channelId:chTask(),smallIcon:"ic_stat_pocketly",schedule:{at:new Date(x.at),allowWhileIdle:true}}})})})})
     .then(function(){tnSig=sig});
   }).catch(function(){});
 }
@@ -2559,8 +2669,8 @@ function fcSched(f){
   if(!f||!notifAvail())return;
   var t=f.tid?mat("tasks")[f.tid]:null,nm=t?t.title+" · ":"";
   ensureNotif().then(function(ok){if(!ok)return;return ensureChannels().then(function(){return LN().cancel({notifications:[{id:NID_FOCUS},{id:NID_FOCUS+1}]})}).then(function(){
-    var arr=[{id:NID_FOCUS,title:"Alarm · Focus complete",body:nm+f.mins+" minutes done",channelId:chAlarm(),schedule:{at:new Date(f.end),allowWhileIdle:true}}];
-    if(f.end-Date.now()>300000+5000)arr.push({id:NID_FOCUS+1,title:"Focus ends in 5 minutes",body:nm+"Almost there",channelId:chNotif(),schedule:{at:new Date(f.end-300000),allowWhileIdle:true}});
+    var arr=[{id:NID_FOCUS,title:"Alarm · Focus complete",body:nm+f.mins+" minutes done",channelId:chAlarm(),smallIcon:"ic_stat_pocketly",schedule:{at:new Date(f.end),allowWhileIdle:true}}];
+    if(f.end-Date.now()>300000+5000)arr.push({id:NID_FOCUS+1,title:"Focus ends in 5 minutes",body:nm+"Almost there",channelId:chNotif(),smallIcon:"ic_stat_pocketly",schedule:{at:new Date(f.end-300000),allowWhileIdle:true}});
     return LN().schedule({notifications:arr});
   })}).catch(function(){});
 }
@@ -2624,7 +2734,7 @@ function renderSettings(){
 var WHATS=["New Your spaces layout with solid cards.","Settings tidied, 10 alarm and 10 notification sounds.","Bangladesh holidays list you can add to your calendar.","Coming soon card, today events and 6 AM auto reminders.","Daily tasks: swipe options, running time, start time, +5 focus.","New premium Progress page."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
-$("hubSet").onclick=function(){show("settings")};
+$("hubSet").onclick=function(){show("settings")};$("hubAll").onclick=function(){show("up")};
 
 /* back button closes pop-ups instead of leaving the app */
 (function(){
@@ -2665,7 +2775,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.9.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.10.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");

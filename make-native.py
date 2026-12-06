@@ -468,6 +468,17 @@ def write(path, text):
         f.write(text)
 
 
+STAT_ICON = """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,3.5h12a2.5,2.5 0,0 1,2.5 2.5v0.5a2.5,2.5 0,0 1,-2.5 2.5h-12a2.5,2.5 0,0 1,-2.5 -2.5v-0.5a2.5,2.5 0,0 1,2.5 -2.5z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,10h9a2.5,2.5 0,0 1,2.5 2.5v0.5a2.5,2.5 0,0 1,-2.5 2.5h-9a2.5,2.5 0,0 1,-2.5 -2.5v-0.5a2.5,2.5 0,0 1,2.5 -2.5z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,16.5h12a2.5,2.5 0,0 1,2.5 2.5v0.5a2.5,2.5 0,0 1,-2.5 2.5h-12a2.5,2.5 0,0 1,-2.5 -2.5v-0.5a2.5,2.5 0,0 1,2.5 -2.5z"/>
+</vector>
+"""
+
+
 def main_activity_path():
     found = glob.glob(os.path.join("android", "app", "src", "main", "java", "**", "MainActivity.java"), recursive=True)
     return found[0] if found else os.path.join(JAVA_DIR, "MainActivity.java")
@@ -479,6 +490,7 @@ def add():
     write(os.path.join(JAVA_DIR, "TaskWidget.java"), WIDGET)
     write(os.path.join(RES, "layout", "widget_tasks.xml"), WIDGET_LAYOUT)
     write(os.path.join(RES, "drawable", "widget_bg.xml"), WIDGET_BG)
+    write(os.path.join(RES, "drawable", "ic_stat_pocketly.xml"), STAT_ICON)
     write(os.path.join(RES, "xml", "task_widget_info.xml"), WIDGET_INFO)
     write(os.path.join(RES, "xml", "file_paths.xml"), FILE_PATHS)
     make_alarm_wav(os.path.join(RES, "raw", "alarm.wav"))
