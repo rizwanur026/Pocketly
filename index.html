@@ -842,7 +842,7 @@ h2.eyebrow .cn{display:inline-flex;min-width:18px;height:18px;padding:0 5px;bord
 .pgb{display:block;height:5px;border-radius:5px;background:var(--track);margin-top:5px;overflow:hidden}.pgb u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2a6bb8,#5aa0e6)}
 .pgr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}.pgr strong{font-size:15px;font-weight:700}
 .pgr .dots7 i{width:11px;height:11px;border-radius:4px}
-.spc.sq:not(.wide) .go{display:none}
+
 .spc.sq:not(.wide) .sts{grid-template-columns:1fr;gap:6px}
 .spc.sq:not(.wide) .sts>span{flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px}
 .spc.sq:not(.wide) .sts b{font-size:13px}
@@ -940,6 +940,16 @@ body.onhub #hubBanner{display:block}
 .viewall{background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:15px;color:var(--gold);display:flex;align-items:center;gap:6px;padding:4px 2px}
 .viewall svg{width:16px;height:16px}
 #hubEvBox .list{border-radius:26px}
+
+/* ---- v3.10.1 ---- */
+.spc.sq{padding:16px 16px 18px}
+.spc.sq:not(.wide) .top{flex-wrap:wrap;row-gap:14px}
+.spc.sq:not(.wide) .top h3{order:3;flex:0 0 100%;font-size:23px}
+.spc.sq .go{margin-left:auto}
+.spc.sq.wide{padding:16px 18px}
+.spc.sq.wide::after{display:none}
+.tdin{display:flex;flex-direction:column;gap:10px;flex:1;transform-origin:50% 50%;transition:opacity .3s ease,transform .32s ease}
+.tdin.out{opacity:0;transform:perspective(520px) rotateX(-80deg)}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -1039,15 +1049,12 @@ body.onhub #hubBanner{display:block}
     <div class="hgrid">
       <button class="spc a sq" id="goExp" type="button">
         <span class="top"><span class="ico" data-ic="wallet"></span><h3>Expenses</h3><span class="go" data-ic="right"></span></span>
-        <span class="sts"><span><em>Spent</em><b id="hubExpS">-</b></span><span><em>Left</em><b id="hubExpL">-</b></span></span>
       </button>
       <button class="spc b sq" id="goCal" type="button">
         <span class="top"><span class="ico" data-ic="calendar"></span><h3>Calendar</h3><span class="go" data-ic="right"></span></span>
-        <span class="sts"><span><em>Ahead</em><b id="hubCalN">-</b></span><span><em>Dates</em><b id="hubCalD">-</b></span></span>
       </button>
       <button class="spc c sq wide" id="goTask" type="button">
         <span class="top"><span class="ico" data-ic="check"></span><h3>Daily tasks</h3><span class="go" data-ic="right"></span></span>
-        <span class="sts"><span><em>Done</em><b id="hubTaskD">-</b></span><span><em>Left</em><b id="hubTaskL">-</b></span></span>
       </button>
     </div>
     <div class="hrow" id="hrow">
@@ -2116,28 +2123,30 @@ function renderUp(ev){
 }
 function notifyAt(e){return e.time?evAt(e):new Date(+e.date.slice(0,4),+e.date.slice(5,7)-1,+e.date.slice(8,10),6,0,0).getTime()}
 function isUpcoming(e){if(e.done)return false;var n=dayDiff(e.date);return n>=1||(n===0&&Date.now()<notifyAt(e))}
+var tdTimer=0,tdIdx=0,tdList=[];
 function renderHub(ev){
   var M=mat("months"),key=mkey(now0()),cfg=cfgFor(M,key),exps=list("expenses"),spent=sum(exps.filter(function(e){return e.date.slice(0,7)===key}));
   var first=(user&&user.name?user.name.split(" ")[0]:"");
   $("hubHello").textContent=first?"Hello, "+first:"Welcome";
-  $("hubExpS").textContent=money(spent);
-  $("hubExpL").textContent=cfg.budget>0?money(cfg.budget-spent):"No budget";
   var up=ev.filter(isUpcoming).sort(evSort);
-  $("hubCalN").textContent=up.length?String(up.length):"None";
-  var ds=up.slice(0,2).map(function(e){return +e.date.slice(8,10)}),mn=up.length?new Date(2026,+up[Math.min(1,up.length-1)].date.slice(5,7)-1,1).toLocaleString("en-US",{month:"short"}):"";
-  $("hubCalD").textContent=up.length?ds.join(" · ")+" "+mn:"-";
   var tAll=tasksAll(),tSt=dayStats(todayStr(),tAll),left=tSt.total-tSt.done,pc=tSt.total?Math.round(tSt.done/tSt.total*100):0;
-  $("hubTaskD").textContent=tSt.done;$("hubTaskL").textContent=left;
   $("hubTaskCard").innerHTML='<span class="hl1">Tasks today</span><span class="hst"><span><em>Total</em><b>'+tSt.total+'</b></span><span><em>Done</em><b>'+tSt.done+'</b></span><span><em>Left</em><b>'+left+'</b></span></span><span class="hbar"><i style="width:'+pc+'%"></i></span><span class="hsub">'+(tSt.total?pc+"% complete":"Tap to add tasks")+'</span>';
   $("hubTaskCard").onclick=function(){show("task")};
   var tb=$("hubTodayBox"),tdE=ev.filter(function(e){return !e.done&&dayDiff(e.date)===0}).sort(evSort);
-  tb.classList.toggle("hide",!tdE.length);tb.innerHTML="";
+  clearInterval(tdTimer);tdTimer=0;tb.classList.toggle("hide",!tdE.length);tb.innerHTML="";
   if(tdE.length){
-    var nowT=Date.now(),e0=tdE.filter(function(e){return notifyAt(e)>nowT})[0]||tdE[0],t0=etype(e0.type),pend=notifyAt(e0)>nowT;
-    tb.innerHTML='<span class="hl1">Today · '+fmtDay(todayStr()).split(",")[1].trim()+'</span><b class="tdt"></b><span class="tdm"></span><span class="tdc"></span>';
-    tb.querySelector(".tdt").textContent=e0.title;
-    tb.querySelector(".tdm").textContent=e0.type+(e0.tag?" · "+e0.tag:"")+(e0.time?" · "+fmtTime(e0.time):" · All day");
-    tb.querySelector(".tdc").textContent=(pend?cdLive(e0):"Today")+(tdE.length>1?"  ·  +"+(tdE.length-1)+" more":"");
+    tb.innerHTML='<span class="hl1">Today · '+fmtDay(todayStr()).split(",")[1].trim()+'</span><div class="tdin"><b class="tdt"></b><span class="tdm"></span><span class="tdc"></span></div>';
+    tdList=tdE;if(tdIdx>=tdList.length)tdIdx=0;
+    var paintTd=function(e0){var pend=notifyAt(e0)>Date.now();
+      tb.querySelector(".tdt").textContent=e0.title;
+      tb.querySelector(".tdm").textContent=e0.type+(e0.tag?" · "+e0.tag:"")+(e0.time?" · "+fmtTime(e0.time):" · All day");
+      tb.querySelector(".tdc").textContent=pend?cdLive(e0):"Today"};
+    paintTd(tdList[tdIdx]);
+    if(tdList.length>1)tdTimer=setInterval(function(){
+      if(curView!=="hub"||document.hidden)return;
+      var bx=tb.querySelector(".tdin");if(!bx)return;
+      bx.classList.add("out");
+      setTimeout(function(){tdIdx=(tdIdx+1)%tdList.length;paintTd(tdList[tdIdx]);bx.classList.remove("out")},320)},4000);
     tb.onclick=function(){calSel=todayStr();var q=calSel.split("-");calView=new Date(+q[0],+q[1]-1,1);show("cal");renderCal()};
   }
   var soon=up.slice(0,3);$("hubEvBox").classList.toggle("hide",!soon.length);
@@ -2775,7 +2784,7 @@ $("hubSet").onclick=function(){show("settings")};$("hubAll").onclick=function(){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.10.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.10.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
