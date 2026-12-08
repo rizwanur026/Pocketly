@@ -46,13 +46,44 @@ public class UpdaterPlugin extends Plugin {
 
     @PluginMethod
     public void widget(PluginCall call) {
-        SharedPreferences.Editor e = getContext().getSharedPreferences(TaskWidget.PREFS, Context.MODE_PRIVATE).edit();
-        e.putString("title", call.getString("title", "Daily tasks"));
+        SharedPreferences sp = getContext().getSharedPreferences(TaskWidget.PREFS, Context.MODE_PRIVATE);
+        JSObject r = new JSObject();
+        String pend = sp.getString("ops", "[]");
+        if (pend != null && pend.length() > 2) {
+            r.put("pending", true);
+            call.resolve(r);
+            return;
+        }
+        SharedPreferences.Editor e = sp.edit();
+        e.putString("title", call.getString("title", "Today"));
         e.putString("sub", call.getString("sub", ""));
-        e.putString("lines", call.getString("lines", ""));
+        e.putString("tasks", call.getString("tasks", "[]"));
+        e.putString("ds", call.getString("ds", ""));
         e.apply();
         TaskWidget.refresh(getContext());
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void widgetCal(PluginCall call) {
+        SharedPreferences.Editor e = getContext().getSharedPreferences(CalendarWidget.PREFS, Context.MODE_PRIVATE).edit();
+        e.putString("ev", call.getString("ev", "{}"));
+        e.putString("hol", call.getString("hol", "{}"));
+        Integer ws = call.getInt("ws", 6);
+        e.putInt("ws", ws == null ? 6 : ws.intValue());
+        e.apply();
+        CalendarWidget.refresh(getContext());
         call.resolve();
+    }
+
+    @PluginMethod
+    public void widgetOps(PluginCall call) {
+        SharedPreferences sp = getContext().getSharedPreferences(TaskWidget.PREFS, Context.MODE_PRIVATE);
+        String ops = sp.getString("ops", "[]");
+        sp.edit().putString("ops", "[]").apply();
+        JSObject r = new JSObject();
+        r.put("ops", ops);
+        call.resolve(r);
     }
 
     @PluginMethod
@@ -62,7 +93,9 @@ public class UpdaterPlugin extends Plugin {
             if (Build.VERSION.SDK_INT >= 26) {
                 AppWidgetManager mgr = (AppWidgetManager) getContext().getSystemService(Context.APPWIDGET_SERVICE);
                 if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
-                    ok = mgr.requestPinAppWidget(new ComponentName(getContext(), TaskWidget.class), null, null);
+                    String which = call.getString("which", "task");
+                    Class<?> cls = "cal".equals(which) ? CalendarWidget.class : TaskWidget.class;
+                    ok = mgr.requestPinAppWidget(new ComponentName(getContext(), cls), null, null);
                 }
             }
         } catch (Exception ex) {
@@ -253,35 +286,71 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Build;
 import android.view.View;
 import android.widget.RemoteViews;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class TaskWidget extends AppWidgetProvider {
 
     static final String PREFS = "pk_widget";
+    static final String ACT = "com.pocketly.app.TASK_TOGGLE";
+
+    static int flags() {
+        int f = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= 23) {
+            f |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        return f;
+    }
 
     static void update(Context c, AppWidgetManager m, int[] ids) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        int[] rows = { R.id.wT1, R.id.wT2, R.id.wT3, R.id.wT4, R.id.wT5 };
-        String[] lines = sp.getString("lines", "").split("\\n");
+        int[] rows = { R.id.wR1, R.id.wR2, R.id.wR3, R.id.wR4, R.id.wR5 };
+        int[] chks = { R.id.wK1, R.id.wK2, R.id.wK3, R.id.wK4, R.id.wK5 };
+        int[] names = { R.id.wN1, R.id.wN2, R.id.wN3, R.id.wN4, R.id.wN5 };
+        int[] subs = { R.id.wS1, R.id.wS2, R.id.wS3, R.id.wS4, R.id.wS5 };
+        JSONArray arr;
+        try {
+            arr = new JSONArray(sp.getString("tasks", "[]"));
+        } catch (Exception e) {
+            arr = new JSONArray();
+        }
         for (int id : ids) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_tasks);
-            v.setTextViewText(R.id.wTitle, sp.getString("title", "Daily tasks"));
+            v.setTextViewText(R.id.wTitle, sp.getString("title", "Today"));
             v.setTextViewText(R.id.wSub, sp.getString("sub", "Open Pocketly to add tasks"));
             for (int i = 0; i < rows.length; i++) {
-                String s = i < lines.length ? lines[i] : "";
-                v.setTextViewText(rows[i], s);
-                v.setViewVisibility(rows[i], s.length() > 0 ? View.VISIBLE : View.GONE);
-            }
-            Intent in = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
-            if (in != null) {
-                int fl = PendingIntent.FLAG_UPDATE_CURRENT;
-                if (Build.VERSION.SDK_INT >= 23) {
-                    fl |= PendingIntent.FLAG_IMMUTABLE;
+                if (i < arr.length()) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) {
+                        v.setViewVisibility(rows[i], View.GONE);
+                        continue;
+                    }
+                    boolean done = o.optInt("d", 0) == 1;
+                    v.setViewVisibility(rows[i], View.VISIBLE);
+                    v.setTextViewText(names[i], o.optString("t", ""));
+                    v.setTextViewText(subs[i], o.optString("s", ""));
+                    v.setTextColor(names[i], done ? 0x99FFFFFF : 0xFFFFFFFF);
+                    v.setTextViewText(chks[i], done ? "\\u2713" : "");
+                    v.setInt(chks[i], "setBackgroundResource", done ? R.drawable.chk_on : R.drawable.chk_off);
+                    Intent in = new Intent(c, TaskWidget.class);
+                    in.setAction(ACT);
+                    in.setData(Uri.parse("pk://task/" + i));
+                    in.putExtra("tid", o.optString("i", ""));
+                    v.setOnClickPendingIntent(chks[i], PendingIntent.getBroadcast(c, 100 + i, in, flags()));
+                } else {
+                    v.setViewVisibility(rows[i], View.GONE);
                 }
-                PendingIntent pi = PendingIntent.getActivity(c, 0, in, fl);
-                v.setOnClickPendingIntent(R.id.wRoot, pi);
+            }
+            int extra = arr.length() - rows.length;
+            v.setTextViewText(R.id.wMore, extra > 0 ? "+" + extra + " more" : "");
+            v.setViewVisibility(R.id.wMore, extra > 0 ? View.VISIBLE : View.GONE);
+            Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            if (open != null) {
+                v.setOnClickPendingIntent(R.id.wHead, PendingIntent.getActivity(c, 0, open, flags()));
             }
             m.updateAppWidget(id, v);
         }
@@ -295,6 +364,42 @@ public class TaskWidget extends AppWidgetProvider {
         }
     }
 
+    static void toggle(Context c, String tid) {
+        if (tid == null || tid.length() == 0) {
+            return;
+        }
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        try {
+            JSONArray arr = new JSONArray(sp.getString("tasks", "[]"));
+            boolean nd = false;
+            for (int k = 0; k < arr.length(); k++) {
+                JSONObject o = arr.getJSONObject(k);
+                if (tid.equals(o.optString("i", ""))) {
+                    nd = o.optInt("d", 0) != 1;
+                    o.put("d", nd ? 1 : 0);
+                }
+            }
+            JSONArray ops = new JSONArray(sp.getString("ops", "[]"));
+            JSONObject op = new JSONObject();
+            op.put("i", tid);
+            op.put("ds", sp.getString("ds", ""));
+            op.put("d", nd ? 1 : 0);
+            ops.put(op);
+            sp.edit().putString("tasks", arr.toString()).putString("ops", ops.toString()).apply();
+        } catch (Exception e) {
+            // ignore
+        }
+        refresh(c);
+    }
+
+    @Override
+    public void onReceive(Context c, Intent i) {
+        super.onReceive(c, i);
+        if (i != null && ACT.equals(i.getAction())) {
+            toggle(c, i.getStringExtra("tid"));
+        }
+    }
+
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         update(c, m, ids);
@@ -302,9 +407,144 @@ public class TaskWidget extends AppWidgetProvider {
 }
 '''
 
-def _row(n):
-    return ('    <TextView android:id="@+id/wT%d" android:layout_width="match_parent" android:layout_height="wrap_content" '
-            'android:textColor="#FFFFFF" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" android:paddingTop="2dp" />\n' % n)
+CAL_WIDGET = '''package com.pocketly.app;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.widget.RemoteViews;
+import java.util.Calendar;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class CalendarWidget extends AppWidgetProvider {
+
+    static final String PREFS = "pk_widget_cal";
+    static final String[] MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
+    static final String[] DN = { "S", "M", "T", "W", "T", "F", "S" };
+
+    static void update(Context c, AppWidgetManager m, int[] ids) {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        JSONObject ev;
+        JSONObject hol;
+        try {
+            ev = new JSONObject(sp.getString("ev", "{}"));
+        } catch (Exception e) {
+            ev = new JSONObject();
+        }
+        try {
+            hol = new JSONObject(sp.getString("hol", "{}"));
+        } catch (Exception e) {
+            hol = new JSONObject();
+        }
+        int ws = sp.getInt("ws", 6);
+        Calendar now = Calendar.getInstance();
+        int y = now.get(Calendar.YEAR);
+        int mo = now.get(Calendar.MONTH);
+        int today = now.get(Calendar.DAY_OF_MONTH);
+        Calendar first = Calendar.getInstance();
+        first.set(y, mo, 1, 0, 0, 0);
+        int dow = first.get(Calendar.DAY_OF_WEEK) - 1;
+        int lead = (dow - ws + 7) % 7;
+        int dim = first.getActualMaximum(Calendar.DAY_OF_MONTH);
+        String pkg = c.getPackageName();
+        for (int id : ids) {
+            RemoteViews v = new RemoteViews(pkg, R.layout.widget_cal);
+            v.setTextViewText(R.id.cwTitle, MONTHS[mo] + " " + y);
+            for (int k = 0; k < 7; k++) {
+                int did = c.getResources().getIdentifier("cwD" + k, "id", pkg);
+                if (did != 0) {
+                    v.setTextViewText(did, DN[(ws + k) % 7]);
+                }
+            }
+            for (int cell = 0; cell < 42; cell++) {
+                int rid = c.getResources().getIdentifier("cwC" + cell, "id", pkg);
+                if (rid == 0) {
+                    continue;
+                }
+                int d = cell - lead + 1;
+                if (d < 1 || d > dim) {
+                    v.setTextViewText(rid, "");
+                    v.setInt(rid, "setBackgroundResource", 0);
+                    continue;
+                }
+                String key = String.format(Locale.US, "%04d-%02d-%02d", y, mo + 1, d);
+                SpannableStringBuilder sb = new SpannableStringBuilder(String.valueOf(d));
+                int nl = sb.length();
+                sb.setSpan(new StyleSpan(Typeface.BOLD), 0, nl, 0);
+                if (hol.has(key)) {
+                    sb.setSpan(new ForegroundColorSpan(0xFFFF9C9C), 0, nl, 0);
+                }
+                JSONArray ea = ev.optJSONArray(key);
+                if (ea != null && ea.length() > 0) {
+                    String t = ea.optString(0, "").trim();
+                    String w = t.split("\\\\s+")[0];
+                    if (ea.length() > 1) {
+                        w = w + "+";
+                    }
+                    sb.append("\\n");
+                    int s0 = sb.length();
+                    sb.append(w);
+                    sb.setSpan(new RelativeSizeSpan(0.78f), s0, sb.length(), 0);
+                    sb.setSpan(new ForegroundColorSpan(0xFFE8C987), s0, sb.length(), 0);
+                }
+                v.setTextViewText(rid, sb);
+                v.setInt(rid, "setBackgroundResource", d == today ? R.drawable.widget_today : 0);
+            }
+            Intent open = c.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (open != null) {
+                int fl = PendingIntent.FLAG_UPDATE_CURRENT;
+                if (Build.VERSION.SDK_INT >= 23) {
+                    fl |= PendingIntent.FLAG_IMMUTABLE;
+                }
+                v.setOnClickPendingIntent(R.id.cwRoot, PendingIntent.getActivity(c, 1, open, fl));
+            }
+            m.updateAppWidget(id, v);
+        }
+    }
+
+    static void refresh(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, CalendarWidget.class));
+        if (ids != null && ids.length > 0) {
+            update(c, m, ids);
+        }
+    }
+
+    @Override
+    public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        update(c, m, ids);
+    }
+}
+'''
+
+
+def _task_row(n):
+    return ('''    <LinearLayout android:id="@+id/wR%d" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wK%d" android:layout_width="22dp" android:layout_height="22dp" android:gravity="center"
+            android:textColor="#14305E" android:textSize="13sp" android:textStyle="bold"
+            android:background="@drawable/chk_off" android:clickable="true" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginLeft="8dp" android:orientation="vertical">
+            <TextView android:id="@+id/wN%d" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/wS%d" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#BFD0EA" android:textSize="10sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+''' % (n, n, n, n))
 
 
 WIDGET_LAYOUT = ('''<?xml version="1.0" encoding="utf-8"?>
@@ -313,28 +553,97 @@ WIDGET_LAYOUT = ('''<?xml version="1.0" encoding="utf-8"?>
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="14dp"
+    android:padding="12dp"
     android:background="@drawable/widget_bg">
-    <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="#F4E6C6" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
-    <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="#BFD0EA" android:textSize="12sp" android:maxLines="1" android:layout_marginBottom="6dp" />
-''' + "".join(_row(i) for i in range(1, 6)) + '''</LinearLayout>
+    <LinearLayout android:id="@+id/wHead" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="4dp">
+        <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#F4E6C6" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#BFD0EA" android:textSize="11sp" android:maxLines="1" />
+    </LinearLayout>
+''' + "".join(_task_row(i) for i in range(1, 6)) + '''    <TextView android:id="@+id/wMore" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#E8C987" android:textSize="10sp" android:paddingTop="2dp" />
+</LinearLayout>
 ''')
+
+
+def _cal_layout():
+    o = '''<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cwRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@drawable/widget_bg">
+    <TextView android:id="@+id/cwTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#F4E6C6" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:paddingLeft="4dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+'''
+    for k in range(7):
+        o += ('        <TextView android:id="@+id/cwD%d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" '
+              'android:gravity="center" android:textColor="#9FB4D6" android:textSize="9sp" />\n' % k)
+    o += '    </LinearLayout>\n'
+    for r_ in range(6):
+        o += '    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">\n'
+        for c_ in range(7):
+            n = r_ * 7 + c_
+            o += ('        <TextView android:id="@+id/cwC%d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" '
+                  'android:gravity="center_horizontal" android:textColor="#FFFFFF" android:textSize="10sp" android:maxLines="2" '
+                  'android:ellipsize="end" android:padding="1dp" />\n' % n)
+        o += '    </LinearLayout>\n'
+    o += '</LinearLayout>\n'
+    return o
+
+
+CAL_LAYOUT = _cal_layout()
 
 WIDGET_BG = '''<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="315" android:startColor="#0B2140" android:endColor="#2A6BB8" />
+    <gradient android:angle="315" android:startColor="#08172F" android:endColor="#14335F" />
     <corners android:radius="22dp" />
+</shape>
+'''
+
+WIDGET_TODAY = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#33E8C987" />
+    <stroke android:width="1dp" android:color="#E8C987" />
+    <corners android:radius="8dp" />
+</shape>
+'''
+
+CHK_OFF = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <stroke android:width="2dp" android:color="#CCE8C987" />
+    <size android:width="22dp" android:height="22dp" />
+</shape>
+'''
+
+CHK_ON = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#E8C987" />
+    <size android:width="22dp" android:height="22dp" />
 </shape>
 '''
 
 WIDGET_INFO = '''<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp"
+    android:minWidth="110dp"
     android:minHeight="180dp"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_tasks"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
+'''
+
+CAL_INFO = '''<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_cal"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />
 '''
@@ -344,6 +653,14 @@ RECEIVER = '''    <receiver android:name="com.pocketly.app.TaskWidget" android:e
             <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
         </intent-filter>
         <meta-data android:name="android.appwidget.provider" android:resource="@xml/task_widget_info" />
+    </receiver>
+'''
+
+RECEIVER_CAL = '''    <receiver android:name="com.pocketly.app.CalendarWidget" android:exported="true">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data android:name="android.appwidget.provider" android:resource="@xml/cal_widget_info" />
     </receiver>
 '''
 
@@ -490,6 +807,12 @@ def add():
     write(os.path.join(JAVA_DIR, "TaskWidget.java"), WIDGET)
     write(os.path.join(RES, "layout", "widget_tasks.xml"), WIDGET_LAYOUT)
     write(os.path.join(RES, "drawable", "widget_bg.xml"), WIDGET_BG)
+    write(os.path.join(RES, "drawable", "widget_today.xml"), WIDGET_TODAY)
+    write(os.path.join(RES, "drawable", "chk_off.xml"), CHK_OFF)
+    write(os.path.join(RES, "drawable", "chk_on.xml"), CHK_ON)
+    write(os.path.join(JAVA_DIR, "CalendarWidget.java"), CAL_WIDGET)
+    write(os.path.join(RES, "layout", "widget_cal.xml"), CAL_LAYOUT)
+    write(os.path.join(RES, "xml", "cal_widget_info.xml"), CAL_INFO)
     write(os.path.join(RES, "drawable", "ic_stat_pocketly.xml"), STAT_ICON)
     write(os.path.join(RES, "xml", "task_widget_info.xml"), WIDGET_INFO)
     write(os.path.join(RES, "xml", "file_paths.xml"), FILE_PATHS)
@@ -509,6 +832,9 @@ def add():
     if "com.pocketly.app.TaskWidget" not in m:
         m = m.replace("</application>", RECEIVER + "    </application>")
         changed = True
+    if "com.pocketly.app.CalendarWidget" not in m:
+        m = m.replace("</application>", RECEIVER_CAL + "    </application>")
+        changed = True
     if changed:
         write(MANIFEST, m)
 
@@ -517,14 +843,14 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.9.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.11.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
 
 def remove():
     write(main_activity_path(), MAIN_PLAIN)
-    for n in ("UpdaterPlugin.java", "TaskWidget.java"):
+    for n in ("UpdaterPlugin.java", "TaskWidget.java", "CalendarWidget.java"):
         p = os.path.join(JAVA_DIR, n)
         if os.path.exists(p):
             os.remove(p)
