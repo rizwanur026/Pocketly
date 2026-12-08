@@ -843,7 +843,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.11.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.12.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 
