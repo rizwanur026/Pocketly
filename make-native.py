@@ -288,6 +288,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.graphics.Color;
+import android.text.SpannableString;
+import android.text.style.StrikethroughSpan;
 import android.view.View;
 import android.widget.RemoteViews;
 import org.json.JSONArray;
@@ -308,10 +311,11 @@ public class TaskWidget extends AppWidgetProvider {
 
     static void update(Context c, AppWidgetManager m, int[] ids) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        int[] rows = { R.id.wR1, R.id.wR2, R.id.wR3, R.id.wR4, R.id.wR5 };
-        int[] chks = { R.id.wK1, R.id.wK2, R.id.wK3, R.id.wK4, R.id.wK5 };
-        int[] names = { R.id.wN1, R.id.wN2, R.id.wN3, R.id.wN4, R.id.wN5 };
-        int[] subs = { R.id.wS1, R.id.wS2, R.id.wS3, R.id.wS4, R.id.wS5 };
+        int[] rows = { R.id.wR1, R.id.wR2, R.id.wR3 };
+        int[] bars = { R.id.wB1, R.id.wB2, R.id.wB3 };
+        int[] chks = { R.id.wK1, R.id.wK2, R.id.wK3 };
+        int[] names = { R.id.wN1, R.id.wN2, R.id.wN3 };
+        int[] subs = { R.id.wS1, R.id.wS2, R.id.wS3 };
         JSONArray arr;
         try {
             arr = new JSONArray(sp.getString("tasks", "[]"));
@@ -331,9 +335,14 @@ public class TaskWidget extends AppWidgetProvider {
                     }
                     boolean done = o.optInt("d", 0) == 1;
                     v.setViewVisibility(rows[i], View.VISIBLE);
-                    v.setTextViewText(names[i], o.optString("t", ""));
+                    SpannableString nm = new SpannableString(o.optString("t", ""));
+                    if (done) {
+                        nm.setSpan(new StrikethroughSpan(), 0, nm.length(), 0);
+                    }
+                    v.setTextViewText(names[i], nm);
                     v.setTextViewText(subs[i], o.optString("s", ""));
-                    v.setTextColor(names[i], done ? 0x99FFFFFF : 0xFFFFFFFF);
+                    v.setTextColor(names[i], done ? 0xFF8A94A8 : 0xFF14305E);
+                    v.setInt(bars[i], "setBackgroundColor", Color.HSVToColor(new float[] { (float) o.optInt("h", 210), 0.62f, 0.82f }));
                     v.setTextViewText(chks[i], done ? "\\u2713" : "");
                     v.setInt(chks[i], "setBackgroundResource", done ? R.drawable.chk_on : R.drawable.chk_off);
                     Intent in = new Intent(c, TaskWidget.class);
@@ -346,8 +355,9 @@ public class TaskWidget extends AppWidgetProvider {
                 }
             }
             int extra = arr.length() - rows.length;
-            v.setTextViewText(R.id.wMore, extra > 0 ? "+" + extra + " more" : "");
-            v.setViewVisibility(R.id.wMore, extra > 0 ? View.VISIBLE : View.GONE);
+            if (extra > 0) {
+                v.setTextViewText(R.id.wSub, sp.getString("sub", "") + "  +" + extra + " more");
+            }
             Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
             if (open != null) {
                 v.setOnClickPendingIntent(R.id.wHead, PendingIntent.getActivity(c, 0, open, flags()));
@@ -424,6 +434,7 @@ import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
 import android.widget.RemoteViews;
 import java.util.Calendar;
+import java.util.Iterator;
 import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -432,7 +443,7 @@ public class CalendarWidget extends AppWidgetProvider {
 
     static final String PREFS = "pk_widget_cal";
     static final String[] MONTHS = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
-    static final String[] DN = { "S", "M", "T", "W", "T", "F", "S" };
+    static final String[] DN = { "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT" };
 
     static void update(Context c, AppWidgetManager m, int[] ids) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -452,55 +463,71 @@ public class CalendarWidget extends AppWidgetProvider {
         Calendar now = Calendar.getInstance();
         int y = now.get(Calendar.YEAR);
         int mo = now.get(Calendar.MONTH);
-        int today = now.get(Calendar.DAY_OF_MONTH);
-        Calendar first = Calendar.getInstance();
-        first.set(y, mo, 1, 0, 0, 0);
-        int dow = first.get(Calendar.DAY_OF_WEEK) - 1;
-        int lead = (dow - ws + 7) % 7;
-        int dim = first.getActualMaximum(Calendar.DAY_OF_MONTH);
+        int dow = now.get(Calendar.DAY_OF_WEEK) - 1;
+        int back = (dow - ws + 7) % 7;
+        Calendar start = (Calendar) now.clone();
+        start.add(Calendar.DAY_OF_MONTH, -back);
+        String prefix = String.format(Locale.US, "%04d-%02d-", y, mo + 1);
+        int evCount = 0;
+        Iterator<String> it = ev.keys();
+        while (it.hasNext()) {
+            String k = it.next();
+            if (k.startsWith(prefix)) {
+                JSONArray a = ev.optJSONArray(k);
+                if (a != null) {
+                    evCount += a.length();
+                }
+            }
+        }
         String pkg = c.getPackageName();
         for (int id : ids) {
             RemoteViews v = new RemoteViews(pkg, R.layout.widget_cal);
-            v.setTextViewText(R.id.cwTitle, MONTHS[mo] + " " + y);
+            v.setTextViewText(R.id.cwTitle, MONTHS[mo]);
+            v.setTextViewText(R.id.cwYear, String.valueOf(y));
+            v.setTextViewText(R.id.cwCount, evCount == 0 ? "No events" : evCount + (evCount == 1 ? " event" : " events"));
             for (int k = 0; k < 7; k++) {
                 int did = c.getResources().getIdentifier("cwD" + k, "id", pkg);
                 if (did != 0) {
                     v.setTextViewText(did, DN[(ws + k) % 7]);
                 }
             }
-            for (int cell = 0; cell < 42; cell++) {
+            for (int cell = 0; cell < 14; cell++) {
                 int rid = c.getResources().getIdentifier("cwC" + cell, "id", pkg);
                 if (rid == 0) {
                     continue;
                 }
-                int d = cell - lead + 1;
-                if (d < 1 || d > dim) {
-                    v.setTextViewText(rid, "");
-                    v.setInt(rid, "setBackgroundResource", 0);
-                    continue;
-                }
-                String key = String.format(Locale.US, "%04d-%02d-%02d", y, mo + 1, d);
-                SpannableStringBuilder sb = new SpannableStringBuilder(String.valueOf(d));
+                Calendar d = (Calendar) start.clone();
+                d.add(Calendar.DAY_OF_MONTH, cell);
+                int dd = d.get(Calendar.DAY_OF_MONTH);
+                boolean other = d.get(Calendar.MONTH) != mo;
+                boolean isToday = cell == back;
+                int wd = d.get(Calendar.DAY_OF_WEEK);
+                boolean weekend = wd == Calendar.FRIDAY || wd == Calendar.SATURDAY;
+                String key = String.format(Locale.US, "%04d-%02d-%02d", d.get(Calendar.YEAR), d.get(Calendar.MONTH) + 1, dd);
+                boolean isHol = hol.has(key);
+                SpannableStringBuilder sb = new SpannableStringBuilder(String.valueOf(dd));
                 int nl = sb.length();
                 sb.setSpan(new StyleSpan(Typeface.BOLD), 0, nl, 0);
-                if (hol.has(key)) {
-                    sb.setSpan(new ForegroundColorSpan(0xFFFF9C9C), 0, nl, 0);
-                }
+                sb.setSpan(new RelativeSizeSpan(1.12f), 0, nl, 0);
+                int numColor = isToday ? 0xFFFFFFFF : isHol ? 0xFFC0504D : other ? 0xFF9AA5B8 : 0xFF14305E;
+                sb.setSpan(new ForegroundColorSpan(numColor), 0, nl, 0);
                 JSONArray ea = ev.optJSONArray(key);
                 if (ea != null && ea.length() > 0) {
                     String t = ea.optString(0, "").trim();
-                    String w = t.split("\\\\s+")[0];
+                    int sp1 = t.indexOf(' ');
+                    String w = sp1 > 0 ? t.substring(0, sp1) : t;
                     if (ea.length() > 1) {
-                        w = w + "+";
+                        w = w + " " + ea.length() + "+";
                     }
-                    sb.append("\\n");
+                    sb.append((char) 10);
                     int s0 = sb.length();
                     sb.append(w);
-                    sb.setSpan(new RelativeSizeSpan(0.78f), s0, sb.length(), 0);
-                    sb.setSpan(new ForegroundColorSpan(0xFFE8C987), s0, sb.length(), 0);
+                    sb.setSpan(new RelativeSizeSpan(0.72f), s0, sb.length(), 0);
+                    sb.setSpan(new StyleSpan(Typeface.BOLD), s0, sb.length(), 0);
+                    sb.setSpan(new ForegroundColorSpan(isToday ? 0xFFE8C987 : 0xFF2A6BB8), s0, sb.length(), 0);
                 }
                 v.setTextViewText(rid, sb);
-                v.setInt(rid, "setBackgroundResource", d == today ? R.drawable.widget_today : 0);
+                v.setInt(rid, "setBackgroundResource", isToday ? R.drawable.widget_today : weekend ? R.drawable.cal_we : R.drawable.cal_cell);
             }
             Intent open = c.getPackageManager().getLaunchIntentForPackage(pkg);
             if (open != null) {
@@ -531,20 +558,19 @@ public class CalendarWidget extends AppWidgetProvider {
 
 
 def _task_row(n):
-    return ('''    <LinearLayout android:id="@+id/wR%d" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
-        <TextView android:id="@+id/wK%d" android:layout_width="22dp" android:layout_height="22dp" android:gravity="center"
-            android:textColor="#14305E" android:textSize="13sp" android:textStyle="bold"
+    return ('''    <LinearLayout android:id="@+id/wR%d" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="1dp" android:paddingBottom="1dp">
+        <View android:id="@+id/wB%d" android:layout_width="4dp" android:layout_height="20dp" android:background="#4F8FD8" />
+        <TextView android:id="@+id/wK%d" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginLeft="8dp" android:gravity="center"
+            android:textColor="#14305E" android:textSize="12sp" android:textStyle="bold"
             android:background="@drawable/chk_off" android:clickable="true" />
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:layout_marginLeft="8dp" android:orientation="vertical">
-            <TextView android:id="@+id/wN%d" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
-            <TextView android:id="@+id/wS%d" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textColor="#BFD0EA" android:textSize="10sp" android:maxLines="1" android:ellipsize="end" />
-        </LinearLayout>
+        <TextView android:id="@+id/wN%d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginLeft="8dp" android:textColor="#14305E" android:textSize="12sp" android:textStyle="bold"
+            android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/wS%d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp"
+            android:textColor="#7A869C" android:textSize="9sp" android:maxLines="1" android:ellipsize="end" android:maxWidth="64dp" />
     </LinearLayout>
-''' % (n, n, n, n))
+''' % (n, n, n, n, n))
 
 
 WIDGET_LAYOUT = ('''<?xml version="1.0" encoding="utf-8"?>
@@ -553,18 +579,17 @@ WIDGET_LAYOUT = ('''<?xml version="1.0" encoding="utf-8"?>
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="12dp"
+    android:padding="11dp"
     android:background="@drawable/widget_bg">
     <LinearLayout android:id="@+id/wHead" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingBottom="4dp">
-        <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#F4E6C6" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
-        <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#BFD0EA" android:textSize="11sp" android:maxLines="1" />
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textColor="#14305E" android:textSize="15sp" android:textStyle="italic" android:fontFamily="serif" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/wSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#A8812F" android:textSize="10sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
-''' + "".join(_task_row(i) for i in range(1, 6)) + '''    <TextView android:id="@+id/wMore" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="#E8C987" android:textSize="10sp" android:paddingTop="2dp" />
-</LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#66C9A45E" android:layout_marginBottom="2dp" />
+''' + "".join(_task_row(i) for i in range(1, 4)) + '''</LinearLayout>
 ''')
 
 
@@ -575,23 +600,30 @@ def _cal_layout():
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="8dp"
+    android:padding="10dp"
     android:background="@drawable/widget_bg">
-    <TextView android:id="@+id/cwTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="#F4E6C6" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:paddingLeft="4dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical|bottom" android:paddingLeft="3dp" android:paddingRight="3dp">
+        <TextView android:id="@+id/cwTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#14305E" android:textSize="17sp" android:textStyle="italic" android:fontFamily="serif" android:maxLines="1" />
+        <TextView android:id="@+id/cwYear" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="6dp"
+            android:textColor="#B8914A" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.2" android:maxLines="1" />
+        <TextView android:id="@+id/cwCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#A8812F" android:textSize="11sp" android:textStyle="italic" android:fontFamily="serif" android:maxLines="1" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#66C9A45E" android:layout_marginTop="3dp" android:layout_marginBottom="3dp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
 '''
     for k in range(7):
         o += ('        <TextView android:id="@+id/cwD%d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" '
-              'android:gravity="center" android:textColor="#9FB4D6" android:textSize="9sp" />\n' % k)
+              'android:gravity="center" android:textColor="#B8914A" android:textSize="8sp" android:fontFamily="serif" android:letterSpacing="0.1" />\n' % k)
     o += '    </LinearLayout>\n'
-    for r_ in range(6):
+    for r_ in range(2):
         o += '    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">\n'
         for c_ in range(7):
             n = r_ * 7 + c_
             o += ('        <TextView android:id="@+id/cwC%d" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" '
-                  'android:gravity="center_horizontal" android:textColor="#FFFFFF" android:textSize="10sp" android:maxLines="2" '
-                  'android:ellipsize="end" android:padding="1dp" />\n' % n)
+                  'android:layout_margin="1dp" android:gravity="center" android:textColor="#14305E" android:textSize="11sp" android:maxLines="2" '
+                  'android:fontFamily="serif" android:ellipsize="end" android:padding="0dp" />\n' % n)
         o += '    </LinearLayout>\n'
     o += '</LinearLayout>\n'
     return o
@@ -600,23 +632,54 @@ def _cal_layout():
 CAL_LAYOUT = _cal_layout()
 
 WIDGET_BG = '''<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="315" android:startColor="#08172F" android:endColor="#14335F" />
-    <corners android:radius="22dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#C9A45E" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp" android:bottom="1.5dp">
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="#FFFDF7" android:endColor="#FBF4E3" />
+            <corners android:radius="22.5dp" />
+        </shape>
+    </item>
+    <item android:left="5dp" android:top="5dp" android:right="5dp" android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <stroke android:width="0.8dp" android:color="#55C9A45E" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+</layer-list>
 '''
 
 WIDGET_TODAY = '''<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#33E8C987" />
-    <stroke android:width="1dp" android:color="#E8C987" />
-    <corners android:radius="8dp" />
+    <gradient android:angle="315" android:startColor="#15213D" android:endColor="#2A4A8C" />
+    <stroke android:width="1.2dp" android:color="#E8C987" />
+    <corners android:radius="9dp" />
+</shape>
+'''
+
+CAL_CELL = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <stroke android:width="0.8dp" android:color="#44C9A45E" />
+    <corners android:radius="9dp" />
+</shape>
+'''
+
+CAL_WE = '''<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#22C9A45E" />
+    <stroke android:width="0.8dp" android:color="#44C9A45E" />
+    <corners android:radius="9dp" />
 </shape>
 '''
 
 CHK_OFF = '''<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <stroke android:width="2dp" android:color="#CCE8C987" />
+    <stroke android:width="1.8dp" android:color="#99C9A45E" />
     <size android:width="22dp" android:height="22dp" />
 </shape>
 '''
@@ -630,8 +693,10 @@ CHK_ON = '''<?xml version="1.0" encoding="utf-8"?>
 
 WIDGET_INFO = '''<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="110dp"
-    android:minHeight="180dp"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_tasks"
     android:resizeMode="horizontal|vertical"
@@ -641,7 +706,9 @@ WIDGET_INFO = '''<?xml version="1.0" encoding="utf-8"?>
 CAL_INFO = '''<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
-    android:minHeight="180dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_cal"
     android:resizeMode="horizontal|vertical"
@@ -808,6 +875,8 @@ def add():
     write(os.path.join(RES, "layout", "widget_tasks.xml"), WIDGET_LAYOUT)
     write(os.path.join(RES, "drawable", "widget_bg.xml"), WIDGET_BG)
     write(os.path.join(RES, "drawable", "widget_today.xml"), WIDGET_TODAY)
+    write(os.path.join(RES, "drawable", "cal_cell.xml"), CAL_CELL)
+    write(os.path.join(RES, "drawable", "cal_we.xml"), CAL_WE)
     write(os.path.join(RES, "drawable", "chk_off.xml"), CHK_OFF)
     write(os.path.join(RES, "drawable", "chk_on.xml"), CHK_ON)
     write(os.path.join(JAVA_DIR, "CalendarWidget.java"), CAL_WIDGET)
@@ -843,7 +912,7 @@ def add():
         with open(GRADLE, encoding="utf-8") as f:
             g = f.read()
         g = re.sub(r"versionCode\s+\d+", "versionCode " + build, g)
-        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.12.' + build + '"', g)
+        g = re.sub(r'versionName\s+"[^"]*"', 'versionName "3.13.' + build + '"', g)
         write(GRADLE, g)
     print("updater added")
 

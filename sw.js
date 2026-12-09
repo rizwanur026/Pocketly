@@ -1,4 +1,4 @@
-var V = "pocketly-3.12.0";
+var V = "pocketly-3.13.0";
 var CORE = ["./", "index.html", "manifest.webmanifest", "firebase-config.js", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
