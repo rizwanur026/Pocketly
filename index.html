@@ -1406,6 +1406,70 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 .pg-mh em{font-style:italic;font-family:var(--serif);font-size:13px;color:var(--gold)}
 .pg-mg svg{width:100%;height:auto;display:block;overflow:visible}.pg-mg svg text{font-size:10px;fill:var(--muted);font-family:inherit}.pg-mg svg text.on{fill:var(--text);font-weight:700}
 .pg-sub{font-size:12px;color:var(--muted);margin:-4px 2px 8px}
+
+/* ---- pets 3 ---- */
+.pet .kp,.pet .kt,.pet .tsc,.pet .ptip,.pet .fb{display:none}
+.k-panda .pet .kp,.k-panda .pet .fb{display:inline}
+.k-tux .pet .kt,.k-tux .pet .ptip,.k-tux .pet .tsc{display:inline}
+.k-panda .pet .kc,.k-tux .pet .kc,.k-panda .pet .ear,.k-panda .pet .col,.k-panda .pet .wh,.k-panda .pet .ff{display:none}
+#petfly.k-panda{--b0:#ffffff;--b1:#f8f8f5;--b2:#dedfd8;--tail:#fff;--feet:#2a2d3a;--nose:#2a2d3a;--skin:#2a2d3a;--arm:#2a2d3a;--paw:#2a2d3a}
+#petfly.k-tux{--b0:#4d5366;--b1:#2c303c;--b2:#15171e;--tail:#23262f;--feet:#fff;--wh:#e8ecf5;--skin:#2c303c;--arm:#23262f;--paw:#fff}
+.pet .ft{fill:var(--feet,#f3dcb4);transform-box:fill-box;transform-origin:50% 20%}
+.pet .ptail{stroke:var(--tail,#ecd0a0)}.pet .ptail.ptip{stroke:#fff}
+.pet .pn{fill:var(--nose,#ee8795)}.pet .wh{stroke:var(--wh,#d8bf92)}.pet .lid{fill:var(--skin,#f8e6c6)}
+.pet .arm{stroke:var(--arm,#f3dcb4)}.pet .paw{fill:var(--paw,#f3dcb4)}
+.k-panda .pet .ptail{d:path("M86 92C99 95 103 84 97 79");stroke-width:11}
+.pet .ear{transform-box:fill-box;transform-origin:50% 100%}
+.pet .e1{animation:pflick 6.5s infinite}.pet .e2{animation:pflick 8s 1.7s infinite}
+@keyframes pflick{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-10deg)}96%{transform:rotate(4deg)}}
+.k-tux .pet .pu{transform-box:fill-box;transform-origin:center;transform:scale(.78)}
+.pet .tsc{transform-origin:60px 52px;animation:pblink 4.8s infinite}
+.k-tux .pet .eh,.k-tux .pet .es,.k-tux .pet .brow,.k-tux .pet .bw,.k-tux .pet .e-squeeze,.k-panda .pet .eh,.k-panda .pet .es,.k-panda .pet .e-squeeze,.k-panda .pet .e-wink path,.k-tux .pet .e-wink path{stroke:#fff}
+.k-tux .pet .e-dots,.k-panda .pet .e-dots{fill:#fff}.k-tux .pet .e-swirl,.k-panda .pet .e-swirl{stroke:#fff}
+.k-tux .pet .e-wink ellipse{fill:#fff}.k-tux .pet .e-wink circle{fill:#1c2441}
+.k-tux .pet .e-glass rect{stroke:#8fa0c8;stroke-width:1.2}
+.pet .x-cheer{animation:pcheer .35s ease-in-out infinite}.pet .x-food{animation:pnom .4s ease-in-out infinite}
+@keyframes pcheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pnom{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,2px)}}
+.pet.lie .pwrap{transform:scale(1.18,.6)}
+.pet svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* walking details */
+#petfly{--st:.36s}#petfly.m-trot{--st:.24s}#petfly.m-zoom{--st:.15s}#petfly.m-sneak{--st:.75s}#petfly.m-hop{--st:.5s}
+#petfly.walk .pet .ft{animation:pstep var(--st) ease-in-out infinite}
+#petfly.walk .pet .fr2{animation-delay:calc(var(--st) / -2)}
+@keyframes pstep{0%,100%{transform:translate(-4px,0)}25%{transform:translate(0,-3px) rotate(-8deg)}50%{transform:translate(4px,0)}75%{transform:translate(0,0)}}
+#petfly.walk .pet .phead{animation:pheadw var(--st) ease-in-out infinite}
+@keyframes pheadw{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-2px) rotate(-2deg)}}
+#petfly.walk .pet .ptail{animation:ptailw calc(var(--st) * 1.4) ease-in-out infinite}
+@keyframes ptailw{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(6deg)}}
+#petfly.walk .pet .psh{transform-origin:60px 99px;animation:pshw var(--st) ease-in-out infinite}
+@keyframes pshw{0%,100%{transform:scaleX(1);opacity:.28}50%{transform:scaleX(.8);opacity:.17}}
+#petfly.walk .pet .ear{animation:pearw var(--st) ease-in-out infinite}
+@keyframes pearw{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes pwalk{0%,100%{transform:translateY(0) rotate(-2.5deg) scale(1.02,.97)}50%{transform:translateY(-5px) rotate(2.5deg) scale(.98,1.03)}}
+/* idle micro-moves */
+#petfly.mc-tail .pet .ptail{animation:ptailw .22s ease-in-out 7}
+#petfly.mc-ear .pet .e1,#petfly.mc-ear .pet .e2{animation:pflick .5s 3}
+#petfly.mc-groom .pet .x-chin{display:inline;animation:pgroom .3s ease-in-out infinite}
+#petfly.mc-groom .pet .msm{display:none}#petfly.mc-groom .pet .m-tongue{display:inline}
+#petfly.mc-yawn .pet .msm{display:none}#petfly.mc-yawn .pet .m-big{display:inline}
+#petfly.mc-yawn .pet .eo,#petfly.mc-yawn .pet .tsc{display:none}#petfly.mc-yawn .pet .es{display:inline}
+@keyframes pgroom{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#petfly.pur .pet .pbody{animation:ppurr .1s linear infinite}
+@keyframes ppurr{0%,100%{transform:translateX(-.7px)}50%{transform:translateX(.7px)}}
+#petfly.ply .pet .pball{display:inline;animation:pball .64s ease-in-out infinite}
+#petfly.ply .pet .pwrap{animation:phop .64s ease-in-out infinite}
+/* menu + picker */
+#pmenu{position:fixed;z-index:6;display:none;gap:5px;padding:7px;border-radius:20px;background:#fff8ea;border:1px solid #e4cf9f;box-shadow:0 10px 26px rgba(20,30,60,.3)}
+#pmenu.on{display:flex;animation:pop .2s}
+#pmenu button{border:0;background:linear-gradient(160deg,#fff,#f5e8c8);border-radius:14px;padding:7px 4px 5px;font:600 11px/1.1 inherit;color:#3a2a0c;display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;cursor:pointer}
+#pmenu button span{font-size:20px;line-height:1}
+.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pko{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:10px 4px 9px;cursor:pointer;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s}
+.pko svg{width:62px;height:54px}
+.pko b{font-family:var(--serif);font-size:17px;font-weight:500}
+.pko span{font-size:11px;color:var(--muted)}
+.pko.on{border-color:var(--gold);background:var(--accent-soft);box-shadow:0 4px 14px rgba(184,147,90,.25)}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -1489,36 +1553,36 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
     </div>
     <div class="petzone" id="petzone"></div>
 <div style="display:none"><div class="pet" id="pet"><div class="pbub" id="pbub"></div><svg viewBox="0 0 120 104" id="petsvg" aria-label="Pet">
-<defs><radialGradient id="pB" cx=".38" cy=".28" r=".95"><stop offset="0" stop-color="#fffbf2"/><stop offset=".6" stop-color="#f8e6c6"/><stop offset="1" stop-color="#e9c994"/></radialGradient>
+<defs><radialGradient id="pB" cx=".38" cy=".28" r=".95"><stop offset="0" style="stop-color:var(--b0,#fffbf2)"/><stop offset=".6" style="stop-color:var(--b1,#f8e6c6)"/><stop offset="1" style="stop-color:var(--b2,#e9c994)"/></radialGradient>
 <linearGradient id="pG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3b5"/><stop offset="1" stop-color="#c79a4c"/></linearGradient>
 <clipPath id="pClip"><rect x="-240" y="-80" width="600" height="178"/></clipPath></defs>
-<ellipse cx="60" cy="99" rx="34" ry="4.5" fill="#000" opacity=".28"/>
+<ellipse class="psh" cx="60" cy="99" rx="34" ry="4.5" fill="#000" opacity=".28"/>
 <g clip-path="url(#pClip)"><g class="pwrap">
-<path class="ptail" d="M90 86C112 86 116 60 102 54" fill="none" stroke="#ecd0a0" stroke-width="9" stroke-linecap="round"/>
+<path class="ptail" d="M90 86C112 86 116 60 102 54" fill="none" stroke="#ecd0a0" stroke-width="9" stroke-linecap="round"/><path class="ptail ptip" d="M90 86C112 86 116 60 102 54" pathLength="100" fill="none" stroke="#fff" stroke-width="9.4" stroke-linecap="round" stroke-dasharray="14 100" stroke-dashoffset="-86"/>
 <g class="pbody">
-<ellipse cx="60" cy="80" rx="29" ry="21" fill="url(#pB)"/>
-<ellipse cx="46" cy="97" rx="11" ry="5.5" fill="#f3dcb4"/><ellipse cx="74" cy="97" rx="11" ry="5.5" fill="#f3dcb4"/>
-<path d="M40 76Q60 87 80 76" stroke="url(#pG)" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="84" r="4.2" fill="url(#pG)"/><circle cx="60" cy="84" r="1.2" fill="#8a6428"/>
+<ellipse cx="60" cy="80" rx="29" ry="21" fill="url(#pB)"/><ellipse class="kt" cx="60" cy="86" rx="15.5" ry="15" fill="#fff"/><g class="kp"><ellipse cx="33" cy="84" rx="8.5" ry="14" transform="rotate(14 33 84)" fill="#2a2d3a"/><ellipse cx="87" cy="84" rx="8.5" ry="14" transform="rotate(-14 87 84)" fill="#2a2d3a"/></g>
+<ellipse class="ft fl" cx="46" cy="97" rx="11" ry="5.5" fill="#f3dcb4"/><ellipse class="ft fr2" cx="74" cy="97" rx="11" ry="5.5" fill="#f3dcb4"/>
+<g class="col"><path d="M40 76Q60 87 80 76" stroke="url(#pG)" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="84" r="4.2" fill="url(#pG)"/><circle cx="60" cy="84" r="1.2" fill="#8a6428"/></g>
 <g class="phead">
-<path d="M26 40L28 11Q29 8 32 10L52 25Z" fill="url(#pB)"/><path d="M31 31L32 17L44 26Z" fill="#f7b3bd"/>
-<path d="M94 40L92 11Q91 8 88 10L68 25Z" fill="url(#pB)"/><path d="M89 31L88 17L76 26Z" fill="#f7b3bd"/>
-<ellipse cx="60" cy="52" rx="36" ry="30" fill="url(#pB)"/>
+<g class="ear e1"><path d="M26 40L28 11Q29 8 32 10L52 25Z" fill="url(#pB)"/><path class="ein" d="M31 31L32 17L44 26Z" fill="#f7b3bd"/></g><g class="kp pear"><circle cx="30" cy="25" r="11.5" fill="#2a2d3a"/><circle cx="30" cy="26" r="5.5" fill="#4a4e60"/></g>
+<g class="ear e2"><path d="M94 40L92 11Q91 8 88 10L68 25Z" fill="url(#pB)"/><path class="ein" d="M89 31L88 17L76 26Z" fill="#f7b3bd"/></g><g class="kp pear"><circle cx="90" cy="25" r="11.5" fill="#2a2d3a"/><circle cx="90" cy="26" r="5.5" fill="#4a4e60"/></g>
+<ellipse cx="60" cy="52" rx="36" ry="30" fill="url(#pB)"/><ellipse class="kt" cx="60" cy="65" rx="14.5" ry="10.5" fill="#fff"/><g class="kp pp"><ellipse cx="45" cy="54" rx="8.6" ry="11" transform="rotate(-20 45 54)" fill="#2a2d3a"/><ellipse cx="75" cy="54" rx="8.6" ry="11" transform="rotate(20 75 54)" fill="#2a2d3a"/></g><g class="tsc"><ellipse cx="46" cy="52" rx="8.8" ry="10" fill="#fff"/><ellipse cx="74" cy="52" rx="8.8" ry="10" fill="#fff"/></g>
 <ellipse class="pch" cx="35" cy="60" rx="6.5" ry="4.5" fill="#ff9fb0" opacity=".5"/><ellipse class="pch" cx="85" cy="60" rx="6.5" ry="4.5" fill="#ff9fb0" opacity=".5"/>
-<g class="eo"><ellipse cx="46" cy="52" rx="5.4" ry="6.8" fill="#1c2441"/><circle cx="47.9" cy="49.4" r="2.1" fill="#fff"/><circle cx="44.4" cy="54.6" r="1" fill="#fff" opacity=".8"/><ellipse cx="74" cy="52" rx="5.4" ry="6.8" fill="#1c2441"/><circle cx="75.9" cy="49.4" r="2.1" fill="#fff"/><circle cx="72.4" cy="54.6" r="1" fill="#fff" opacity=".8"/></g>
+<g class="eo"><g class="pu"><ellipse cx="46" cy="52" rx="5.4" ry="6.8" fill="#1c2441"/><circle cx="47.9" cy="49.4" r="2.1" fill="#fff"/><circle cx="44.4" cy="54.6" r="1" fill="#fff" opacity=".8"/></g><g class="pu"><ellipse cx="74" cy="52" rx="5.4" ry="6.8" fill="#1c2441"/><circle cx="75.9" cy="49.4" r="2.1" fill="#fff"/><circle cx="72.4" cy="54.6" r="1" fill="#fff" opacity=".8"/></g></g>
 <g class="eh" fill="none" stroke="#1c2441" stroke-width="3" stroke-linecap="round"><path d="M40 53Q46 44 52 53"/><path d="M68 53Q74 44 80 53"/></g>
 <g class="es" fill="none" stroke="#1c2441" stroke-width="2.6" stroke-linecap="round"><path d="M40 51Q46 57 52 51"/><path d="M68 51Q74 57 80 51"/></g>
 <g class="brow" fill="none" stroke="#1c2441" stroke-width="3.2" stroke-linecap="round"><path d="M38 42L53 48"/><path d="M82 42L67 48"/></g>
-<path d="M57 58Q60 61.5 63 58Z" fill="#ee8795"/>
+<path class="pn" d="M57 58Q60 61.5 63 58Z" fill="#ee8795"/>
 <path class="msm" d="M53.5 63Q56.7 67 60 63Q63.3 67 66.5 63" fill="none" stroke="#1c2441" stroke-width="1.9" stroke-linecap="round"/>
 <path class="mfr" d="M53 67Q60 60.5 67 67" fill="none" stroke="#1c2441" stroke-width="2" stroke-linecap="round"/>
 <ellipse class="mo" cx="60" cy="65" rx="3.2" ry="4" fill="#7a2a3a"/>
-<g stroke="#d8bf92" stroke-width="1.1" stroke-linecap="round" opacity=".8"><path d="M24 56L12 53M24 60L12 61"/><path d="M96 56L108 53M96 60L108 61"/></g>
+<g class="wh" stroke="#d8bf92" stroke-width="1.1" stroke-linecap="round" opacity=".8"><path d="M24 56L12 53M24 60L12 61"/><path d="M96 56L108 53M96 60L108 61"/></g>
 <g class="xg e-heart" fill="#ff5c7c"><path d="M46 58C38 52.5 37 46 42 45C44.6 44.6 46 46.4 46 47.6C46 46.4 47.4 44.6 50 45C55 46 54 52.5 46 58Z"/><path transform="translate(28 0)" d="M46 58C38 52.5 37 46 42 45C44.6 44.6 46 46.4 46 47.6C46 46.4 47.4 44.6 50 45C55 46 54 52.5 46 58Z"/></g>
 <g class="xg e-star" fill="#ffc94d" stroke="#e0a21a" stroke-width=".8" stroke-linejoin="round"><path d="M46 43.5L48.4 49L54.5 49.5L49.9 53.4L51.3 59.3L46 56.2L40.7 59.3L42.1 53.4L37.5 49.5L43.6 49Z"/><path transform="translate(28 0)" d="M46 43.5L48.4 49L54.5 49.5L49.9 53.4L51.3 59.3L46 56.2L40.7 59.3L42.1 53.4L37.5 49.5L43.6 49Z"/></g>
 <g class="xg e-swirl" fill="none" stroke="#1c2441" stroke-width="1.9" stroke-linecap="round"><path d="M46 52a1.4 1.4 0 0 1 2.8 0a2.8 2.8 0 0 1-5.6 0a4.3 4.3 0 0 1 8.6 0a5.8 5.8 0 0 1-11.6 0"/><path d="M74 52a1.4 1.4 0 0 1 2.8 0a2.8 2.8 0 0 1-5.6 0a4.3 4.3 0 0 1 8.6 0a5.8 5.8 0 0 1-11.6 0"/></g>
 <g class="xg e-glass"><rect x="36" y="45" width="20" height="13" rx="5.5" fill="#0f1730"/><rect x="64" y="45" width="20" height="13" rx="5.5" fill="#0f1730"/><path d="M56 49H64" stroke="#0f1730" stroke-width="2.6"/><path d="M40 48.5L46 47.5M68 48.5L74 47.5" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></g>
 <g class="xg e-dots" fill="#1c2441"><circle cx="46" cy="53" r="2.3"/><circle cx="74" cy="53" r="2.3"/></g>
-<g class="xg e-half"><ellipse cx="46" cy="53" rx="5.4" ry="6.2" fill="#1c2441"/><ellipse cx="74" cy="53" rx="5.4" ry="6.2" fill="#1c2441"/><path d="M39 44h14v8.6H39ZM67 44h14v8.6H67Z" fill="#f8e6c6"/><path d="M40 52.6H52M68 52.6H80" stroke="#1c2441" stroke-width="2.2" stroke-linecap="round"/></g>
+<g class="xg e-half"><ellipse cx="46" cy="53" rx="5.4" ry="6.2" fill="#1c2441"/><ellipse cx="74" cy="53" rx="5.4" ry="6.2" fill="#1c2441"/><path class="lid" d="M39 44h14v8.6H39ZM67 44h14v8.6H67Z" fill="#f8e6c6"/><path d="M40 52.6H52M68 52.6H80" stroke="#1c2441" stroke-width="2.2" stroke-linecap="round"/></g>
 <g class="xg e-wink"><ellipse cx="74" cy="52" rx="5.4" ry="6.8" fill="#1c2441"/><circle cx="75.9" cy="49.4" r="2.1" fill="#fff"/><path d="M40 53Q46 46 52 53" fill="none" stroke="#1c2441" stroke-width="3" stroke-linecap="round"/></g>
 <g class="xg e-wide"><ellipse cx="46" cy="52" rx="7.4" ry="8.8" fill="#fff" stroke="#1c2441" stroke-width="1.4"/><circle cx="46" cy="53" r="2.5" fill="#1c2441"/><ellipse cx="74" cy="52" rx="7.4" ry="8.8" fill="#fff" stroke="#1c2441" stroke-width="1.4"/><circle cx="74" cy="53" r="2.5" fill="#1c2441"/></g>
 <g class="xg e-squeeze" fill="none" stroke="#1c2441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 46L52 52L40 58"/><path d="M80 46L68 52L80 58"/></g>
@@ -1529,21 +1593,13 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 <path class="xg m-tongue" d="M56 65.5Q60 76 64 65.5Z" fill="#ff7f95" stroke="#c9526a" stroke-width=".8" stroke-linejoin="round"/>
 <g class="xg m-grit"><rect x="52.5" y="62" width="15" height="7.5" rx="2.2" fill="#fff" stroke="#1c2441" stroke-width="1.6"/><path d="M57.5 62V69.5M62.5 62V69.5" stroke="#1c2441" stroke-width="1.2"/></g>
 <path class="xg m-smirk" d="M54 65.5Q60 66.5 67 62" fill="none" stroke="#1c2441" stroke-width="2.1" stroke-linecap="round"/>
-<path d="M44 24L60 16L76 24L60 32Z" fill="#14305e" stroke="#d9b46f" stroke-width="1"/><path d="M60 24L78 27V37" fill="none" stroke="url(#pG)" stroke-width="1.8" stroke-linecap="round"/><circle cx="78" cy="38" r="2.2" fill="url(#pG)"/>
+<g class="kc"><path d="M44 24L60 16L76 24L60 32Z" fill="#14305e" stroke="#d9b46f" stroke-width="1"/><path d="M60 24L78 27V37" fill="none" stroke="url(#pG)" stroke-width="1.8" stroke-linecap="round"/><circle cx="78" cy="38" r="2.2" fill="url(#pG)"/></g><path class="kp" d="M60 23q-8-14 8-16q3 10-8 16z" fill="#6cc070"/>
 </g></g></g></g>
 <g class="pfx"><g class="pball"><circle cx="104" cy="90" r="7" fill="url(#pG)"/><path d="M98.5 88Q104 84 109.5 88" stroke="#fff" stroke-opacity=".6" fill="none"/></g>
 <text class="ph h1" x="84" y="34" fill="#ff8aa6" font-size="13">♥</text><text class="ph h2" x="96" y="44" fill="#ffb3c4" font-size="10">♥</text><text class="ph h3" x="76" y="22" fill="#ff8aa6" font-size="9">♥</text>
 <text class="pz z1" x="86" y="30" fill="#cfe2ff" font-size="14" font-style="italic" font-family="Georgia,serif">z</text><text class="pz z2" x="96" y="20" fill="#cfe2ff" font-size="10" font-style="italic" font-family="Georgia,serif">z</text>
 <g class="pst" stroke="#ff6b6b" stroke-width="2.4" stroke-linecap="round"><path d="M88 18l8-8M96 18l-8-8"/></g>
-<text class="pwow" x="92" y="22" fill="#ffd27a" font-size="20" font-weight="700">!</text></g>
-</svg></div></div>
-<div class="hgrid">
-      <button class="spc a sq" id="goExp" type="button">
-        <span class="top"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 7.6A3.6 3.6 0 0 1 6.6 4H17a2 2 0 0 1 2 2v1.2H6.7a.9.9 0 0 0 0 1.8H20a1 1 0 0 1 1 1v8.2a2.8 2.8 0 0 1-2.8 2.8H6.6A3.6 3.6 0 0 1 3 17.4z"/><circle cx="16.6" cy="14.4" r="1.5" fill="#fff"/></svg></span><h3>Expenses</h3><span class="go" data-ic="right"></span></span>
-        <span class="xnote" id="hubExpN"></span>
-      </button>
-      <button class="spc b sq" id="goCal" type="button">
-        <span class="top"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16.5" rx="3.6" fill="currentColor"/><rect x="7" y="2.4" width="2.4" height="5.4" rx="1.2" fill="currentColor"/><rect x="14.6" y="2.4" width="2.4" height="5.4" rx="1.2" fill="currentColor"/><g fill="#fff"><rect x="6.4" y="10.4" width="3" height="2.2" rx=".8"/><rect x="10.5" y="10.4" width="3" height="2.2" rx=".8"/><rect x="14.6" y="10.4" width="3" height="2.2" rx=".8"/><rect x="6.4" y="14.6" width="3" height="2.2" rx=".8"/><rect x="10.5" y="14.6" width="3" height="2.2" rx=".8"/><path class="xg x-sweat" d="M91 28Q95.5 36.5 91 40.5Q86.5 36.5 91 28Z" fill="#8fd3ff" stroke="#4aa8e0" stroke-width=".8"/>
+<text class="pwow" x="92" y="22" fill="#ffd27a" font-size="20" font-weight="700">!</text>
 <path class="xg x-tear" d="M41 60Q44.2 66.5 41 70Q37.8 66.5 41 60Z" fill="#8fd3ff" stroke="#4aa8e0" stroke-width=".6"/>
 <g class="xg x-tears" fill="#8fd3ff"><path class="t1" d="M41 60Q44.2 66.5 41 70Q37.8 66.5 41 60Z"/><path class="t2" d="M79 60Q82.2 66.5 79 70Q75.8 66.5 79 60Z"/></g>
 <text class="xg x-q" x="88" y="26" fill="#ffd27a" font-size="22" font-weight="700" font-family="Georgia,serif">?</text>
@@ -1557,6 +1613,18 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 <g class="xg x-steam" stroke="#ff9b8a" stroke-width="2" fill="none" stroke-linecap="round"><path d="M32 22q-4-6 0-10"/><path d="M88 22q4-6 0-10"/></g>
 <g class="xg x-stars" fill="#ffd966" font-size="10"><text x="34" y="8">★</text><text x="72" y="6">★</text><text x="52" y="1">★</text></g>
 <g class="xg x-puff" fill="#e6eefc" opacity=".92"><circle cx="76" cy="68" r="3"/><circle cx="82" cy="66" r="4"/><circle cx="89" cy="63" r="5"/></g>
+<g class="xg x-cheer" fill="none" stroke-linecap="round"><path class="arm" d="M34 86Q14 72 21 42" stroke-width="9"/><path class="arm" d="M86 86Q106 72 99 42" stroke-width="9"/><circle class="paw" cx="21" cy="40" r="5.8"/><circle class="paw" cx="99" cy="40" r="5.8"/></g>
+<g class="xg x-chin" fill="none" stroke-linecap="round"><path class="arm" d="M84 90Q84 78 70 73" stroke-width="9"/><circle class="paw" cx="66" cy="72" r="5.8"/></g>
+<g class="xg x-food"><g class="ff"><path d="M72 76q8-8 16 0q-8 8-16 0z" fill="#7fb2ff"/><path d="M88 76l7-5v10z" fill="#7fb2ff"/><circle cx="76" cy="75" r="1" fill="#14305e"/></g><g class="fb"><rect x="76" y="56" width="6" height="34" rx="3" fill="#7bc77a" transform="rotate(14 79 74)"/><path d="M76 70h8M78 80h8" stroke="#4b9a55" stroke-width="1.4"/><path d="M80 57q10-5 15 1q-8 5-15-1z" fill="#9be08f"/></g></g>
+</g>
+</svg></div></div>
+<div class="hgrid">
+      <button class="spc a sq" id="goExp" type="button">
+        <span class="top"><span class="ico"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 7.6A3.6 3.6 0 0 1 6.6 4H17a2 2 0 0 1 2 2v1.2H6.7a.9.9 0 0 0 0 1.8H20a1 1 0 0 1 1 1v8.2a2.8 2.8 0 0 1-2.8 2.8H6.6A3.6 3.6 0 0 1 3 17.4z"/><circle cx="16.6" cy="14.4" r="1.5" fill="#fff"/></svg></span><h3>Expenses</h3><span class="go" data-ic="right"></span></span>
+        <span class="xnote" id="hubExpN"></span>
+      </button>
+      <button class="spc b sq" id="goCal" type="button">
+        <span class="top"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16.5" rx="3.6" fill="currentColor"/><rect x="7" y="2.4" width="2.4" height="5.4" rx="1.2" fill="currentColor"/><rect x="14.6" y="2.4" width="2.4" height="5.4" rx="1.2" fill="currentColor"/><g fill="#fff"><rect x="6.4" y="10.4" width="3" height="2.2" rx=".8"/><rect x="10.5" y="10.4" width="3" height="2.2" rx=".8"/><rect x="14.6" y="10.4" width="3" height="2.2" rx=".8"/><rect x="6.4" y="14.6" width="3" height="2.2" rx=".8"/><rect x="10.5" y="14.6" width="3" height="2.2" rx=".8"/><path class="xg x-sweat" d="M91 28Q95.5 36.5 91 40.5Q86.5 36.5 91 28Z" fill="#8fd3ff" stroke="#4aa8e0" stroke-width=".8"/>
 </g></svg></span><h3>Calendar</h3><span class="go" data-ic="right"></span></span>
         <span class="xnote" id="hubCalN"></span>
       </button>
@@ -1706,6 +1774,12 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
         <button type="button" data-t="auto"><span data-ic="monitor"></span>Auto</button>
       </div>
       <div class="hintx" style="margin-top:8px">Tip: Light mode gives the best look and feel.</div>
+    </div>
+
+    <h2 class="eyebrow">Your pet</h2>
+    <div class="card tight">
+      <div class="pkgrid" id="pkGrid"></div>
+      <div class="hintx" style="margin-top:10px">Double-tap your pet for Feed, Play, Nap, Dance and Hug. Hold it to pet it. Tap its head, belly, tail or paws to see what happens.</div>
     </div>
 
     <h2 class="eyebrow">Currency</h2>
@@ -2701,6 +2775,8 @@ function isUpcoming(e){if(e.done)return false;var n=dayDiff(e.date);return n>=1|
 /* ---- pet 2.0 ---- */
 var petX=null,petE=null,PY=0,petRaf=0,petT=[],petWT=0,petBusy=false,petIdle=0,petNext=4000,PX=16,PS=1,petFly=null,petCur="",petTaps=[],petLastF=[],petLastP=[],petFeel="neutral",petSaveT=0,petHid=0;
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+var PETK="cat",PETN={cat:"Mochi",panda:"Bao",tux:"Domino"},purring=false,petMT=0,petMenuT=0,petVib=0;
+try{var _pk=localStorage.getItem("pk_petk");if(PETN[_pk])PETK=_pk}catch(e){}
 var FEEL={
 happy:{e:"eh",m:"msm",bl:1,mv:"jump,hopscotch,wobble,bounce",p:["Life is good!","I feel great today!","Purr-fect day!","Smiling for no reason.","Everything is fine!","Happy cat, happy life.","You make me smile.","What a lovely moment!"]},
 excited:{e:"star",m:"big",fx:"spark",mv:"jump,flip,bounce,cartwheel,rocket",p:["Ooh ooh ooh!","So exciting!","Can't sit still!","Let's goooo!","This is the best!","I'm buzzing!","Something fun is coming!","Zoomies time!"]},
@@ -2730,8 +2806,17 @@ worried:{e:"eo",m:"wavy",b:"worry",fx:"sweat",mv:"wobble,shake,bow",p:["Oh no, o
 tired:{e:"half",m:"flat",fx:"sweat puff",mv:"bow,curl,stretch",p:["So tired...","Long day, huh?","I need a break.","Running out of energy.","My paws hurt.","Let's rest a bit.","I did my best.","Phew... exhausted."]},
 determined:{e:"eo",m:"grit",b:"angry",fx:"spark",mv:"pounce,jump,stretch",p:["I can do this!","No giving up!","Focus mode on.","Let's finish strong!","Eyes on the prize.","Nothing can stop us.","One step at a time.","Bring it on!"]},
 singing:{e:"eh",m:"mo",fx:"note",mv:"wobble,swing,hopscotch,moonwalk",p:["La la la~","Meow-sic time!","Do re mi...","I'm in the mood to sing.","Humming a tune.","This song is stuck in my head.","Dance with me!","Mew-sical genius."]},
-relieved:{e:"es",m:"msm",fx:"puff",mv:"stretch,bow,float",p:["Phew, finally.","What a relief.","All good now.","Take a deep breath.","That was close!","I can relax now.","Ahh, much better.","No more worries."]}
+relieved:{e:"es",m:"msm",fx:"puff",mv:"stretch,bow,float",p:["Phew, finally.","What a relief.","All good now.","Take a deep breath.","That was close!","I can relax now.","Ahh, much better.","No more worries."]},
+cheering:{e:"eo",m:"big",fx:"cheer",bl:1,mv:"jump,bounce,cartwheel,rocket",p:["Hooray!","Yaaay! We did it!","Woohoo! Hands up!","Best day ever!","Cheer cheer cheer!","Victory dance incoming!","Everybody cheer!","Yippee!"]},
+shocked:{e:"wide",m:"big",fx:"sweat",x:"shk",mv:"jump,shake,rocket",p:["WHAT?!","No. Way.","I can't believe it!","Is this real life?!","My heart skipped a beat!","Wait, WHAT?","Oh no no no!","That's unbelievable!"]},
+pondering:{e:"eo",m:"mo",b:"worry",fx:"chin sweat",lk:"u",t:1,mv:"bow,turn,float",p:["Hmm... this is worrying.","Let me think about this...","Oh dear, what now?","I'm not sure about this...","Thinking really hard...","Hmm, that's a tough one.","Let me scratch my chin.","What should we do?"]},
+sprawl:{e:"es",m:"tongue",fx:"zzz",x:"lie",mv:"",p:["Flat as a pancake...","Melting into the floor.","Blehh... so lazy.","Floor is the best bed.","Do not disturb: sprawling.","Zzz... tongue out...","Splat. Nap time.","Lying here. Living well."]},
+ticklish:{e:"squeeze",m:"big",fx:"spark",x:"shk",mv:"wobble,bounce",p:["Hehehe! That tickles!","Stooop! Hahaha!","Tickle tickle!","Hee hee hee!","Ahaha, not there!","I can't stop laughing!","Giggle giggle!","Ooh, ticklish!"]},
+purring:{e:"es",m:"msm",fx:"hearts",bl:1,mv:"",p:["Purrrr...","Mmm, that's the spot.","Don't stop...","Brrrrr purr...","So relaxing...","Head scratches are the best.","Rumble rumble...","I could do this all day."]},
+eating:{e:"es",m:"msm",fx:"food",bl:1,mv:"wobble",p:["Nom nom nom!","Yummy!","Delicious!","Crunch crunch!","More, please!","Best snack ever!","Munch munch!","So tasty!"]}
 };
+var KX={panda:{happy:["Bamboo makes everything better!","Rolling around is my cardio.","Happy panda, happy day!"],hungry:["Bamboo o'clock!","Is that bamboo I smell?","Second breakfast, please!","Munch munch time?"],sleepy:["Naps are a lifestyle.","Panda needs 14 hours of sleep.","Yaaawn... bamboo dreams."],sleeping:["Zzz... bamboo... zzz","Rolling in my dreams..."],silly:["Watch me roll!","Panda somersault!","Fluffy and proud of it."],love:["Squishy hugs for you!","You're my favourite human!"],excited:["Rolly-polly time!","Bamboo party!"],proud:["Big panda energy!","Fluffy but fierce!"],bored:["Nothing to chew on...","Tap me, I'm fluffy!"],shy:["*covers eyes with paws*","Hehe, panda blushes."],tired:["Heavy fluff day.","Even pandas need breaks."],cool:["Black and white, always in style.","Panda swag."],curious:["What's behind that bamboo?","Sniff sniff..."],sprawl:["Panda pancake.","Rolled over and stuck."]},
+tux:{happy:["Looking sharp in my tuxedo!","Fancy cat, fancy day!"],mischievous:["Tuxedo cat, tuxedo plans.","I knocked it off. Obviously.","Who, me? Never."],proud:["Dressed to impress!","Black tie, black belt."],cool:["Formal wear, always.","Tux on, worries off.","Dapper and dangerous."],hungry:["A gentleman cat dines at five.","Fish. Now. Please.","Dinner is served? No?"],sleepy:["Black cats nap in the shadows.","Midnight snooze..."],silly:["Zoomies in a tuxedo!","Fancy and goofy."],curious:["That box looks interesting...","Investigating. Professionally."],shy:["Tuxedo blush: invisible.","Hehe, you saw that?"],bored:["I'm dressed up with nowhere to go.","Entertain me, please."],love:["You're my favourite human.","Purr purr, hooman."],sad:["Even tuxedos get sad.","A little blue in black."],shocked:["My tuxedo is wrinkled from shock!","I did NOT see that coming!"]}};
 var CTX={
 taskDone:["Nice, one down!","Well done!","Crushing it!","Task slayer!","Another win!","You're on fire!"],
 allDone:["All done! So proud!","Perfect day!","Everything finished!","Time to celebrate!"],
@@ -2747,7 +2832,17 @@ on:["Back online!","Internet is back!","Connected again!"],
 bat:["Battery low! Please charge.","Phone is hungry for power!"],
 dark:["Dark mode. So cool.","Lights out!","Night mode on."],
 light:["Sunshine mode!","So bright!","Rise and shine!"],
-fast:["Whoa, scrolling fast!","Slow down, I'm dizzy!"]
+fast:["Whoa, scrolling fast!","Slow down, I'm dizzy!"],
+tail:["Hey! Not the tail!","Ouch, my tail!","Tail is private!","Careful with the tail!","Eek, tail alert!","Hands off the tail!"],
+ear:["Ear flick!","Tickly ears!","Hehe, that's my ear.","Ears are sensitive!","Careful, those hear everything!"],
+eye:["Ow, my eye!","Hey, watch the eyes!","Blink blink!","Don't poke the eye!","I can see you!"],
+boop:["Boop!","Boop boop!","Nose boop accepted.","Hehe, my nose!","Boop! Do it again."],
+poke:["Hmph! Stop poking me!","Okay, that's enough!","Too many pokes!","I'm getting grumpy!","Stop it, please!"],
+feed:["Nom nom, thank you!","Yummy, more please!","Delicious!","Crunchy and tasty!","Best meal ever!"],
+play:["Let's play!","Catch the ball!","Wheee, ball time!","I love playing!","Throw it again!"],
+nap:["Nap time... zzz","Goodnight for now...","Five minutes of sleep...","Cozy nap incoming..."],
+dance:["Dance party!","Watch my moves!","La la, dancing time!","Feel the beat!","Groove groove!"],
+hug:["Hug time! Squish!","Warm hugs!","Aww, I love hugs!","Best hug ever!","Hugs make everything better."]
 };
 var ACTS={jump:900,flip:950,spin:800,roll:1500,dig:2200,hide:3200,seek:2800,parachute:2400,bounce:1300,rocket:1300,teleport:1100,moonwalk:1500,stretch:1500,shake:900,wobble:1000,cartwheel:1300,pounce:1300,swing:1900,float:2200,dizzy:1500,turn:1000,vanish:1300,stalk:1700,bow:1300,curl:2200,hopscotch:1400};
 var INS={drop:1200,parachute:1900,dig:1600,teleport:1000,slideL:900,slideR:900,zoom:800,rocket:1100,tumble:1300,spin:1000,pounce:1000,float:1800,flip:900,peek:2000,vanish:1300,stalk:1600};
@@ -2756,6 +2851,7 @@ var PET={energy:70,hunger:30,fun:60,love:60,t:Date.now()};
 function petCss(){
   var c="",n,F,s,i;
   for(n in FEEL){F=FEEL[n];s=".pet.f-"+n;
+    if(F.e!=="eo"&&F.e!=="wide"&&F.e!=="half")c+=".k-tux "+s+" .tsc{display:none}";
     if(F.e!=="eo"){c+=s+" .eo{display:none}";if(F.e==="eh"||F.e==="es")c+=s+" ."+F.e+"{display:inline}";else c+=s+" .e-"+F.e+"{display:inline}"}
     if(F.m!=="msm"){c+=s+" .msm{display:none}";if(F.m==="mfr"||F.m==="mo")c+=s+" ."+F.m+"{display:inline}";else c+=s+" .m-"+F.m+"{display:inline}"}
     if(F.m==="tongue")c+=s+" .msm{display:inline}";
@@ -2771,7 +2867,12 @@ function petLoad(){try{var o=JSON.parse(localStorage.getItem("pk_pet")||"null");
 function petSaveSt(){PET.t=Date.now();try{localStorage.setItem("pk_pet",JSON.stringify(PET))}catch(e){}}
 function pcl(v){return Math.max(0,Math.min(100,v))}
 function petBump(d){for(var k in d)PET[k]=pcl(PET[k]+d[k])}
-function phrase(f){var l=FEEL[f].p.filter(function(x){return petLastP.indexOf(x)<0}),t=rnd(l.length?l:FEEL[f].p);petLastP.push(t);if(petLastP.length>14)petLastP.shift();return t}
+var bagS={};
+function bagPick(key,arr){var b=bagS[key];if(!b||!b.l.length||b.n!==arr.length){b=bagS[key]={n:arr.length,l:arr.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}}return arr[b.l.pop()]}
+function pkTx(t){if(PETK!=="panda")return t;return t.replace(/Purr-?fect/g,"Pawsome").replace(/Purr+/g,"Hmmm").replace(/Meow-?s?ic/g,"Panda-sic").replace(/Mew-sical/g,"Panda-sical").replace(/Meow-ch/g,"Ouch").replace(/\bMeow\b/g,"Squee").replace(/\bmeow\b/g,"squee").replace(/\btuna\b/gi,"bamboo").replace(/\bfish\b/gi,"bamboo").replace(/Oh my whiskers/g,"Oh my fluff").replace(/\bcat\b/g,"panda").replace(/\bCat\b/g,"Panda")}
+function petPool(f){return FEEL[f].p.concat((KX[PETK]&&KX[PETK][f])||[])}
+function phrase(f){var pl=petPool(f),t,k=0;do{t=pkTx(bagPick("f"+PETK+f,pl));k++}while(petLastP.indexOf(t)>=0&&k<4);petLastP.push(t);if(petLastP.length>30)petLastP.shift();return t}
+function cx(k){var a=CTX[k]||["Hi!"];return pkTx(bagPick("c"+k,a))}
 function pTo(fn,ms){petT.push(setTimeout(fn,ms))}
 function pClr(){petT.forEach(clearTimeout);petT=[]}
 function pFeel(n){petFeel=n;var p=$("pet");if(p)p.className="pet f-"+n+(FEEL[n]&&FEEL[n].x?" "+FEEL[n].x:"")}
@@ -2794,8 +2895,10 @@ function petStop(){
   clearTimeout(petWT);
   if(petFly&&petFly.classList.contains("walk")){var r=petX.getBoundingClientRect();PX=r.left;petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petFly.classList.remove("walk","fr","m-trot","m-zoom","m-hop","m-sneak")}
 }
+function petMicroOff(){if(!petFly)return;["lk-l","lk-r","mc-tail","mc-ear","mc-groom","mc-yawn"].forEach(function(k){petFly.classList.remove(k)})}
+function petMicro(){if(petBusy||!petFly)return;var c=petFly.classList,k=rnd(["lk-l","lk-r","mc-tail","mc-ear","mc-groom","mc-yawn","stretch","turn"]),ms=1300;clearTimeout(petMT);petMicroOff();if(k==="stretch"||k==="turn"){petAnim(k,"a");ms=1600}else{c.add(k);if(k==="mc-groom")ms=2300;if(k==="mc-yawn")ms=1800}petIdle=Date.now();petNext=2200+Math.random()*3000;petMT=setTimeout(petMicroOff,ms)}
 function petDo(f,mv,text,hold){
-  if(petBusy||!petFly||!FEEL[f])return;petStop();petBusy=true;pClr();petLastF.push(f);if(petLastF.length>3)petLastF.shift();
+  if(petBusy||!petFly||!FEEL[f])return;petStop();petMicroOff();petBusy=true;pClr();petLastF.push(f);if(petLastF.length>3)petLastF.shift();
   pFeel(f);var ms=0;if(mv===undefined||mv===null)mv=rnd(FEEL[f].mv.split(","));
   if(mv)ms=petAnim(mv,"a");
   var say=text||phrase(f);
@@ -2838,7 +2941,8 @@ function petRoam(){
 function petThink(){
   var h=new Date().getHours(),S=PET,w={},night=h>=23||h<5;
   function a(n,v){w[n]=(w[n]||0)+v}
-  ["happy","curious","thinking","cool","silly","idea","mischievous","singing","shy","determined","relieved","proud","confused","surprised","excited"].forEach(function(n){a(n,2)});
+  ["happy","curious","thinking","cool","silly","idea","mischievous","singing","shy","determined","relieved","proud","confused","surprised","excited","cheering","pondering","shocked"].forEach(function(n){a(n,2)});
+  if(S.love>50)a("purring",1);if(night||S.energy<45)a("sprawl",3);
   if(night||S.energy<25){a("sleepy",8);a("sleeping",6);a("tired",4);a("grumpy",1)}
   if(S.energy<45){a("tired",3);a("sleepy",3)}
   if(S.hunger>70)a("hungry",9);else if(S.hunger>50)a("hungry",3);
@@ -2857,7 +2961,7 @@ function petMsg(v){
     var h=new Date().getHours();
     if(v==="hub")return h<5||h>=23?["sleepy","","Still awake? Rest soon."]:h<12?["happy","","Good morning!"]:h<17?["excited","","Hello again!"]:["love","","Good evening!"];
     if(v==="home"){var M=mat("months"),key=mkey(now0()),cfg=cfgFor(M,key),sp=sum(list("expenses").filter(function(e){return e.date.slice(0,7)===key}));
-      if(cfg.budget>0){var p=sp/cfg.budget*100;if(p>=100)return ["scared","",rnd(CTX.over)];if(p>=80)return ["worried","",rnd(CTX.near)];if(p<50)return ["proud","","Saving like a pro!"]}
+      if(cfg.budget>0){var p=sp/cfg.budget*100;if(p>=100)return ["scared","",cx("over")];if(p>=80)return ["worried","",cx("near")];if(p<50)return ["proud","","Saving like a pro!"]}
       return ["determined","","Let's track the money!"]}
     if(v==="summary")return ["thinking","","Time to read the numbers."];
     if(v==="budget")return ["idea","","Budget time!"];
@@ -2888,27 +2992,69 @@ function petAct(c,id,d,pv){
   var f,t,mv=null;
   if(c==="expenses"&&d){petBump({hunger:-12,love:3});
     var M=mat("months"),key=mkey(now0()),cfg=cfgFor(M,key),sp=sum(list("expenses").filter(function(e){return e.date.slice(0,7)===key}));
-    if(cfg.budget>0&&sp>=cfg.budget){f="scared";t=rnd(CTX.over)}else if(cfg.budget>0&&sp>=cfg.budget*.85){f="worried";t=rnd(CTX.near)}else{f=rnd(["happy","proud","excited"]);t=rnd(CTX.expense)}}
-  else if(c==="taskdone"&&d&&d.ids&&d.ids.length>pv){petBump({hunger:-15,love:4,fun:5});var st=dayStats(id,tasksAll());if(st.total&&st.done>=st.total){f="love";t=rnd(CTX.allDone);mv="flip"}else{f=rnd(["proud","excited","happy"]);t=rnd(CTX.taskDone)}}
-  else if(c==="events"&&d&&!d.hol){f="idea";t=rnd(CTX.event)}
-  else if(c==="tasks"&&d){f="determined";t=rnd(CTX.task)}
+    if(cfg.budget>0&&sp>=cfg.budget){f="scared";t=cx("over")}else if(cfg.budget>0&&sp>=cfg.budget*.85){f="worried";t=cx("near")}else{f=rnd(["happy","proud","excited"]);t=cx("expense")}}
+  else if(c==="taskdone"&&d&&d.ids&&d.ids.length>pv){petBump({hunger:-15,love:4,fun:5});var st=dayStats(id,tasksAll());if(st.total&&st.done>=st.total){f="love";t=cx("allDone");mv="flip"}else{f=rnd(["proud","excited","happy"]);t=cx("taskDone")}}
+  else if(c==="events"&&d&&!d.hol){f="idea";t=cx("event")}
+  else if(c==="tasks"&&d){f="determined";t=cx("task")}
   else if(c==="meta"&&d&&d.mood){f="love";t="Thanks for sharing."}
   else if(c==="months"){f=rnd(["thinking","curious"]);t="Budget updated."}
-  else if(c==="del"){f=rnd(["surprised","worried","sad"]);t=rnd(CTX.del)}
+  else if(c==="del"){f=rnd(["surprised","worried","sad"]);t=cx("del")}
   else return;
   petDo(f,mv,t);
 }
-function petTap(){
-  var now=Date.now();petTaps=petTaps.filter(function(t){return now-t<2600});petTaps.push(now);
-  var p=$("pet");petBump({love:6,fun:8});
+function petRegion(t){var el=t&&t.closest?t:null;if(!el)return"body";
+  if(el.closest(".ptail"))return"tail";if(el.closest(".ft"))return"feet";if(el.closest(".ear,.pear"))return"ear";
+  if(el.closest(".eo,.tsc,.pp,.pu,.xg"))return"eye";if(el.closest(".pn,.msm,.mfr,.mo"))return"nose";if(el.closest(".phead"))return"head";return"body"}
+function petBuzz(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
+function petTap(t){
+  var now=Date.now();petTaps=petTaps.filter(function(x){return now-x<2600});petTaps.push(now);
+  petBump({love:4,fun:6});petBuzz(12);
   if(petFly.classList.contains("walk")){petStop();petBusy=false}
   if(petBusy){
-    if(petFeel==="sleeping"){pClr();petBusy=false;if(petE)petE.className="";petDo("surprised","jump","Huh?! I was sleeping!")}
-    else if(petTaps.length>=4&&petFeel!=="angry"){pClr();petBusy=false;if(petE)petE.className="";petDo("angry","shake","Hmph! Stop poking me!")}
+    if(petFeel==="sleeping"||petFeel==="sprawl"){pClr();petBusy=false;if(petE)petE.className="";petDo("surprised","jump","Huh?! I was sleeping!")}
+    else if(petTaps.length>=4&&petFeel!=="angry"){pClr();petBusy=false;if(petE)petE.className="";petDo("angry","shake",cx("poke"))}
     return}
-  if(petTaps.length>=4){petDo("angry","shake");return}
-  if(PET.hunger>75&&Math.random()<.6){petDo("hungry");return}
-  petDo(rnd(["love","happy","silly","shy","excited","proud","singing","curious","cool"]));
+  if(petTaps.length>=8){petTaps=[];petDo("dizzy","dizzy","Too many taps! So dizzy!");return}
+  if(petTaps.length>=4){petDo("angry","shake",cx("poke"));return}
+  var r=petRegion(t);
+  if(r==="tail")petDo(rnd(["surprised","angry"]),"jump",cx("tail"));
+  else if(r==="feet")petDo("ticklish");
+  else if(r==="ear")petDo(rnd(["shy","surprised"]),"shake",cx("ear"));
+  else if(r==="eye")petDo("shocked","jump",cx("eye"));
+  else if(r==="nose")petDo("silly",null,cx("boop"));
+  else if(r==="head")petDo(rnd(["love","happy","shy","cheering"]));
+  else{if(PET.hunger>75&&Math.random()<.6){petDo("hungry");return}petDo(rnd(["ticklish","ticklish","silly","excited","proud","singing","curious","cool","cheering"]))}
+}
+function petPurrStart(){purring=true;if(petFly.classList.contains("walk"))petStop();pClr();petBusy=true;petMicroOff();if(petE)petE.className="";pFeel("purring");petFly.classList.add("pur");pSay(phrase("purring"),2800);petBump({love:8,fun:4});
+  petVib=setInterval(function(){petBuzz(22)},170);pTo(petPurrEnd,12000)}
+function petPurrEnd(){if(!purring)return;purring=false;clearInterval(petVib);petFly.classList.remove("pur");pClr();pTo(pEnd,900)}
+function petMenuHide(){var m=$("pmenu");if(m)m.classList.remove("on")}
+function petMenu(){
+  var m=$("pmenu");
+  if(!m){m=document.createElement("div");m.id="pmenu";document.body.appendChild(m);
+    m.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;petMenuHide();petAction(b.dataset.a)});
+    document.addEventListener("pointerdown",function(e){if(!e.target.closest("#pmenu")&&!e.target.closest("#petsvg"))petMenuHide()},true)}
+  m.innerHTML='<button data-a="feed"><span>'+(PETK==="panda"?"🎋":"🐟")+'</span>Feed</button><button data-a="play"><span>⚽</span>Play</button><button data-a="nap"><span>💤</span>Nap</button><button data-a="dance"><span>🎵</span>Dance</button><button data-a="hug"><span>🤗</span>Hug</button>';
+  var r=petX.getBoundingClientRect(),w=5*52+4*5+14,x=Math.max(8,Math.min(innerWidth-w-8,r.left+56*PS-w/2)),y=r.top-70;if(y<8)y=r.bottom+6;
+  m.style.left=x+"px";m.style.top=y+"px";m.classList.add("on");clearTimeout(petMenuT);petMenuT=setTimeout(petMenuHide,5000)}
+function petAction(a){
+  pClr();petStop();petBusy=false;petMicroOff();if(petE)petE.className="";petBuzz(15);
+  if(a==="feed"){petBump({hunger:-45,love:3});petDo("eating","wobble",cx("feed"),2800)}
+  else if(a==="play"){petBump({fun:30,energy:-8});petFly.classList.add("ply");setTimeout(function(){petFly.classList.remove("ply")},3600);petDo("excited","bounce",cx("play"),3600)}
+  else if(a==="nap"){petBump({energy:25});petDo("sleeping","curl",cx("nap"),5500)}
+  else if(a==="dance"){petBump({fun:20,energy:-6});petDo("singing",rnd(["moonwalk","hopscotch","spin","wobble"]),cx("dance"),3600)}
+  else{petBump({love:12});petBuzz([30,40,30]);petDo("love",rnd(["bow","float","wobble"]),cx("hug"),3200)}
+}
+function petApplyKind(){if(!petFly)return;["cat","panda","tux"].forEach(function(k){petFly.classList.remove("k-"+k)});petFly.classList.add("k-"+PETK)}
+var PKSVG={
+cat:'<svg viewBox="0 0 64 56"><path d="M12 24L14 6Q15 4 17 5L28 14Z" fill="#f1d9ae"/><path d="M52 24L50 6Q49 4 47 5L36 14Z" fill="#f1d9ae"/><ellipse cx="32" cy="32" rx="22" ry="18" fill="#f8e6c6"/><ellipse cx="19" cy="37" rx="4" ry="2.6" fill="#ff9fb0" opacity=".6"/><ellipse cx="45" cy="37" rx="4" ry="2.6" fill="#ff9fb0" opacity=".6"/><ellipse cx="24" cy="31" rx="3" ry="3.8" fill="#1c2441"/><ellipse cx="40" cy="31" rx="3" ry="3.8" fill="#1c2441"/><circle cx="25" cy="29.6" r="1.1" fill="#fff"/><circle cx="41" cy="29.6" r="1.1" fill="#fff"/><path d="M30 36q2 2 4 0z" fill="#ee8795"/><path d="M28 39q2 2 4 0q2 2 4 0" stroke="#1c2441" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>',
+panda:'<svg viewBox="0 0 64 56"><circle cx="14" cy="13" r="7.5" fill="#2a2d3a"/><circle cx="50" cy="13" r="7.5" fill="#2a2d3a"/><ellipse cx="32" cy="32" rx="22" ry="18.5" fill="#fff" stroke="#e2e2dc"/><ellipse cx="23" cy="31" rx="5.6" ry="7.2" transform="rotate(-20 23 31)" fill="#2a2d3a"/><ellipse cx="41" cy="31" rx="5.6" ry="7.2" transform="rotate(20 41 31)" fill="#2a2d3a"/><circle cx="23.5" cy="30.5" r="2" fill="#fff"/><circle cx="40.5" cy="30.5" r="2" fill="#fff"/><ellipse cx="32" cy="37" rx="3" ry="2.2" fill="#2a2d3a"/><path d="M28.5 40.5q3.5 3 7 0" stroke="#2a2d3a" fill="none" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="15" cy="39" rx="3.6" ry="2.4" fill="#ff9fb0" opacity=".5"/><ellipse cx="49" cy="39" rx="3.6" ry="2.4" fill="#ff9fb0" opacity=".5"/></svg>',
+tux:'<svg viewBox="0 0 64 56"><path d="M12 24L14 6Q15 4 17 5L28 14Z" fill="#2c303c"/><path d="M52 24L50 6Q49 4 47 5L36 14Z" fill="#2c303c"/><path d="M16 20L16.5 10L24 15Z" fill="#f7b3bd"/><path d="M48 20L47.5 10L40 15Z" fill="#f7b3bd"/><ellipse cx="32" cy="32" rx="22" ry="18" fill="#2c303c"/><ellipse cx="32" cy="39" rx="9.5" ry="7.5" fill="#fff"/><ellipse cx="23" cy="30" rx="6" ry="7" fill="#fff"/><ellipse cx="41" cy="30" rx="6" ry="7" fill="#fff"/><circle cx="24" cy="31" r="2.6" fill="#1c2441"/><circle cx="40" cy="31" r="2.6" fill="#1c2441"/><circle cx="24.8" cy="30" r=".9" fill="#fff"/><circle cx="40.8" cy="30" r=".9" fill="#fff"/><path d="M30 35.5q2 2 4 0z" fill="#ee8795"/><path d="M28.5 39q1.8 2 3.5 0q1.8 2 3.5 0" stroke="#1c2441" fill="none" stroke-width="1.2" stroke-linecap="round"/></svg>'};
+var PKDESC={cat:"Cream cat",panda:"Baby panda",tux:"Tuxedo kitten"};
+function renderPets(){
+  var g=$("pkGrid");if(!g)return;g.innerHTML="";
+  ["cat","panda","tux"].forEach(function(k){var b=document.createElement("button");b.type="button";b.className="pko"+(k===PETK?" on":"");b.innerHTML=PKSVG[k]+"<b></b><span></span>";b.children[1].textContent=PETN[k];b.children[2].textContent=PKDESC[k];
+    b.onclick=function(){PETK=k;try{localStorage.setItem("pk_petk",k)}catch(e){}petApplyKind();renderPets();if(petFly){pClr();petStop();petBusy=false;petMicroOff();petDo("excited","jump","Hi! I'm "+PETN[k]+"!")}};g.appendChild(b)})
 }
 window.__pet=function(f,mv,t){petBusy=false;petDo(f,mv||null,t)};
 window.__petPage=function(v){curView=v;petPage(v)};
@@ -2916,12 +3062,22 @@ window.__petFeel=FEEL;
 function petInit(){
   var s=$("petsvg");if(!s)return;
   petCss();petLoad();
-  var f=document.createElement("div");f.id="petfly";var fx=document.createElement("div");fx.id="petx";var fe=document.createElement("div");fe.id="pete";
+  var f=document.createElement("div");f.id="petfly";f.className="k-"+PETK;var fx=document.createElement("div");fx.id="petx";var fe=document.createElement("div");fe.id="pete";
   var pb=$("pbub");fe.appendChild($("pet"));fx.appendChild(pb);fx.appendChild(fe);
   var dirt=document.createElement("div");dirt.id="pdirt";dirt.innerHTML="<i></i><i></i><i></i>";fx.appendChild(dirt);
   f.appendChild(fx);document.body.appendChild(f);petFly=f;petX=fx;petE=fe;
   f.style.visibility="hidden";pFeel("neutral");PX=14;f.style.setProperty("--ps",1);
-  s.addEventListener("click",petTap);
+  var hold=0,hx=0,hy=0,lastTap=0;
+  s.addEventListener("pointerdown",function(e){hx=e.clientX;hy=e.clientY;clearTimeout(hold);hold=setTimeout(function(){hold=0;petPurrStart()},520)});
+  s.addEventListener("pointermove",function(e){if(hold&&(Math.abs(e.clientX-hx)>14||Math.abs(e.clientY-hy)>14)){clearTimeout(hold);hold=0}});
+  s.addEventListener("pointerup",function(e){
+    if(purring){petPurrEnd();return}
+    if(!hold)return;clearTimeout(hold);hold=0;
+    var n=Date.now();if(n-lastTap<340){lastTap=0;petTap(e.target);petMenu();return}lastTap=n;petTap(e.target)});
+  s.addEventListener("pointercancel",function(){clearTimeout(hold);hold=0;if(purring)petPurrEnd()});
+  s.addEventListener("contextmenu",function(e){e.preventDefault()});
+  var hints=0;try{hints=parseInt(localStorage.getItem("pk_pethint"),10)||0}catch(e){}
+  if(hints<2)setTimeout(function(){if(petBusy||document.hidden||!petFly)return;try{localStorage.setItem("pk_pethint",String(hints+1))}catch(e){}petDo("happy","jump",hints?"Hold me for purrs!":"Tip: double-tap me!")},16000);
   var lastS=0;
   window.addEventListener("devicemotion",function(e){
     var a=e.accelerationIncludingGravity;if(!a)return;
@@ -2930,7 +3086,7 @@ function petInit(){
   });
   window.addEventListener("scroll",function(){if(curView!=="hub"||petRaf)return;petRaf=requestAnimationFrame(function(){petRaf=0;petPlace()})},{passive:true});
   var sy=0,st=0,fastAt=0;
-  window.addEventListener("scroll",function(){var n=Date.now(),y=window.scrollY;if(st&&n-st<120){if(Math.abs(y-sy)>260&&n-fastAt>30000&&!petBusy&&Math.random()<.4){fastAt=n;petDo("dizzy","dizzy",rnd(CTX.fast))}}sy=y;st=n},{passive:true});
+  window.addEventListener("scroll",function(){var n=Date.now(),y=window.scrollY;if(st&&n-st<120){if(Math.abs(y-sy)>260&&n-fastAt>30000&&!petBusy&&Math.random()<.4){fastAt=n;petDo("dizzy","dizzy",cx("fast"))}}sy=y;st=n},{passive:true});
   window.addEventListener("resize",function(){var b=petBounds();PX=Math.min(Math.max(PX,b.min),b.max);fx.style.transition="none";fx.style.transform="translate3d("+PX+"px,0,0)";f.style.transition="none";petPlace()});
   document.addEventListener("pointerdown",function(e){
     if(petBusy||petFly.classList.contains("walk")||(e.target.closest&&e.target.closest("#petsvg")))return;
@@ -2941,17 +3097,18 @@ function petInit(){
   },true);
   document.addEventListener("visibilitychange",function(){
     if(document.hidden){petHid=Date.now();petSaveSt();return}
-    if(petHid&&Date.now()-petHid>40000){petBump({love:4});setTimeout(function(){petDo(rnd(["love","excited","happy"]),null,rnd(CTX.back))},500)}
+    if(petHid&&Date.now()-petHid>40000){petBump({love:4});setTimeout(function(){petDo(rnd(["love","excited","happy"]),null,cx("back"))},500)}
   });
-  window.addEventListener("offline",function(){setTimeout(function(){petDo("worried",null,rnd(CTX.off))},300)});
-  window.addEventListener("online",function(){setTimeout(function(){petDo("happy",null,rnd(CTX.on))},300)});
+  window.addEventListener("offline",function(){setTimeout(function(){petDo("worried",null,cx("off"))},300)});
+  window.addEventListener("online",function(){setTimeout(function(){petDo("happy",null,cx("on"))},300)});
   try{new MutationObserver(function(){var dk=document.documentElement.getAttribute("data-theme")==="dark";petDo(dk?"cool":"happy",null,rnd(dk?CTX.dark:CTX.light))}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
-  try{if(navigator.getBattery)navigator.getBattery().then(function(b){setTimeout(function(){if(b.level<.2&&!b.charging)petDo("worried",null,rnd(CTX.bat))},9000)})}catch(e){}
+  try{if(navigator.getBattery)navigator.getBattery().then(function(b){setTimeout(function(){if(b.level<.2&&!b.charging)petDo("worried",null,cx("bat"))},9000)})}catch(e){}
   petIdle=Date.now();
   setInterval(function(){PET.energy=pcl(PET.energy-.2);PET.hunger=pcl(PET.hunger+.35);PET.fun=pcl(PET.fun-.3);PET.love=pcl(PET.love-.12);petSaveT++;if(petSaveT%4===0)petSaveSt()},30000);
   setInterval(function(){
     if(document.hidden||petBusy||petFly.classList.contains("walk"))return;
     if(Date.now()-petIdle<petNext)return;
+    if(Math.random()<.3){petMicro();return}
     if(Math.random()<.42)petRoam();else petDo(petThink())
   },1500);
 }
@@ -3619,9 +3776,10 @@ function renderSettings(){
   var W=(typeof WHATS!=="undefined"&&WHATS)||[],wl=$("whatsNew");
   wl.innerHTML="";W.forEach(function(t){var li=document.createElement("li");li.textContent=t;wl.appendChild(li)});
   $("whatsBox").classList.toggle("hide",!W.length);
+  renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Pet 2.0: 29 feelings, 25+ moves, 280+ phrases, self-driven moods.","Your spaces fits one screen. 110+ motivation lines.","Tasks slide down smoothly when completed.","New Progress page: combined ring, momentum graph, time balance.","Widgets: Calendar 4x2, Tasks 3x2 in the app look."];
+var WHATS=["Choose your pet in Settings: cat, baby panda or tuxedo kitten.","New walk: stepping paws, head bob, tail swing, ear flicks, idle moves.","Tap head, belly, tail or paws for different reactions. Hold to purr.","Double-tap for Feed, Play, Nap, Dance, Hug.","36 feelings, fewer repeats, pet-specific phrases."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 $("hubSet").onclick=function(){show("settings")};
@@ -3665,7 +3823,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.13.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.14.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -3789,11 +3947,11 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["heart","Pet 2.0","Your cat has 29 feelings, 25+ moves and 280+ things to say. It decides what to do on its own: sleepy at night, hungry, bored, happy."],
-["home","Your spaces","Fits one screen with no scrolling, plus 110+ fresh motivation lines on Daily tasks."],
-["check","Tasks glide down","Finish a task and it slides to the bottom smoothly, with no flicker."],
-["chart","New Progress page","One combined ring, a 14-day momentum graph, Where your time goes, and Back on track."],
-["calendar","New widgets","Calendar 4x2 and Tasks 3x2 now match the app's cream and gold look."]];
+var WN=[["heart","Three pets","Pick your cat, a baby panda or a tuxedo kitten in Settings. Each has its own look and way of talking."],
+["home","Lifelike walking","Stepping paws, head bob, tail swing, ear flicks, grooming and yawns while idle."],
+["check","Touch it","Tap the head, belly, tail, ears or paws for different reactions. Hold to pet and purr."],
+["calendar","Double-tap menu","Feed, Play, Nap, Dance or Hug your pet. It gets happier and hungrier like a real one."],
+["chart","Fresher words","36 feelings and fewer repeated lines, plus phrases only your panda or kitten says."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
