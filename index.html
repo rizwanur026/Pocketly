@@ -128,6 +128,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .sub{font-size:12.5px;color:var(--muted)}
 .hide{display:none!important}
 .view{animation:rise .4s both}
+body:not(.ent) .item,body:not(.ent) .ev,body:not(.ent) .tk,body:not(.ent) .it{animation:none!important}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:24px;font-size:13px;font-weight:500;display:none;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
 
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -1542,6 +1543,45 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 .durstep{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
 .durstep button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
 .durstep b{min-width:110px;text-align:center;font-family:var(--serif);font-size:19px;font-weight:500}
+/* ---- v3.16 ---- */
+.wkstrip button.today b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:#11678a;color:#fff}
+.wkstrip button.today span{color:#0f7a94;font-weight:700}
+.wkstrip button.sel.today b{background:#e8d3a8;color:#0a2f4a}
+.wkstrip button.sel.today span{color:#e8d3a8}
+.wkstrip button.fut{opacity:1}.wkstrip button.fut:not(.sel){opacity:.72}
+#tHero .m{font-size:12.5px;color:rgba(255,255,255,.82);letter-spacing:.02em}
+#tHero{padding-bottom:20px}
+.pg-hero{background:linear-gradient(140deg,#0a2f4a 0%,#11678a 60%,#2a9bb8 100%)}
+#hubTaskN .nx+.nx{display:block;margin-top:3px;opacity:.92}
+.crt-f{justify-content:space-between;align-items:flex-end}
+.crt-seal{margin-bottom:0}
+.crt-sgn{display:flex;flex-direction:column;align-items:center;gap:0;margin-right:6px}
+.crt-sgn svg{width:104px;height:56px;display:block}
+.crt-sgn span{margin-top:-2px;padding-top:2px;border-top:1px solid #8a641f;font:italic 15px "Brush Script MT","Segoe Script",cursive,Georgia,serif;color:#1b3563;min-width:96px;text-align:center;letter-spacing:.04em}
+#v-home .hero .row,#v-budget .hero .row{flex-direction:column;gap:5px;font-size:13px;line-height:1.4}
+#v-home .hero .row #heroSpent{opacity:.9}
+
+/* space colour matching */
+body[data-sp="cal"] .fab{background:linear-gradient(140deg,#121f4d,#2d3f9c 70%,#4a63cc);box-shadow:0 10px 24px rgba(45,63,156,.42),0 0 0 3px var(--bg),0 0 0 4.5px #8c9be0}
+body[data-sp="cal"] nav .tab.on{color:#2d3f9c}
+body[data-sp="cal"] #v-cal .calcard,body[data-sp="cal"] #v-up .card{background:linear-gradient(180deg,#f3f5fd,#eaeefb);border-color:rgba(120,135,220,.5)}
+body[data-sp="cal"] #v-cal .cmon{color:#1d2c78}
+body[data-sp="cal"] #v-cal .calcard .eyebrow{color:#4a5bb8}
+body[data-sp="cal"] #v-cal .cd:not(.evc):not(.today){background:#e8ecfa;border-color:#d1d9f4}
+body[data-sp="cal"] .cd.today{background:linear-gradient(145deg,#121f4d,#3a4ab0)}
+body[data-sp="cal"] #v-cal .ev,body[data-sp="cal"] #v-up .ev,body[data-sp="cal"] #v-hol .ev{background:#f3f5fd}
+body[data-sp="cal"] .chk{border-color:#8c9be0;color:#2d3f9c}
+body[data-sp="task"] .fab{background:linear-gradient(140deg,#0a2f4a,#11678a 70%,#2a9bb8);box-shadow:0 10px 24px rgba(17,103,138,.42),0 0 0 3px var(--bg),0 0 0 4.5px #7fc8d8}
+body[data-sp="task"] nav .tab.on{color:#0f7a94}
+body[data-sp="task"] .tk{background:#f0f9fb}
+body[data-sp="task"] .tk .spine{background:#2a9bb8!important}
+body[data-sp="task"] .tk .tkic{background:linear-gradient(145deg,#2a9bb8,#0f6a8c)!important;box-shadow:0 4px 10px rgba(15,106,140,.3)}
+body[data-sp="task"] .tk .tkchk{border-color:#7fc8d8;color:#0f7a94}
+body[data-sp="task"] .tk.done .tkchk{background:linear-gradient(140deg,#11678a,#2a9bb8);border-color:transparent;color:#fff}
+body[data-sp="task"] .tgh span{color:#0f7a94}
+body[data-sp="task"] .pg-task .tkic{background:linear-gradient(145deg,#2a9bb8,#0f6a8c)!important}
+body[data-sp="exp"] nav .tab.on{color:#1b4f93}
+:root[data-theme="dark"] body[data-sp="cal"] #v-cal .calcard,:root[data-theme="dark"] body[data-sp="cal"] #v-up .card,:root[data-theme="dark"] body[data-sp="cal"] #v-cal .ev,:root[data-theme="dark"] body[data-sp="task"] .tk{background:#14233d}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -2116,7 +2156,9 @@ function loadStore(id){
   COLLS.forEach(function(c){s.remote[c]=s.remote[c]||{}});
   store=s;persist();
 }
-function put(c,id,d){var pv=0;try{if(c==="taskdone")pv=doneIds(id).length}catch(e){}store.ops.push({c:c,id:id,d:d});persist();render();flush();try{if(typeof petAct==="function")petAct(c,id,d,pv)}catch(e){}}
+function evCap(){var m={};document.querySelectorAll(".ev[data-id]").forEach(function(e){m[e.dataset.id]=e.getBoundingClientRect().top});return m}
+function evPlay(old,hot){var mv=[];document.querySelectorAll(".ev[data-id]").forEach(function(e){var o=old[e.dataset.id];if(o==null)return;var dy=o-e.getBoundingClientRect().top;if(Math.abs(dy)<2)return;e.style.transition="none";e.style.transform="translateY("+dy+"px)";e.style.position="relative";mv.push(e)});if(!mv.length)return;void document.body.offsetHeight;mv.forEach(function(e){e.style.transition="transform .55s cubic-bezier(.25,.85,.3,1)";e.style.transform="";setTimeout(function(){e.style.transition=""},620)})}
+function put(c,id,d){var pv=0,evo=c==="events"?evCap():null;try{if(c==="taskdone")pv=doneIds(id).length}catch(e){}store.ops.push({c:c,id:id,d:d});persist();render();if(evo)try{evPlay(evo)}catch(e){}flush();try{if(typeof petAct==="function")petAct(c,id,d,pv)}catch(e){}}
 function del(c,id){store.ops.push({c:c,id:id,del:true});persist();render();flush();try{if(typeof petAct==="function")petAct("del",c)}catch(e){}}
 var matC={};
 function mat(c){var r=store.remote[c],ops=store.ops,n=ops.length,l=ops[n-1],k=matC[c];
@@ -2281,6 +2323,7 @@ function initCloud(){
 var view=now0();view.setDate(1);
 var curView="hub",prevView="home",mode="hub";
 function show(v){
+  document.body.classList.add("ent");clearTimeout(show._t);show._t=setTimeout(function(){document.body.classList.remove("ent")},900);
   if(v==="hub")mode="hub";
   else if(v==="cal"||v==="up"||v==="hol")mode="cal";
   else if(v==="task"||v==="taskp")mode="task";
@@ -2296,7 +2339,7 @@ function show(v){
   $("calHeader").classList.toggle("hide",!(mode==="cal"&&(v==="cal"||v==="up")));
   if(v==="hol")renderHol();
   $("taskHeader").classList.toggle("hide",mode!=="task");
-  $("v-settings").setAttribute("data-mode",mode);
+  $("v-settings").setAttribute("data-mode",mode);document.body.setAttribute("data-sp",mode);
   $("fab").setAttribute("aria-label",mode==="cal"?"Add event":mode==="task"?"Add task":"Add expense");
   if(v==="allexp")renderAll();
   if(v!=="cal")$("calToday").classList.add("hide");else if(store)renderCal();
@@ -2369,8 +2412,9 @@ function render(){
   var first=(user&&user.name?user.name.split(" ")[0]:"");
   $("monthLabel").textContent=view.toLocaleString("en-US",{month:"short",year:"numeric"});
   $("left").textContent=money(bud-spent-savM);
-  $("heroInc").innerHTML="Spent <b>"+money(spent)+"</b>";
-  $("heroSpent").innerHTML=bud>0?"<b>"+Math.round((spent+Math.max(0,savM))/bud*100)+"%</b> used":"";
+  var hp=bud>0?Math.round((spent+Math.max(0,savM))/bud*100):0,hl=bud-spent-savM;
+  $("heroInc").innerHTML=bud>0?"Spent <b>"+money(spent)+"</b> of your <b>"+money(bud)+"</b> budget":"Spent <b>"+money(spent)+"</b> this month";
+  $("heroSpent").innerHTML=bud>0?(hl<0?"<b>"+money(-hl)+"</b> over your budget · <b>"+hp+"%</b> used":"<b>"+hp+"%</b> used · <b>"+money(hl)+"</b> still in hand"):"Set a budget to track the rest";
   $("heroBar").style.width=(bud>0?Math.min(100,(spent+Math.max(0,savM))/bud*100):0)+"%";
 
   var al=$("alert");al.innerHTML="";
@@ -2527,21 +2571,22 @@ function renderMonthReport(){
   var ck=Object.keys(byC).sort(function(a,b){return byC[b]-byC[a]})[0];
   var pk=mkey(new Date(+p[0],+p[1]-2,1)),pS=sum(ALL.filter(function(e){return e.date.slice(0,7)===pk}));
   var mname=d0.toLocaleString("en-US",{month:"long"}),yr=p[0];
-  var h='<div class="crt"><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i><div class="crt-k"><span></span><em>Monthly Statement</em><span></span></div><div class="crt-m">'+mname+' <small>'+yr+'</small></div>';
+  var h='<div class="crt"><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i><div class="crt-k"><span></span><em>Monthly Report</em><span></span></div><div class="crt-m">'+mname+' <small>'+yr+'</small></div>';
   if(!E.length){box.innerHTML=h+'<div class="crt-e">No expenses recorded in this month.</div></div>';return}
   h+='<div class="crt-l">Total spent</div><div class="crt-a">'+money(spent)+'</div><div class="crt-r"><i></i><u></u><i></i></div><div class="crt-g">';
   function cell(icn,l,v,sub){return '<div class="cf"><span class="cfi">'+ic(icn,15)+'</span><div><small>'+l+'</small><b>'+v+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div></div>'}
+  var spDays=Object.keys(byD).length;
+  h+=cell("coin","Budget",bud>0?money(bud):"Not set",bud>0?"for "+mname:"no limit this month");
   h+=cell("chart","Daily average",money(spent/Math.max(1,dd)),"per day");
-  h+=cell("flame","Highest day",money(byD[hi]),fmtDay(hi).replace(/^[A-Za-z]+, /,""));
-  h+=cell("check","No-spend days",noSp,"of "+dd+" days");
-  h+=cell("list","Entries",E.length,money(spent/E.length)+" each");
   h+=cell(ck,"Top category",ck,money(byC[ck])+" · "+Math.round(byC[ck]/spent*100)+"%");
-  if(pS>0)h+=cell("coin","Vs "+new Date(+pk.slice(0,4),+pk.slice(5,7)-1,1).toLocaleString("en-US",{month:"short"}),(spent>=pS?"▲ ":"▼ ")+Math.round(Math.abs(spent-pS)/pS*100)+"%",money(pS)+" before");
-  else h+=cell("coin","Can spend",bud>0&&isCur?money(Math.max(0,left)/Math.max(1,dim-dd+1)):"-",bud>0&&isCur?"per day":"");
+  h+=cell("flame","Highest day",money(byD[hi]),fmtDay(hi).replace(/^[A-Za-z]+, /,""));
+  h+=cell("list","Spend days",spDays,"of "+dd+(dd===1?" day":" days"));
+  h+=cell("check","Saved",bud>0?(left>=0?money(left):"-"+money(-left)):"-",bud>0?(left>=0?Math.round(left/bud*100)+"% of budget":"over budget"):"set a budget");
   h+='</div>';
   var over=bud>0&&left<0,pts=[];for(var si=0;si<32;si++){var rr=si%2?26:31,an=Math.PI*si/16;pts.push((36+rr*Math.sin(an)).toFixed(1)+","+(36-rr*Math.cos(an)).toFixed(1))}
   var seal='<svg class="crt-seal" viewBox="0 0 72 84"><path d="M24 58L16 82l10-5 6 6 4-22zM48 58l8 24-10-5-6 6-4-22z" fill="'+(over?"#b4413f":"#1c4a8a")+'"/><polygon points="'+pts.join(" ")+'" fill="url(#sealG)"/><circle cx="36" cy="36" r="23" fill="none" stroke="rgba(120,86,28,.6)" stroke-width="1.2"/><circle cx="36" cy="36" r="19.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-dasharray="1.5 2.4"/><text x="36" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="'+(bud>0?15:12)+'" font-weight="700" fill="#5a3f10">'+(bud>0?pct+"%":"OK")+'</text><defs><radialGradient id="sealG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fbeab8"/><stop offset=".6" stop-color="#d9b46f"/><stop offset="1" stop-color="#a97f35"/></radialGradient></defs></svg>';
-  h+='<div class="crt-f"><div class="crt-t"><i>'+(bud>0?(over?"Over the "+money(bud)+" budget by "+money(-left):"Within the "+money(bud)+" budget, "+money(left)+" saved"):"No budget was set for this month")+'</i><span class="crt-sg">Pocketly</span></div>'+seal+'</div></div>';
+  var sign='<div class="crt-sgn"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M14 52c10-3 22-4 36-4s30 1 56-3" fill="none" stroke="#a97f35" stroke-width="1.3" stroke-linecap="round" opacity=".7"/><path d="M34 50V12c0-2 1-3 3-3h20c12 0 20 6 20 16s-8 17-21 17H44" fill="none" stroke="#1b3563" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 34c10 4 26 4 44-8" fill="none" stroke="#c9a45e" stroke-width="2.4" stroke-linecap="round"/><path d="M84 18l5-6 2 8 7-3-4 7" fill="none" stroke="#b8893c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="52" r="2" fill="#b8893c"/><circle cx="102" cy="45" r="1.6" fill="#b8893c"/></svg><span>Pocketly</span></div>';
+  h+='<div class="crt-f">'+seal+sign+'</div></div>';
   box.innerHTML=h;
 }
 $("mrPrev").onclick=function(){mrShift(-1)};$("mrNext").onclick=function(){mrShift(1)};
@@ -2727,7 +2772,7 @@ var calView=new Date();calView.setDate(1);
 var calSel=todayStr(),editId=null,eType="CT",eRemSel=[],remTouched=false,eAlarm=false,alarmTouched=false;
 
 function evRow(e,i,onOpen,noDate){
-  var t=etype(e.type),d=document.createElement("div");d.className="ev"+(e.done?" done":"");d.style.animationDelay=Math.min(i||0,8)*30+"ms";etone(d,t);
+  var t=etype(e.type),d=document.createElement("div");d.className="ev"+(e.done?" done":"");d.dataset.id=e.id;d.style.animationDelay=Math.min(i||0,8)*30+"ms";etone(d,t);
   var sp=document.createElement("span");sp.className="spine";
   var ci=document.createElement("div");ci.className="ci";etone(ci,t);var am=e.type==="Holiday"?null:autoIcon(e.title+" "+(e.tag||""),"e");ci.innerHTML=ic(am?am[0]:t.ic,19);
   var tx=document.createElement("div");tx.className="t";
@@ -2912,6 +2957,10 @@ eating:{e:"es",m:"msm",fx:"food",bl:1,mv:"wobble",p:["Nom nom nom!","Yummy!","De
 };
 var KX={panda:{happy:["Bamboo makes everything better!","Rolling around is my cardio.","Happy panda, happy day!"],hungry:["Bamboo o'clock!","Is that bamboo I smell?","Second breakfast, please!","Munch munch time?"],sleepy:["Naps are a lifestyle.","Panda needs 14 hours of sleep.","Yaaawn... bamboo dreams."],sleeping:["Zzz... bamboo... zzz","Rolling in my dreams..."],silly:["Watch me roll!","Panda somersault!","Fluffy and proud of it."],love:["Squishy hugs for you!","You're my favourite human!"],excited:["Rolly-polly time!","Bamboo party!"],proud:["Big panda energy!","Fluffy but fierce!"],bored:["Nothing to chew on...","Tap me, I'm fluffy!"],shy:["*covers eyes with paws*","Hehe, panda blushes."],tired:["Heavy fluff day.","Even pandas need breaks."],cool:["Black and white, always in style.","Panda swag."],curious:["What's behind that bamboo?","Sniff sniff..."],sprawl:["Panda pancake.","Rolled over and stuck."]},
 tux:{happy:["Looking sharp in my tuxedo!","Fancy cat, fancy day!"],mischievous:["Tuxedo cat, tuxedo plans.","I knocked it off. Obviously.","Who, me? Never."],proud:["Dressed to impress!","Black tie, black belt."],cool:["Formal wear, always.","Tux on, worries off.","Dapper and dangerous."],hungry:["A gentleman cat dines at five.","Fish. Now. Please.","Dinner is served? No?"],sleepy:["Black cats nap in the shadows.","Midnight snooze..."],silly:["Zoomies in a tuxedo!","Fancy and goofy."],curious:["That box looks interesting...","Investigating. Professionally."],shy:["Tuxedo blush: invisible.","Hehe, you saw that?"],bored:["I'm dressed up with nowhere to go.","Entertain me, please."],love:["You're my favourite human.","Purr purr, hooman."],sad:["Even tuxedos get sad.","A little blue in black."],shocked:["My tuxedo is wrinkled from shock!","I did NOT see that coming!"]}};
+var GEN=["I wonder what's for dinner.","Did you drink water today?","Tiny break, big brain.","Study first, snacks second.","I counted the pixels. Many.","Your wallet looks brave today.","Slow and steady wins.","One small task at a time.","I like this app. It's cozy.","Psst. Posture check!","The screen is so shiny.","Do I look fluffy today?","Stretch your shoulders!","I'm guarding your budget.","Every taka has a story.","Is it snack o'clock yet?","Today feels like a good day.","Deep breath. In... out.","I have important nap plans.","Exams are just big quizzes.","Remember to blink!","Hydration station, please.","I practised walking. Nailed it.","Look away from the screen for a sec.","Your plans are looking neat.","I saw a pixel move. Suspicious.","Ten minutes of focus is plenty.","Someone is doing great. You!","I'm just vibing over here.","Do not forget to eat properly.","The calendar and I are friends.","Tick tock, tasks o'clock.","Fresh air would feel nice.","I'm the unofficial finance officer.","What if we saved a little more?","This corner is my favourite.","I keep an eye on your streaks.","Tiny steps still count.","Let's make today tidy.","My whiskers sense a good grade.","Who needs coffee? Not me.","Be kind to yourself today.","Back straight, mind calm.","I heard a notification. Or not.","Just stretching my legs.","Let me patrol this area.","Everything is under control. Mostly.","Rest is also productive.","Quick lap complete!","I found a lucky spot.","You've got this, seriously.","Zoom zoom, tiny legs.","A good plan beats a rush.","Brain snack: a short walk.","Weather check: cozy indoors.","I'm practising my ninja steps.","Let's not skip lunch, okay?","What a calm little moment.","I bet you can finish early.","Plot twist: it's going well.","Sometimes I think in circles.","Tidy desk, tidy mind.","Was that a bug? Nope, a dot.","I could listen to music all day.","Sparkle sparkle, productivity!","Your future self says thanks.","Looking sharp, student!","This is my thinking face.","Dust off those notes!","Anyone up for a stretch?","I just invented a new walk.","Today's goal: don't panic.","Free hugs? Maybe later.","Don't forget to smile!","I can hear your pencil.","Keep going, little by little.","My tail has opinions.","Taka saved is taka earned.","Another day, another plan.","Let's be a little brave.","I'm on snack patrol.","What's the plan, boss?","Time flies when we plan.","Almost forgot to be cute.","Ahem. Just clearing my throat.","Quietly cheering for you.","Pssst, you're doing fine.","Sleepy? Short nap, then go.","I stretched. It was heroic.","Banana? No. Bamboo. Hmm.","Plans first, panic never.","Check your list, hero!","Notes + tea = magic.","Let's finish one thing now.","I like how organised you are.","Wiggle wiggle, brain break.","I'm learning your routine.","Marching to the beat of tasks.","Your effort is noticed.","Peekaboo practice later!","I could use a belly rub.","Someone is crushing deadlines.","Easy does it today.","Even tiny budgets can win.","The best view is right here.","Do a quick desk reset?","Doing my rounds!","A little progress is plenty.","Focus mode feels nice.","Keep the good vibes going.","Don't skip your breaks.","Let's turn that to-do into done."];
+var HS_GO=["Let's play hide and seek!","Bet you can't find me!","Count to three... I'm gone!","Hide and seek time!","Catch me if you can!","Shh, I'm hiding now."];
+var HS_FOUND=["Peekaboo! Found me!","Boo! Did you miss me?","Ta-da! Over here!","You took too long!","Hehe, I was right behind the screen.","Surprise!","Not even close!","Back from my secret spot!"];
+var DODGE=["Nope, too slow!","Can't catch me!","Missed me!","Whoosh, I'm over here!","Hehe, try again!","Ticklish! Running away!","Too quick for you!","Dodge! Ha!","You'll never catch me!","Nyoom!"];
 var CTX={
 taskDone:["Nice, one down!","Well done!","Crushing it!","Task slayer!","Another win!","You're on fire!"],
 allDone:["All done! So proud!","Perfect day!","Everything finished!","Time to celebrate!"],
@@ -2968,8 +3017,11 @@ var bagS={};
 function bagPick(key,arr){var b=bagS[key];if(!b||!b.l.length||b.n!==arr.length){b=bagS[key]={n:arr.length,l:arr.map(function(_,i){return i}).sort(function(){return Math.random()-.5})}}return arr[b.l.pop()]}
 function pkTx(t){if(PETK!=="panda")return t;return t.replace(/Purr-?fect/g,"Pawsome").replace(/Purr+/g,"Hmmm").replace(/Meow-?s?ic/g,"Panda-sic").replace(/Mew-sical/g,"Panda-sical").replace(/Meow-ch/g,"Ouch").replace(/\bMeow\b/g,"Squee").replace(/\bmeow\b/g,"squee").replace(/\btuna\b/gi,"bamboo").replace(/\bfish\b/gi,"bamboo").replace(/Oh my whiskers/g,"Oh my fluff").replace(/\bcat\b/g,"panda").replace(/\bCat\b/g,"Panda")}
 function petPool(f){return FEEL[f].p.concat((KX[PETK]&&KX[PETK][f])||[])}
-function phrase(f){var pl=petPool(f),t,k=0;do{t=pkTx(bagPick("f"+PETK+f,pl));k++}while(petLastP.indexOf(t)>=0&&k<4);petLastP.push(t);if(petLastP.length>30)petLastP.shift();return t}
-function cx(k){var a=CTX[k]||["Hi!"];return pkTx(bagPick("c"+k,a))}
+var GENF={happy:1,curious:1,thinking:1,cool:1,silly:1,idea:1,mischievous:1,determined:1,proud:1,pondering:1,relieved:1,confused:1,shy:1};
+function phrase(f){var pl=petPool(f),t,k=0;
+  do{t=(GENF[f]&&Math.random()<.5)?bagPick("gen",GEN):bagPick("f"+PETK+f,pl);t=pkTx(t);k++}while(petLastP.indexOf(t)>=0&&k<14);
+  petLastP.push(t);if(petLastP.length>90)petLastP.shift();return t}
+function cx(k){var a=CTX[k]||["Hi!"],t,n=0;do{t=pkTx(bagPick("c"+k,a));n++}while(petLastP.indexOf(t)>=0&&n<6&&a.length>3);petLastP.push(t);if(petLastP.length>90)petLastP.shift();return t}
 function pTo(fn,ms){petT.push(setTimeout(fn,ms))}
 function pClr(){petT.forEach(clearTimeout);petT=[]}
 function pFeel(n){petFeel=n;var p=$("pet");if(p)p.className="pet f-"+n+(FEEL[n]&&FEEL[n].x?" "+FEEL[n].x:"")}
@@ -2980,7 +3032,7 @@ function pSay(t,ms){
   if(right){b.style.left=Math.round(sw*.82)+"px";b.style.right="auto"}else{b.style.left="auto";b.style.right=Math.round(112-sw*.18)+"px"}
   b.style.bottom=Math.round(97*PS*.55)+"px";
   b.classList.add("on");pTo(function(){b.classList.remove("on")},ms||1900)}
-function pEnd(){pFeel("neutral");if(petE)petE.className="";if(petFly)petFly.classList.remove("dig");petBusy=false;petIdle=Date.now();petNext=2500+Math.random()*4500}
+function pEnd(){pFeel("neutral");if(petE)petE.className="";if(petFly)petFly.classList.remove("dig");petBusy=false;petIdle=Date.now();petNext=1000+Math.random()*2500}
 function petAnim(name,kind){
   if(!petE)return 0;if(flag("pk_rm"))return 0;
   var ms=(kind==="i"?INS:ACTS)[name]||0;petE.className="";void petE.offsetWidth;
@@ -3033,7 +3085,7 @@ function petRoam(){
   var r=Math.random(),mode,sp;
   if(r<.4){mode="";sp=55+Math.random()*25}else if(r<.65){mode="trot";sp=115}else if(r<.8){mode="hop";sp=75}else if(r<.9){mode="sneak";sp=35}else{mode="zoom";sp=230}
   if(Math.random()<.35){var f=petThink();if(f!=="sleeping"&&f!=="sleepy"){pFeel(f);pTo(function(){pSay(phrase(f),2200)},500);pTo(function(){if(!petBusy)pFeel("neutral")},3200)}}
-  petMoveTo(x,sp,function(){petNext=2000+Math.random()*3500;if(!petBusy)pFeel("neutral")},mode);
+  petMoveTo(x,sp,function(){petNext=500+Math.random()*1600;if(!petBusy)pFeel("neutral")},mode);
 }
 function petThink(){
   var h=new Date().getHours(),S=PET,w={},night=h>=23||h<5;
@@ -3117,6 +3169,32 @@ function petLeave(){
     },800);
   },1500);
 }
+function petHideSeek(round){
+  if(petBusy||petGone||!petFly)return;
+  petStop();petMicroOff();pClr();petBusy=true;petGone=true;if(petE)petE.className="";
+  var left=PX<innerWidth/2;pFeel("mischievous");pSay(pkTx(rnd(HS_GO)),1400);
+  pTo(function(){
+    petFly.classList.add("walk","m-zoom");petFly.classList.toggle("fr",!left);
+    petX.style.transition="transform .6s cubic-bezier(.5,0,.9,.6)";PX=left?-160:innerWidth+50;petX.style.transform="translate3d("+PX+"px,0,0)";
+    pTo(function(){
+      petFly.classList.remove("walk","m-zoom","fr");petFly.style.visibility="hidden";
+      pTo(function(){
+        petGone=false;var b=petBounds();PX=b.min+Math.random()*(b.max-b.min);
+        petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petPlace();petFly.style.visibility="visible";
+        pFeel("excited");var ms=petAnim(rnd(["peek","peek","slideL","slideR","pounce","tumble"]),"i");
+        pTo(function(){pSay(pkTx(rnd(HS_FOUND)),2200)},ms+100);
+        if(!round&&Math.random()<.4)pTo(function(){petBusy=false;petHideSeek(1)},ms+2700);
+        else pTo(function(){petBump({fun:6});pEnd();petNext=900+Math.random()*1500},ms+2500);
+      },1400+Math.random()*2200);
+    },700);
+  },1300);
+}
+function petDodge(){
+  petStop();petBusy=true;pClr();petMicroOff();if(petE)petE.className="";
+  var b=petBounds(),x,k=0;do{x=b.min+Math.random()*(b.max-b.min);k++}while(Math.abs(x-PX)<130&&k<10);
+  pFeel(rnd(["silly","mischievous","excited"]));pSay(pkTx(rnd(DODGE)),1500);
+  petMoveTo(x,rnd([160,230,120]),function(){petBusy=false;pFeel("neutral");petIdle=Date.now();petNext=900+Math.random()*1400},rnd(["zoom","hop","trot"]));
+}
 function petReturn(){
   petGone=false;var b=petBounds();PX=b.min+Math.random()*(b.max-b.min);
   petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petPlace();petFly.style.visibility="visible";
@@ -3139,6 +3217,8 @@ function petTap(t){
     else if(petTaps.length>=4&&petFeel!=="angry"){pClr();petBusy=false;if(petE)petE.className="";petDo("angry","shake",cx("poke"))}
     return}
   if(petTaps.length>=4){petDo("angry","shake",cx("poke"));return}
+  if(petTaps.length<=3&&Math.random()<.5){petDodge();return}
+  if(petTaps.length<=3&&Math.random()<.5){petDodge();return}
   var r=petRegion(t);
   if(r==="tail")petDo(rnd(["surprised","angry"]),"jump",cx("tail"));
   else if(r==="feet")petDo("ticklish");
@@ -3162,7 +3242,7 @@ function renderPets(){
   ["cat","panda","tux"].forEach(function(k){var b=document.createElement("button");b.type="button";b.className="pko"+(k===PETK?" on":"");b.innerHTML=PKSVG[k]+"<b></b><span></span>";b.children[1].textContent=PETN[k];b.children[2].textContent=PKDESC[k];
     b.onclick=function(){PETK=k;try{localStorage.setItem("pk_petk",k)}catch(e){}petApplyKind();renderPets();if(petFly){pClr();petStop();petBusy=false;petMicroOff();petDo("excited","jump","Hi! I'm "+PETN[k]+"!")}};g.appendChild(b)})
 }
-window.__pet=function(f,mv,t){petBusy=false;petDo(f,mv||null,t)};
+window.__hs=petHideSeek;window.__pet=function(f,mv,t){petBusy=false;petDo(f,mv||null,t)};
 window.__petPage=function(v){curView=v;petPage(v)};
 window.__petFeel=FEEL;
 function petInit(){
@@ -3214,9 +3294,12 @@ function petInit(){
   setInterval(function(){
     if(document.hidden||petBusy||petFly.classList.contains("walk"))return;
     if(Date.now()-petIdle<petNext)return;
-    if(Math.random()<.3){petMicro();return}
-    if(Math.random()<.42)petRoam();else petDo(petThink())
-  },1500);
+    var rr=Math.random();
+    if(rr<.12){petHideSeek();return}
+    if(rr<.2){petMicro();return}
+    if(rr<.72){petRoam();return}
+    petDo(petThink())
+  },1000);
 }
 var tdTimer=0,tdIdx=0,tdList=[];
 function renderHub(ev){
@@ -3232,7 +3315,9 @@ function renderHub(ev){
   
   var tsd=tasksOn(todayStr(),tAll),dids=doneIds(todayStr()),opn=tsd.filter(function(t){return dids.indexOf(t.id)<0}).sort(function(a,b){return ((a.time?0:1)-(b.time?0:1))||String(a.time||"").localeCompare(String(b.time||""))||((a.ts||0)-(b.ts||0))}),nx=opn[0];
   var q1=QUOTES[qI];
-  $("hubTaskN").innerHTML=(tSt.total?(left===0?"<span class=nx><b>All done</b> for today</span>":"<span class=nx><b>Next</b> · "+esH(nx.title)+(nx.time?" · "+fmtTime(nx.time):nx.dur?" · "+nx.dur+" min":"")+"</span>")+"<i>“"+q1+"”</i>":"<span class=nx><b>No tasks</b> planned today</span><i>“"+QUOTES[qI]+"”</i>");
+  var mT=0,mN=0;try{for(var dm=todayStr().slice(0,8)+"01";dm<=todayStr();dm=addDays(dm,1)){if(dm<START_DATE)continue;var xm=dayStats(dm,tAll);mT+=xm.total;mN+=xm.done}}catch(e){}
+  var mLine=mT?"<span class=nx><b>"+Math.round(mN/mT*100)+"%</b> of this month’s tasks done</span>":"";
+  $("hubTaskN").innerHTML=(tSt.total?(left===0?"<span class=nx><b>All done</b> for today</span>":"<span class=nx><b>Next</b> · "+esH(nx.title)+(nx.time?" · "+fmtTime(nx.time):nx.dur?" · "+nx.dur+" min":"")+"</span>")+mLine+"<i>“"+q1+"”</i>":"<span class=nx><b>No tasks</b> planned today</span>"+mLine+"<i>“"+QUOTES[qI]+"”</i>");
   var xb=cfg.budget,xn=$("hubExpN");
   if(xb>0){var xp=spent/xb*100;xn.innerHTML=xp>=100?"<b>Over budget</b><br>by "+money(spent-xb):"<b>"+Math.round(xp)+"%</b> of your budget used<br>"+money(xb-spent)+" remaining"}
   else xn.innerHTML="<b>No budget set</b><br>Tap to set one";
@@ -3667,7 +3752,7 @@ function renderTask(){
   hero.className="next";
   hero.innerHTML='<div class="nx-ring"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="38" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="5"/><circle cx="44" cy="44" r="38" fill="none" stroke="#e8d3a8" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 44 44)"/></svg><div class="nx-n"><b>'+Math.round(frac*100)+'%</b><span>'+st.done+' of '+st.total+'</span></div></div><div class="nx-t"><div class="eyebrow">Daily progress</div><h3></h3><div class="m"></div><span class="tag"></span></div>';
   hero.querySelector("h3").textContent=!st.total?(ts.length?"":"Nothing planned"):st.done===st.total?"All done. Well played":(st.total-st.done)+" left to do";
-  hero.querySelector(".m").textContent=sk?"Streak: "+sk+(sk===1?" day":" days"):"Finish all tasks to start a streak";
+  hero.querySelector(".m").textContent=st.total?st.done+" of "+st.total+" completed · "+Math.round(frac*100)+"%":"Add a task to get started";
   hero.querySelector(".tag").textContent=tDay===td?"Today":fmtDay(tDay);
   var tgs=tFocusRunning();if(tgs)hero.querySelector(".nx-t").insertAdjacentHTML("beforeend",'<div class="fl">'+ic("clock",15)+'Focus running</div>');
   var g=$("tGroups");g.innerHTML="";
@@ -3723,11 +3808,6 @@ function renderTaskProg(all){
   var grid="";[0,50,100].forEach(function(g){grid+='<line x1="'+L+'" x2="'+(VW-R)+'" y1="'+gy(g)+'" y2="'+gy(g)+'" stroke="rgba(120,130,150,.22)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(gy(g)+3.5)+'" text-anchor="end">'+g+'</text>'});
   var avg=0,an=0;pts.forEach(function(o){if(o.p!=null){avg+=o.p;an++}});avg=an?Math.round(avg/an):0;
   h+='<h2 class="eyebrow pg-h">Momentum</h2><div class="card pg-card pg-mg"><div class="pg-mh"><div><b>'+avg+'%</b><span>average, last 14 days</span></div>'+(bw>=0?'<em>Best day: '+DAYN[bw]+'</em>':"")+'</div><svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="Completion over the last 14 days"><defs><linearGradient id="mgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a4c" stop-opacity=".38"/><stop offset="1" stop-color="#c79a4c" stop-opacity="0"/></linearGradient></defs>'+grid+area+line+dots+lab+'</svg></div>';
-  /* where your time goes */
-  var cat={Study:0,Work:0,Personal:0},ctot=0;
-  for(i=0;i<7;i++){var dcc=addDays(td,-i),idc=doneIds(dcc);tasksOn(dcc,all).forEach(function(t){if(idc.indexOf(t.id)>=0){var m=t.dur||30;cat[catOf(t)]+=m;ctot+=m}})}
-  var cc={Study:"#4f8fd8",Work:"#8a6be0",Personal:"#d9b46f"};
-  h+='<h2 class="eyebrow pg-h">Where your time goes</h2><div class="card pg-card">'+(ctot?'<div class="pg-sp">'+Object.keys(cat).map(function(n){return cat[n]?'<i style="flex:'+cat[n]+';background:'+cc[n]+'"></i>':""}).join("")+'</div><div class="pg-spl">'+Object.keys(cat).map(function(n){return '<span><u style="background:'+cc[n]+'"></u>'+n+' <b>'+Math.round(cat[n]/ctot*100)+'%</b> · '+fmMin(cat[n])+'</span>'}).join("")+'</div><div class="pg-note">Time from tasks you finished in the last 7 days.</div>':'<div class="pg-note" style="margin:0">Finish a few tasks this week to see your study, work and personal balance.</div>')+'</div>';
   /* back on track */
   var wk=all.map(function(t){return {t:t,p:onePct(t,30)}}).filter(function(o){return o.p<80}).sort(function(a,b){return a.p-b.p}).slice(0,3);
   if(wk.length)h+='<h2 class="eyebrow pg-h">Back on track</h2><div class="pg-sub">Habits that slipped in the last 30 days</div><div id="ptl"></div>';
@@ -3776,11 +3856,11 @@ function paintTSheet(){
   var d=tDraft;
   var db=$("tDays");db.innerHTML="";["S","M","T","W","T","F","S"].forEach(function(l,i){var b=document.createElement("button");b.type="button";b.textContent=l;b.className=d.days.indexOf(i)>=0?"on":"";b.onclick=function(){var k=d.days.indexOf(i);if(k>=0){if(d.days.length>1)d.days.splice(k,1)}else d.days.push(i);d.days.sort();paintTSheet()};db.appendChild(b)});
   $("tDurV").textContent=d.dur?(d.dur>=60?Math.floor(d.dur/60)+" hr"+(d.dur%60?" "+d.dur%60+" min":""):d.dur+" min"):"No duration";
-  var dr=$("tDurR");dr.innerHTML="";[[0,"None"],[15,"15 min"],[30,"30 min"],[45,"45 min"],[60,"1 hr"],[90,"1.5 hr"],[120,"2 hr"],[180,"3 hr"]].forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip"+((d.dur||0)===o[0]?" on":"");b.textContent=o[1];b.onclick=function(){d.dur=o[0];paintTSheet()};dr.appendChild(b)});
+  var dr=$("tDurR");dr.innerHTML="";[[0,"None"],[15,"15 min"],[30,"30 min"],[60,"1 hr"],[120,"2 hr"],[180,"3 hr"]].forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip"+((d.dur||0)===o[0]?" on":"");b.textContent=o[1];b.onclick=function(){d.dur=o[0];paintTSheet()};dr.appendChild(b)});
   $("tHint").textContent=$("tTime").value?"You get a notification 5 minutes before this time.":"Set a start time to get a notification and to list this task in time order.";
 }
 $("tDm").onclick=function(){tDraft.dur=Math.max(0,(tDraft.dur||0)-5);paintTSheet()};
-$("tDp").onclick=function(){tDraft.dur=Math.min(480,(tDraft.dur||0)?tDraft.dur+5:30);paintTSheet()};
+$("tDp").onclick=function(){tDraft.dur=Math.min(480,(tDraft.dur||0)+5);paintTSheet()};
 $("tTime").onchange=function(){paintTSheet()};
 function openTask(t){
   if(!store)return;tEditId=t?t.id:null;
@@ -3897,7 +3977,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Insights: glowing category ring, average box, certificate-style month report.","Auto icons beside your names, quick tags in one sliding row.","Calendar days tinted by event category; spaces match their hub colours.","Set duration with simple chips. Pet leaves for 3 seconds if tapped too much.","Widgets rebuilt to look like the app."];
+var WHATS=["Smoother lists: no more jumping when you complete items.","Daily tasks: monthly % on the hub, teal theme, clearer today.","Monthly Report: Budget, Saved, Pocketly signature.","Pet moves more, plays hide and seek, dodges touches, talks more."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 $("hubSet").onclick=function(){show("settings")};
@@ -3941,7 +4021,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.15.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.16.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -4065,11 +4145,10 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["chart","Insights, refined","A glowing category ring that flows through every type, an average box, and a classic certificate for your month."],
-["star","Icons that fit","Names you type get a matching icon, and quick tags slide in one tidy row with your most used first."],
-["calendar","Calendar colours","Days with events glow in their category colour. Every space now matches its colour on the home screen."],
-["timer","Set duration","Pick a duration with simple chips instead of a slider."],
-["heart","Widgets, redone","New Calendar and Tasks widgets in the app look, with a real preview in the widget picker."]];
+var WN=[["check","Smooth lists","Completing tasks and events no longer makes the list jump."],
+["target","Daily tasks","Monthly completion % on the hub, a teal look throughout, and today stands out in the week strip. + adds 5 minutes per tap."],
+["chart","Monthly Report","Budget and Saved at a glance, with a Pocketly signature."],
+["heart","Livelier pet","Hide and seek, dodging, and many more things to say."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
