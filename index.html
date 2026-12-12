@@ -1624,6 +1624,8 @@ body[data-sp="note"] #petfly{display:none!important}
 .nfdone{display:flex;flex-direction:column;align-items:center;padding:30px 10px;gap:4px}.nfdone b{font-size:38px;font-family:"Cormorant Garamond",Georgia,serif}.nfdone span{color:var(--muted)}
 .nqq{font-size:18px;font-weight:600;margin:14px 0 10px;line-height:1.35}.nqo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:14px;padding:13px 14px;margin-top:8px;font-size:14.5px;cursor:pointer}.nqo.ok{background:rgba(47,158,110,.2);border-color:var(--ok)}.nqo.bad{background:rgba(192,57,43,.16);border-color:var(--danger)}
 .nres{background:var(--bg);border-radius:14px;padding:13px;font-size:14.5px;line-height:1.55;margin-top:10px;max-height:44vh;overflow:auto}
+body[data-sp="cal"] .fab{background:linear-gradient(160deg,#53358f,#34216b 62%,#22154a);box-shadow:0 10px 24px rgba(83,53,143,.42),0 0 0 3px var(--bg),0 0 0 4.5px #a98ee0}
+body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#22154a);--ink-shadow:0 8px 20px rgba(83,53,143,.3);--accent:#53358f;--accent-soft:rgba(83,53,143,.1);--accent-text:#53358f}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -2576,7 +2578,7 @@ function renderPace(bud,spent,savM,isCur,dim,now){
   else if(isCur&&elapsed>0&&spent>0){
     var proj=spent/elapsed*dim,diff=bud-proj,over=diff<0;
     var pw=Math.min(100,proj/bud*100),sw=Math.min(100,spent/bud*100);
-    var rd=Math.max(1,Math.round(dim-elapsed)),al=Math.max(0,Math.round((bud-spent)/rd));h=head("At this pace you will spend <b>"+money(proj)+"</b> by the end of the month, which is <b class=\""+(over?"neg":"pos")+"\">"+money(Math.abs(diff))+(over?" over":" under")+"</b> your budget. "+(over?"To get back on track, try keeping each of the remaining "+rd+(rd===1?" day":" days")+" under <b>"+money(al)+"</b> and skip the small extras that quietly add up.":"Keep this steady rhythm and you can still enjoy up to <b>"+money(al)+"</b> a day for the remaining "+rd+(rd===1?" day":" days")+" while finishing the month comfortably in the green."))+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
+    var rd=Math.max(1,Math.round(dim-elapsed)),al=Math.max(0,Math.round((bud-spent)/rd));h=head("At this pace you will spend <b>"+money(proj)+"</b> by the end of the month, which is <b class=\""+(over?"neg":"pos")+"\">"+money(Math.abs(diff))+(over?" over":" under")+"</b> your budget.")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
   }else if(!isCur&&view<now){
     h=head("You spent <b>"+money(spent)+"</b> of "+money(bud))+'<div class="pbar"><i class="ps" style="width:'+Math.min(100,spent/bud*100)+'%"></i></div><div class="note">This month is over</div>';
   }else h=head("At this pace: add expenses to see")+'<div class="note">Your month-end estimate shows here.</div>';
@@ -4717,7 +4719,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.17.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.17.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
