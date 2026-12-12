@@ -3620,8 +3620,8 @@ function ensureNotif(){
 }
 var notifSig="",notifTimer=null;
 var CH_REM="pk_remind_v1",NID_TASK=2000001,NID_TEST=2000002;
-var SND={"A":[{"n":"Beep Beep","w":"square","p":[[1000,160,100],[1000,160,600]],"r":10},{"n":"Digital","w":"square","p":[[1400,100,100],[1400,100,100],[1400,100,100],[1400,100,800]],"r":8},{"n":"Siren","w":"sine","p":[[900,350,0],[1200,350,0]],"r":12},{"n":"Bell","w":"tri","p":[[880,300,100],[660,300,500]],"r":8},{"n":"Pulse","w":"square","p":[[600,500,300]],"r":10},{"n":"Rapid","w":"square","p":[[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,500]],"r":9},{"n":"Chime climb","w":"sine","p":[[523,180,40],[659,180,40],[784,180,40],[1047,300,900]],"r":7},{"n":"Retro","w":"square","p":[[440,120,40],[554,120,40],[659,120,40],[880,200,600]],"r":8},{"n":"Double low","w":"tri","p":[[500,250,100],[500,250,800]],"r":8},{"n":"Alert","w":"square","p":[[1000,200,0],[800,200,0],[1000,200,0],[800,200,500]],"r":7}],"N":[{"n":"Ding","w":"sine","p":[[1175,500,0]],"r":1},{"n":"Two tone","w":"sine","p":[[880,150,30],[1175,320,0]],"r":1},{"n":"Pop","w":"sine","p":[[700,110,20],[1000,140,0]],"r":1},{"n":"Drop","w":"sine","p":[[1200,100,10],[900,100,10],[600,220,0]],"r":1},{"n":"Chime","w":"sine","p":[[659,150,20],[880,150,20],[1319,380,0]],"r":1},{"n":"Knock","w":"tri","p":[[300,90,70],[300,110,0]],"r":1},{"n":"Tick tock","w":"sine","p":[[1000,70,140],[800,90,0]],"r":1},{"n":"Glass","w":"sine","p":[[1568,600,0]],"r":1},{"n":"Triple","w":"sine","p":[[1000,90,60],[1000,90,60],[1000,150,0]],"r":1},{"n":"Bubble","w":"sine","p":[[500,90,10],[800,90,10],[1100,180,0]],"r":1}]};
-function sndIdx(k,d){try{var v=localStorage.getItem(k);if(v===null)return d;v=+v;return v>=0&&v<=10?v:d}catch(e){return d}}
+var SND={"A":[{"n":"Beep Beep","w":"square","p":[[1000,160,100],[1000,160,600]],"r":10},{"n":"Digital","w":"square","p":[[1400,100,100],[1400,100,100],[1400,100,100],[1400,100,800]],"r":8},{"n":"Siren","w":"sine","p":[[900,350,0],[1200,350,0]],"r":12},{"n":"Bell","w":"tri","p":[[880,300,100],[660,300,500]],"r":8},{"n":"Pulse","w":"square","p":[[600,500,300]],"r":10},{"n":"Rapid","w":"square","p":[[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,70],[1800,70,500]],"r":9},{"n":"Chime climb","w":"sine","p":[[523,180,40],[659,180,40],[784,180,40],[1047,300,900]],"r":7},{"n":"Retro","w":"square","p":[[440,120,40],[554,120,40],[659,120,40],[880,200,600]],"r":8},{"n":"Double low","w":"tri","p":[[500,250,100],[500,250,800]],"r":8},{"n":"Alert","w":"square","p":[[1000,200,0],[800,200,0],[1000,200,0],[800,200,500]],"r":7}],"N":[{"n":"Ding","w":"sine","p":[[1175,500,0]],"r":1},{"n":"Two tone","w":"sine","p":[[880,150,30],[1175,320,0]],"r":1},{"n":"Pop","w":"sine","p":[[700,110,20],[1000,140,0]],"r":1},{"n":"Drop","w":"sine","p":[[1200,100,10],[900,100,10],[600,220,0]],"r":1},{"n":"Chime","w":"sine","p":[[659,150,20],[880,150,20],[1319,380,0]],"r":1},{"n":"Knock","w":"tri","p":[[300,90,70],[300,110,0]],"r":1},{"n":"Tick tock","w":"sine","p":[[1000,70,140],[800,90,0]],"r":1},{"n":"Glass","w":"sine","p":[[1568,600,0]],"r":1},{"n":"Triple","w":"sine","p":[[1000,90,60],[1000,90,60],[1000,150,0]],"r":1},{"n":"Bubble","w":"sine","p":[[500,90,10],[800,90,10],[1100,180,0]],"r":1},{"n":"Zap chirp","w":"gl","g":[[1500,2400,95,45],[1900,3000,150,0]],"h":[1,0.35,0.12],"vib":0,"am":0,"r":1},{"n":"Kitten mew","w":"gl","g":[[720,1280,140,0],[1280,880,340,0]],"h":[1,0.5,0.22],"vib":7,"am":0,"r":1},{"n":"Tiny mew-mew","w":"gl","g":[[900,1450,85,70],[1450,1050,120,140],[950,1550,85,70],[1550,1000,190,0]],"h":[1,0.45,0.2],"vib":6,"am":0,"r":1},{"n":"Purr and chirp","w":"gl","g":[[250,310,420,30],[880,1350,110,0],[1350,1000,150,0]],"h":[1,0.6,0.3],"vib":0,"am":26,"r":1,"amUntil":420}]};
+function sndIdx(k,d){try{var v=localStorage.getItem(k);if(v===null)return d;v=+v;return v>=0&&v<=20?v:d}catch(e){return d}}
 function alSnd(){var v=sndIdx("pk_alsnd",1);return v<1?1:v}
 function ntSnd(){return sndIdx("pk_ntsnd",0)}
 function chAlarm(){return "pk_alarm_s"+alSnd()}
@@ -3670,10 +3670,21 @@ $("remTg").onclick=function(){
 var alCtx=null,alTimer=null,alStopT=null;
 function playSnd(sp,reps){try{
   alCtx=alCtx||new (window.AudioContext||window.webkitAudioContext)();
-  var t=alCtx.currentTime+.02,ty=sp.w==="tri"?"triangle":sp.w;
+  var t=alCtx.currentTime+.02;
+  if(sp.w==="gl"){
+    for(var r=0;r<reps;r++)sp.g.forEach(function(x){
+      var d=x[2]/1000,hs=sp.h||[1],g=alCtx.createGain();g.connect(alCtx.destination);
+      var pk=.16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.012);g.gain.setValueAtTime(pk,t+Math.max(.02,d-.04));g.gain.linearRampToValueAtTime(0,t+d);
+      if(sp.am&&x[2]<=(sp.amUntil||1e9)+5){var lg=alCtx.createGain(),lo=alCtx.createOscillator();lg.gain.value=.45;lo.frequency.value=sp.am;lo.connect(lg);var bs=alCtx.createGain();bs.gain.value=.55;lg.connect(bs.gain);g.disconnect();g.connect(bs);bs.connect(alCtx.destination);lo.start(t);lo.stop(t+d+.05)}
+      hs.forEach(function(a,k){var o=alCtx.createOscillator(),og=alCtx.createGain();o.type="sine";o.frequency.setValueAtTime(x[0]*(k+1),t);o.frequency.linearRampToValueAtTime(x[1]*(k+1),t+d);og.gain.value=a/hs.reduce(function(p,q){return p+q},0);o.connect(og);og.connect(g);
+        if(sp.vib){var vo=alCtx.createOscillator(),vg=alCtx.createGain();vo.frequency.value=sp.vib;vg.gain.value=x[0]*(k+1)*.02;vo.connect(vg);vg.connect(o.frequency);vo.start(t);vo.stop(t+d+.05)}
+        o.start(t);o.stop(t+d+.05)});
+      t+=d+x[3]/1000});
+    return}
+  var ty=sp.w==="tri"?"triangle":sp.w;
   for(var r=0;r<reps;r++)sp.p.forEach(function(x){var o=alCtx.createOscillator(),g=alCtx.createGain(),d=x[1]/1000;o.type=ty;o.frequency.value=x[0];var v=ty==="square"?.07:.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+Math.max(.012,d-.03));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(alCtx.destination);o.start(t);o.stop(t+d+.02);t+=(x[1]+x[2])/1000});
 }catch(e){}}
-function sndLen(sp){var n=0;sp.p.forEach(function(x){n+=x[1]+x[2]});return n}
+function sndLen(sp){var n=0;(sp.p||sp.g.map(function(x){return [0,x[2],x[3]]})).forEach(function(x){n+=x[1]+x[2]});return n}
 function beepOnce(){playSnd(SND.A[alSnd()-1],1)}
 function ringAlarm(title,sub){
   $("alT").textContent=title;$("alS").textContent=sub||"";$("alIc").innerHTML=ic("bell",44);$("alarmBg").classList.remove("hide");
@@ -4097,7 +4108,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["New Notes space next to Daily tasks: rich editor, folders, tags, templates, attachments, revision, flashcards, PIN lock."];
+var WHATS=["4 new notification sounds: Zap chirp and 3 kitten meows. Pick them in Settings."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -4730,7 +4741,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.17.2",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.17.3",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -4854,8 +4865,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["fileText","Notes is here","A new space beside Daily tasks. Rich text, folders, subjects, tags, templates, voice notes, sketches, revision tracker, flashcards, quizzes and PIN-locked notes."],
-["refresh","Works offline","Autosaves as you type and syncs when you are online."]];
+var WN=[["bell","4 new notification sounds","Zap chirp, Kitten mew, Tiny mew-mew and Purr and chirp. Choose them in Settings, Notification sound."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
