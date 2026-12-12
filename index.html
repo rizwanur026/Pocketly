@@ -1482,12 +1482,12 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 #v-home .hero,#v-budget .hero{background:linear-gradient(140deg,#0b2140 0%,#16427f 60%,#2a6bb8 100%);border-color:rgba(160,196,240,.4)}
 #v-home .stat,#v-home .pace,#v-summary .it{background:#eef4fc;border-color:#cfe0f5}
 :root[data-theme="dark"] #v-home .stat,:root[data-theme="dark"] #v-home .pace,:root[data-theme="dark"] #v-summary .it{background:#14233d;border-color:#233a5e}
-#v-cal .next,#v-up .next{background:linear-gradient(140deg,#121f4d 0%,#2d3f9c 60%,#4a63cc 100%);border-color:rgba(190,200,245,.35)}
-#tHero{background:linear-gradient(140deg,#0a2f4a 0%,#11678a 60%,#2a9bb8 100%);border-color:rgba(170,225,240,.4)}
+#v-cal .next,#v-up .next{background:linear-gradient(160deg,#53358f 0%,#34216b 62%,#22154a 100%);border-color:rgba(200,180,245,.35)}
+#tHero{background:linear-gradient(140deg,#0a2e24 0%,#17664d 60%,#2f9c74 100%);border-color:rgba(160,230,200,.4)}
 .wkstrip button{background:#e8f5f8;border-color:#c5e2ea}
-.wkstrip button.today b{color:#0f7a94}
-.wkstrip button i.part{background:#2a9bb8}
-.wkstrip button.sel{background:linear-gradient(140deg,#0a2f4a,#11678a 70%,#2a9bb8);box-shadow:0 8px 18px rgba(15,100,130,.3)}
+.wkstrip button.today b{color:#17664d}
+.wkstrip button i.part{background:#2f9c74}
+.wkstrip button.sel{background:linear-gradient(140deg,#0a2e24,#17664d 70%,#2f9c74);box-shadow:0 8px 18px rgba(23,102,77,.3)}
 :root[data-theme="dark"] .wkstrip button{background:#10303c;border-color:#1d4a5b}
 .itiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .itiles .it{flex-direction:column;align-items:flex-start;gap:6px;padding:11px 11px 12px}
@@ -1544,44 +1544,35 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 .durstep button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
 .durstep b{min-width:110px;text-align:center;font-family:var(--serif);font-size:19px;font-weight:500}
 /* ---- v3.16 ---- */
-.wkstrip button.today b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:#11678a;color:#fff}
-.wkstrip button.today span{color:#0f7a94;font-weight:700}
-.wkstrip button.sel.today b{background:#e8d3a8;color:#0a2f4a}
+.wkstrip button.today b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:#17664d;color:#fff}
+.wkstrip button.today span{color:#17664d;font-weight:700}
+.wkstrip button.sel.today b{background:#e8d3a8;color:#0a2e24}
 .wkstrip button.sel.today span{color:#e8d3a8}
 .wkstrip button.fut{opacity:1}.wkstrip button.fut:not(.sel){opacity:.72}
 #tHero .m{font-size:12.5px;color:rgba(255,255,255,.82);letter-spacing:.02em}
 #tHero{padding-bottom:20px}
-.pg-hero{background:linear-gradient(140deg,#0a2f4a 0%,#11678a 60%,#2a9bb8 100%)}
+.pg-hero{background:linear-gradient(140deg,#0a2e24 0%,#17664d 60%,#2f9c74 100%)}
 #hubTaskN .nx+.nx{display:block;margin-top:3px;opacity:.92}
 .crt-f{justify-content:space-between;align-items:flex-end}
 .crt-seal{margin-bottom:0}
 .crt-sgn{display:flex;flex-direction:column;align-items:center;gap:0;margin-right:6px}
 .crt-sgn svg{width:104px;height:56px;display:block}
 .crt-sgn span{margin-top:-2px;padding-top:2px;border-top:1px solid #8a641f;font:italic 15px "Brush Script MT","Segoe Script",cursive,Georgia,serif;color:#1b3563;min-width:96px;text-align:center;letter-spacing:.04em}
-#v-home .hero .row,#v-budget .hero .row{flex-direction:column;gap:5px;font-size:13px;line-height:1.4}
-#v-home .hero .row #heroSpent{opacity:.9}
 
 /* space colour matching */
-body[data-sp="cal"] .fab{background:linear-gradient(140deg,#121f4d,#2d3f9c 70%,#4a63cc);box-shadow:0 10px 24px rgba(45,63,156,.42),0 0 0 3px var(--bg),0 0 0 4.5px #8c9be0}
-body[data-sp="cal"] nav .tab.on{color:#2d3f9c}
-body[data-sp="cal"] #v-cal .calcard,body[data-sp="cal"] #v-up .card{background:linear-gradient(180deg,#f3f5fd,#eaeefb);border-color:rgba(120,135,220,.5)}
-body[data-sp="cal"] #v-cal .cmon{color:#1d2c78}
-body[data-sp="cal"] #v-cal .calcard .eyebrow{color:#4a5bb8}
-body[data-sp="cal"] #v-cal .cd:not(.evc):not(.today){background:#e8ecfa;border-color:#d1d9f4}
-body[data-sp="cal"] .cd.today{background:linear-gradient(145deg,#121f4d,#3a4ab0)}
-body[data-sp="cal"] #v-cal .ev,body[data-sp="cal"] #v-up .ev,body[data-sp="cal"] #v-hol .ev{background:#f3f5fd}
-body[data-sp="cal"] .chk{border-color:#8c9be0;color:#2d3f9c}
-body[data-sp="task"] .fab{background:linear-gradient(140deg,#0a2f4a,#11678a 70%,#2a9bb8);box-shadow:0 10px 24px rgba(17,103,138,.42),0 0 0 3px var(--bg),0 0 0 4.5px #7fc8d8}
-body[data-sp="task"] nav .tab.on{color:#0f7a94}
-body[data-sp="task"] .tk{background:#f0f9fb}
-body[data-sp="task"] .tk .spine{background:#2a9bb8!important}
-body[data-sp="task"] .tk .tkic{background:linear-gradient(145deg,#2a9bb8,#0f6a8c)!important;box-shadow:0 4px 10px rgba(15,106,140,.3)}
-body[data-sp="task"] .tk .tkchk{border-color:#7fc8d8;color:#0f7a94}
-body[data-sp="task"] .tk.done .tkchk{background:linear-gradient(140deg,#11678a,#2a9bb8);border-color:transparent;color:#fff}
-body[data-sp="task"] .tgh span{color:#0f7a94}
-body[data-sp="task"] .pg-task .tkic{background:linear-gradient(145deg,#2a9bb8,#0f6a8c)!important}
-body[data-sp="exp"] nav .tab.on{color:#1b4f93}
-:root[data-theme="dark"] body[data-sp="cal"] #v-cal .calcard,:root[data-theme="dark"] body[data-sp="cal"] #v-up .card,:root[data-theme="dark"] body[data-sp="cal"] #v-cal .ev,:root[data-theme="dark"] body[data-sp="task"] .tk{background:#14233d}
+body[data-sp="task"] .fab{background:linear-gradient(140deg,#0a2e24,#17664d 70%,#2f9c74);box-shadow:0 10px 24px rgba(23,102,77,.42),0 0 0 3px var(--bg),0 0 0 4.5px #8fdcbc}
+body[data-sp="task"] nav .tab.on{color:#17664d}
+body[data-sp="task"] .tk{background:#f0faf5}
+body[data-sp="task"] .tk .spine{background:#2f9c74!important}
+body[data-sp="task"] .tk .tkic,body[data-sp="task"] .pg-task .tkic{background:linear-gradient(140deg,#0a2e24,#17664d 70%,#2f9c74)!important;color:#fff;box-shadow:0 4px 10px rgba(23,102,77,.35)}
+body[data-sp="task"] .tk .tkchk{border-color:#8fdcbc;color:#17664d}
+body[data-sp="task"] .tk.done .tkchk{background:linear-gradient(140deg,#17664d,#2f9c74);border-color:transparent;color:#fff}
+body[data-sp="task"] .tgh span{color:#17664d}
+body[data-sp="task"]{--ink:linear-gradient(145deg,#0f4535,#17664d);--ink-shadow:0 8px 20px rgba(23,102,77,.28)}
+body[data-sp="task"] .pg-score{background:linear-gradient(160deg,#17664d,#0f4535 62%,#0a2e24)}
+body[data-sp="task"] .pgb u,body[data-sp="task"] .tsb i{background:linear-gradient(90deg,#2f9c74,#c9a45e)}
+body[data-sp="task"] .durrow input[type=range]{accent-color:#17664d}
+body[data-sp="task"] #tHero,body[data-sp="task"] .pg-hero{background:linear-gradient(160deg,#17664d 0%,#0f4535 62%,#0a2e24 100%)}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -1740,7 +1731,7 @@ body[data-sp="exp"] nav .tab.on{color:#1b4f93}
 </g></svg></span><h3>Calendar</h3><span class="go" data-ic="right"></span></span>
         <span class="xnote" id="hubCalN"></span>
       </button>
-      <button class="spc c sq wide" id="goTask" type="button">
+      <button class="spc c sq" id="goTask" type="button">
         <span class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5.5 12.8l4.4 4.4L18.6 7.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Daily tasks</h3><span class="go" data-ic="right"></span></span>
         <span class="xnote" id="hubTaskN"></span>
       </button>
@@ -2412,9 +2403,8 @@ function render(){
   var first=(user&&user.name?user.name.split(" ")[0]:"");
   $("monthLabel").textContent=view.toLocaleString("en-US",{month:"short",year:"numeric"});
   $("left").textContent=money(bud-spent-savM);
-  var hp=bud>0?Math.round((spent+Math.max(0,savM))/bud*100):0,hl=bud-spent-savM;
-  $("heroInc").innerHTML=bud>0?"Spent <b>"+money(spent)+"</b> of your <b>"+money(bud)+"</b> budget":"Spent <b>"+money(spent)+"</b> this month";
-  $("heroSpent").innerHTML=bud>0?(hl<0?"<b>"+money(-hl)+"</b> over your budget · <b>"+hp+"%</b> used":"<b>"+hp+"%</b> used · <b>"+money(hl)+"</b> still in hand"):"Set a budget to track the rest";
+  $("heroInc").innerHTML="Spent <b>"+money(spent)+"</b>";
+  $("heroSpent").innerHTML=bud>0?"<b>"+Math.round((spent+Math.max(0,savM))/bud*100)+"%</b> used":"";
   $("heroBar").style.width=(bud>0?Math.min(100,(spent+Math.max(0,savM))/bud*100):0)+"%";
 
   var al=$("alert");al.innerHTML="";
@@ -2489,7 +2479,7 @@ function renderPace(bud,spent,savM,isCur,dim,now){
   else if(isCur&&elapsed>0&&spent>0){
     var proj=spent/elapsed*dim,diff=bud-proj,over=diff<0;
     var pw=Math.min(100,proj/bud*100),sw=Math.min(100,spent/bud*100);
-    h=head("At this pace you will spend <b>"+money(proj)+"</b> by month end, <b class=\""+(over?"neg":"pos")+"\">"+money(Math.abs(diff))+(over?" over":" under")+"</b> your budget.")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
+    h=head("At this pace you will spend by month end<br><b>"+money(proj)+"</b> · <b class=\""+(over?"neg":"pos")+"\">"+money(Math.abs(diff))+(over?" over":" under")+"</b> your budget")+'<div class="pbar"><i class="ps" style="width:'+sw+'%"></i><i class="pp'+(over?" bad":"")+'" style="width:'+pw+'%"></i></div>';
   }else if(!isCur&&view<now){
     h=head("You spent <b>"+money(spent)+"</b> of "+money(bud))+'<div class="pbar"><i class="ps" style="width:'+Math.min(100,spent/bud*100)+'%"></i></div><div class="note">This month is over</div>';
   }else h=head("At this pace: add expenses to see")+'<div class="note">Your month-end estimate shows here.</div>';
@@ -3315,9 +3305,7 @@ function renderHub(ev){
   
   var tsd=tasksOn(todayStr(),tAll),dids=doneIds(todayStr()),opn=tsd.filter(function(t){return dids.indexOf(t.id)<0}).sort(function(a,b){return ((a.time?0:1)-(b.time?0:1))||String(a.time||"").localeCompare(String(b.time||""))||((a.ts||0)-(b.ts||0))}),nx=opn[0];
   var q1=QUOTES[qI];
-  var mT=0,mN=0;try{for(var dm=todayStr().slice(0,8)+"01";dm<=todayStr();dm=addDays(dm,1)){if(dm<START_DATE)continue;var xm=dayStats(dm,tAll);mT+=xm.total;mN+=xm.done}}catch(e){}
-  var mLine=mT?"<span class=nx><b>"+Math.round(mN/mT*100)+"%</b> of this month’s tasks done</span>":"";
-  $("hubTaskN").innerHTML=(tSt.total?(left===0?"<span class=nx><b>All done</b> for today</span>":"<span class=nx><b>Next</b> · "+esH(nx.title)+(nx.time?" · "+fmtTime(nx.time):nx.dur?" · "+nx.dur+" min":"")+"</span>")+mLine+"<i>“"+q1+"”</i>":"<span class=nx><b>No tasks</b> planned today</span>"+mLine+"<i>“"+QUOTES[qI]+"”</i>");
+  $("hubTaskN").innerHTML=tSt.total?(left===0?"<b>All done</b> for today<br>"+tSt.done+" of "+tSt.total+" completed":"<b>"+left+(left===1?" task":" tasks")+"</b> left today<br>"+tSt.done+" of "+tSt.total+" completed"):"<b>No tasks</b> planned today<br>Tap to add one";
   var xb=cfg.budget,xn=$("hubExpN");
   if(xb>0){var xp=spent/xb*100;xn.innerHTML=xp>=100?"<b>Over budget</b><br>by "+money(spent-xb):"<b>"+Math.round(xp)+"%</b> of your budget used<br>"+money(xb-spent)+" remaining"}
   else xn.innerHTML="<b>No budget set</b><br>Tap to set one";
@@ -4021,7 +4009,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.16.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.16.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
