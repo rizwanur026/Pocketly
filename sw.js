@@ -1,4 +1,4 @@
-var V = "pocketly-3.17.3";
+var V = "pocketly-3.17.4";
 var CORE = ["./", "index.html", "manifest.webmanifest", "firebase-config.js", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
@@ -29,15 +29,18 @@ self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET") return;
   var u = new URL(r.url);
-  if (u.origin === location.origin) {
-    e.respondWith(
-      fetch(r).then(function (res) { return store(r, res); }).catch(function () {
-        return caches.match(r).then(function (m) { return m || caches.match("index.html"); });
-      })
-    );
-  } else if (u.hostname === "www.gstatic.com" && u.pathname.indexOf("/firebasejs/") === 0) {
-    e.respondWith(
-      caches.match(r).then(function (m) { return m || fetch(r).then(function (res) { return store(r, res); }); })
-    );
-  }
+  var fb = u.hostname === "www.gstatic.com" && u.pathname.indexOf("/firebasejs/") === 0;
+  if (u.origin !== location.origin && !fb) return;
+  /* cache first, refresh in background: opens instantly offline or on a bad connection */
+  e.respondWith(
+    caches.match(r, { ignoreSearch: true }).then(function (m) {
+      var net = fetch(r).then(function (res) { return store(r, res); }).catch(function () { return null; });
+      if (m) { e.waitUntil(net); return m; }
+      return net.then(function (res) {
+        if (res) return res;
+        if (r.mode === "navigate") return caches.match("index.html");
+        return new Response("", { status: 504, statusText: "offline" });
+      });
+    })
+  );
 });

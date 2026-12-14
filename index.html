@@ -2226,7 +2226,11 @@ function applyTheme(){theme=effTheme();document.documentElement.setAttribute("da
 var uid=null,user=null,store=null;
 function emptyStore(){return {remote:{expenses:{},savings:{},months:{},meta:{},events:{},tasks:{},taskdone:{},focus:{},notes:{},noteatt:{},notefold:{}},ops:[]}}
 function skey(id){return "khoroch_v2_"+id}
-function persist(){if(!uid||!store)return;try{localStorage.setItem(skey(uid),JSON.stringify(store))}catch(e){toast("Phone storage is full or blocked")}}
+var perT=0;
+function persistNow(){clearTimeout(perT);perT=0;if(!uid||!store)return;try{localStorage.setItem(skey(uid),JSON.stringify(store))}catch(e){toast("Phone storage is full or blocked")}}
+function persist(){if(!uid||!store)return;if(!perT)perT=setTimeout(persistNow,300)}
+document.addEventListener("visibilitychange",function(){if(document.hidden)persistNow()});
+window.addEventListener("pagehide",persistNow);
 function migrate(s){
   var old=null;try{old=JSON.parse(localStorage.getItem("khoroch_tracker_v1"))}catch(e){}
   try{if(!old||localStorage.getItem("khoroch_v1_migrated"))return}catch(e){return}
@@ -2393,7 +2397,7 @@ $("signOut").onclick=function(){
   var pend=store?store.ops.length:0;
   if(!confirm(pend?pend+" change(s) haven't synced yet and will be lost. Sign out anyway?":"Sign out from this phone? Your data stays safe in your Google account."))return;
   detachSync();
-  try{localStorage.removeItem(skey(uid));localStorage.removeItem("khoroch_last_user")}catch(e){}
+  clearTimeout(perT);perT=0;try{localStorage.removeItem(skey(uid));localStorage.removeItem("khoroch_last_user")}catch(e){}
   uid=null;user=null;store=null;
   if(auth)auth.signOut().catch(function(){});
   showLogin("");
@@ -2797,7 +2801,7 @@ function noteUi(){$("fClear").classList.toggle("hide",!$("fNote").value);fNic()}
 function openSheet(){if(!store)return;$("fAmt").value="";$("fNote").value="";noteUi();$("fDate").value=ymd(now0());renderPills();renderChips();$("sheetBg").classList.add("show");}
 function closeSheet(){$("sheetBg").classList.remove("show")}
 $("fab").onclick=function(){if(mode==="cal")openEvent(null,calSel);else if(mode==="task")openTask(null);else openSheet()};$("fCancel").onclick=closeSheet;
-$("fNote").oninput=function(){noteUi();var c=guessCat(this.value);if(c&&c!==fCat.value){fCat.value=c;renderPills()}renderChips()};
+var fNT=0;$("fNote").oninput=function(){$("fClear").classList.toggle("hide",!this.value);var el=this;clearTimeout(fNT);fNT=setTimeout(function(){noteUi();var c=guessCat(el.value);if(c&&c!==fCat.value){fCat.value=c;renderPills()}renderChips()},160)};
 $("fClear").onclick=function(){$("fNote").value="";noteUi();renderChips();$("fNote").focus()};
 $("sheetBg").onclick=function(e){if(e.target===this)closeSheet()};
 $("fSave").onclick=function(){
@@ -4108,7 +4112,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["4 new notification sounds: Zap chirp and 3 kitten meows. Pick them in Settings."];
+var WHATS=["Smoother typing and faster offline start."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -4386,7 +4390,8 @@ $("neEd").addEventListener("input",function(e){
   nDirty()});
 $("neEd").addEventListener("paste",function(e){var t=(e.clipboardData||window.clipboardData).getData("text/plain");if(t){e.preventDefault();document.execCommand("insertText",false,t)}});
 $("neT").addEventListener("input",nDirty);
-function nDirty(){if(!NE)return;NE.dirty=true;NE.typed=Date.now();nSt("Saving…");clearTimeout(NE.timer);NE.timer=setTimeout(function(){nSave()},1200);nFoot()}
+function nDirty(){if(!NE)return;NE.dirty=true;NE.typed=Date.now();if($("neSt").textContent!=="Saving…")nSt("Saving…");clearTimeout(NE.timer);NE.timer=setTimeout(function(){nSave()},1200);clearTimeout(nFT);nFT=setTimeout(nFoot,350)}
+var nFT=0;
 function nSt(t,cls){var el=$("neSt");el.textContent=t;el.className="nest"+(cls?" "+cls:"")}
 function nFoot(){
   if(!NE)return;var x=nH2T($("neEd").innerHTML),w=nWords(x),ch=x.replace(/\s/g,"").length,m=Math.max(1,Math.round(w/200));
@@ -4741,7 +4746,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.17.3",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.17.4",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -4865,7 +4870,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["bell","4 new notification sounds","Zap chirp, Kitten mew, Tiny mew-mew and Purr and chirp. Choose them in Settings, Notification sound."]];
+var WN=[["refresh","Smoother and offline ready","Typing in notes and expenses is lighter, and the app now opens instantly without internet."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
