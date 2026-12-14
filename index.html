@@ -2289,7 +2289,8 @@ function flush(){
 function attachSync(){
   if(!db||!uid||unsubs.length)return;
   COLLS.forEach(function(c){
-    unsubs.push(db.collection("users").doc(uid).collection(c).onSnapshot(function(snap){
+    unsubs.push(db.collection("users").doc(uid).collection(c).onSnapshot({includeMetadataChanges:true},function(snap){
+      if(snap.metadata&&snap.metadata.fromCache)return; /* offline cache is empty/partial: never overwrite the saved copy */
       var m={};snap.forEach(function(d){m[d.id]=d.data()});
       store.remote[c]=m;persist();render();setStatus();
     },function(){setStatus()}));
@@ -4112,7 +4113,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Smoother typing and faster offline start."];
+var WHATS=["Offline now keeps your last synced data."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -4746,7 +4747,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.17.4",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.17.5",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -4870,7 +4871,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["refresh","Smoother and offline ready","Typing in notes and expenses is lighter, and the app now opens instantly without internet."]];
+var WN=[["refresh","Offline keeps your data","Your last synced data stays on this phone. You can add and edit offline, and it syncs when you are back online."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
