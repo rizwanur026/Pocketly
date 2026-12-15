@@ -342,7 +342,7 @@ public class TaskWidget extends AppWidgetProvider {
                     }
                     v.setTextViewText(names[i], nm);
                     v.setTextViewText(subs[i], o.optString("s", ""));
-                    v.setTextColor(names[i], done ? 0xFF9CC3CF : 0xFFFFFFFF);
+                    v.setTextColor(names[i], done ? 0xFF9CC9B4 : 0xFFFFFFFF);
                     v.setInt(bars[i], "setBackgroundColor", Color.HSVToColor(new float[] { (float) o.optInt("h", 210), 0.62f, 0.82f }));
                     v.setTextViewText(chks[i], done ? "\\u2713" : "");
                     v.setInt(chks[i], "setBackgroundResource", done ? R.drawable.chk_on : R.drawable.chk_off);
@@ -517,7 +517,7 @@ public class CalendarWidget extends AppWidgetProvider {
                 int nl = sb.length();
                 sb.setSpan(new StyleSpan(Typeface.BOLD), 0, nl, 0);
                 sb.setSpan(new RelativeSizeSpan(1.12f), 0, nl, 0);
-                int numColor = (isToday || isHol) ? 0xFFFFFFFF : other ? 0xFF9AA5B8 : 0xFF14305E;
+                int numColor = isToday ? 0xFF3A2605 : isHol ? 0xFFFFFFFF : other ? 0xFF9AA5B8 : 0xFF14305E;
                 sb.setSpan(new ForegroundColorSpan(numColor), 0, nl, 0);
                 JSONArray ea = ev.optJSONArray(key);
                 int ti = tcm.optInt(key, 5);
@@ -537,7 +537,7 @@ public class CalendarWidget extends AppWidgetProvider {
                     sb.append(w);
                     sb.setSpan(new RelativeSizeSpan(0.72f), s0, sb.length(), 0);
                     sb.setSpan(new StyleSpan(Typeface.BOLD), s0, sb.length(), 0);
-                    sb.setSpan(new ForegroundColorSpan(isToday ? 0xFFE8C987 : isHol ? 0xFFFFFFFF : TXT[ti]), s0, sb.length(), 0);
+                    sb.setSpan(new ForegroundColorSpan(isToday ? 0xFF6B4A0E : isHol ? 0xFFFFFFFF : TXT[ti]), s0, sb.length(), 0);
                 }
                 v.setTextViewText(rid, sb);
                 int tid = hasEv ? c.getResources().getIdentifier("cal_t" + ti, "drawable", pkg) : 0;
@@ -582,7 +582,7 @@ def _task_row(n):
             android:layout_marginLeft="8dp" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold"
             android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" />
         <TextView android:id="@+id/wS%d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6dp"
-            android:textColor="#BFE3EC" android:textSize="9sp" android:maxLines="1" android:ellipsize="end" android:maxWidth="64dp" />
+            android:textColor="#C4EBD6" android:textSize="9sp" android:maxLines="1" android:ellipsize="end" android:maxWidth="64dp" />
     </LinearLayout>
 ''' % (n, n, n, n, n))
 
@@ -675,13 +675,13 @@ WIDGET_TASK_BG = '''<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient android:angle="315" android:startColor="#0A2F4A" android:centerColor="#11678A" android:endColor="#2A9BB8" />
+            <gradient android:angle="315" android:startColor="#0A2E24" android:centerColor="#126148" android:endColor="#1F8A66" />
             <corners android:radius="24dp" />
         </shape>
     </item>
     <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
         <shape android:shape="rectangle">
-            <stroke android:width="1dp" android:color="#66E8C987" />
+            <stroke android:width="1.2dp" android:color="#99E8C987" />
             <corners android:radius="23dp" />
         </shape>
     </item>
@@ -712,11 +712,21 @@ def _tint(h, s):
 CAL_TYPES = [(24, 85), (355, 72), (175, 60), (215, 70), (265, 62), (215, 8), (150, 50)]
 
 WIDGET_TODAY = '''<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="315" android:startColor="#15213D" android:endColor="#2A4A8C" />
-    <stroke android:width="1.2dp" android:color="#E8C987" />
-    <corners android:radius="9dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#55FFD36A" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient android:angle="315" android:startColor="#FFE9A3" android:centerColor="#F6C75A" android:endColor="#D9951F" />
+            <stroke android:width="1.4dp" android:color="#FFF6D2" />
+            <corners android:radius="9dp" />
+        </shape>
+    </item>
+</layer-list>
 '''
 
 CAL_CELL = '''<?xml version="1.0" encoding="utf-8"?>
