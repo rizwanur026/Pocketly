@@ -1338,7 +1338,7 @@ def _lay_cl():
     return '''<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout %s android:id="@+id/pRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="12dp" android:background="@drawable/w_cream_cal">
     <LinearLayout android:layout_width="104dp" android:layout_height="match_parent" android:orientation="vertical">
-        <TextView android:id="@+id/clMonth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:textStyle="bolditalic" android:textSize="22sp" android:textColor="#241046" android:maxLines="1" />
+        <TextView android:id="@+id/clMonth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:textStyle="bold|italic" android:textSize="22sp" android:textColor="#241046" android:maxLines="1" />
         <TextView android:id="@+id/clYear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.3" android:textColor="#8A5A1E" />
         <TextView android:id="@+id/clCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:paddingLeft="9dp" android:paddingRight="9dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:textSize="10sp" android:textStyle="bold" android:textColor="#4A2B00" android:background="@drawable/w_pill_gold" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="vertical">
