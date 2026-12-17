@@ -1719,6 +1719,21 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 @media (max-height:700px){.plk .em{width:84px;height:84px;border-radius:28px}.plk h2{font-size:26px;margin-top:22px}.plk .npad button{height:56px;font-size:24px}.plk .npad{gap:11px}}
 .npad button{box-shadow:0 5px 12px rgba(40,20,30,.08);background:radial-gradient(circle at 32% 24%,#fff,var(--bg))}
 .wgc{background:var(--card,#fff);border-radius:18px;padding:10px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.wgc img{width:100%;border-radius:12px;display:block}.wgc .wgr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.wgc .wgr b{display:block}.wgc .wgr small{opacity:.6}.wgh{font-weight:700;margin:16px 2px 10px;opacity:.7}
+.spc.sq.d{--gl:#e9a3b2}
+.spc.sq.d::before{background:linear-gradient(160deg,#8a2f58 0%,#5c1a3c 62%,#3b0f27 100%)}
+.spc.sq.d .ico{background:linear-gradient(145deg,#fff0f4,#f0a8bf);color:#6a1f45;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.spc.sq.d::after{display:block;content:"";position:absolute;right:10px;bottom:6px;left:auto;top:auto;width:84px;height:84px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,.10)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v5h5M8.5 13h7M8.5 17h5'/%3E%3C/svg%3E") no-repeat center/contain;z-index:-1;pointer-events:none}
+.spc.sq.d{box-shadow:0 14px 28px rgba(5,15,40,.32),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -3px 0 -1px var(--gl)}
+.pvh .pvk{position:absolute;right:18px;top:18px;width:auto;max-width:none;opacity:.9;z-index:1;display:flex}.pvh b,.pvh>span:not(.pvk){position:relative;z-index:2}.pvh{padding-right:64px}
+.plk .npad{grid-template-columns:repeat(3,1fr);max-width:300px;gap:14px;margin-top:14px}.plk .npad i{display:block}
+.plk .npad button{height:clamp(54px,8.4vh,68px);font-size:25px;width:100%}
+.plk .npad button[data-k="⌫"]{border-radius:50%;font-size:24px}
+.plk .em{width:92px;height:92px;border-radius:30px;margin-top:4px}.plk h2{font-size:30px;margin-top:26px}
+.plk .nperr{min-height:20px;margin-top:2px}.plk .ndots{margin:18px 0 6px}
+@media (max-height:720px){.plk .em{width:70px;height:70px;border-radius:24px}.plk .em svg{width:32px;height:32px}.plk h2{font-size:24px;margin-top:16px}.plk p{font-size:13px}.plk .npad{gap:10px;margin-top:8px}.plk .npad button{height:50px;font-size:22px}}
+.ntpl button{flex-direction:row!important;align-items:center;gap:10px!important;padding:10px!important}.ntpl .ntx{display:flex;flex-direction:column;gap:1px;min-width:0}.ntpl .ntx b{font-size:13.5px}.nti{width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3)}.ndty{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 0 6px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.ndty b{display:block;font-size:14px}.ndty small{color:var(--muted);font-size:12px}
+.plk .npad{justify-items:center;max-width:280px}.plk .npad button{width:clamp(54px,17vw,68px);height:clamp(54px,17vw,68px);aspect-ratio:1}
+@media (max-height:720px){.plk .npad button{width:52px;height:52px}}
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -4225,7 +4240,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
+var WHATS=["4-digit PIN unlocks automatically, new note type icons, Notes box colour, AI fixes. 11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -4408,12 +4423,13 @@ function nDup(id){var n=mat("notes")[id];if(!n)return;if(n.lk){toast("Unlock the
 
 /* ---- create ---- */
 function nNewSheet(over){
-  nOpenSheet('<div class="grab"></div><h3>New note</h3><label>Start from a template</label><div class="ntpl" id="ntp">'+NTPL.map(function(t){return '<button type="button" data-k="'+t.k+'"><b>'+nEsc(t.n)+'</b><small>'+nEsc(nType(t.ty)[1])+'</small></button>'}).join("")+'</div>',function(){
+  nOpenSheet('<div class="grab"></div><h3>New note</h3><label>Start from a template</label><div class="ntpl" id="ntp">'+NTPL.map(function(t){var ty=nType(t.ty),ci=Math.max(0,NTYPES.indexOf(ty)),cc=NCOV[ci%NCOV.length];return '<button type="button" data-k="'+t.k+'"><span class="nti" style="background:linear-gradient(145deg,'+cc[0]+','+cc[1]+')">'+ic(ty[2],20)+'</span><span class="ntx"><b>'+nEsc(t.n)+'</b><small>'+nEsc(ty[1])+'</small></span></button>'}).join("")+'</div>',function(){
     $("ntp").onclick=function(e){var b=e.target.closest("button");if(!b)return;var t=NTPL.filter(function(x){return x.k===b.dataset.k})[0];nCloseSheet();setTimeout(function(){nNewDetails(t,over)},140)}})}
+function nTc(t){var i=Math.max(0,NTYPES.indexOf(nType(t.ty)));return NCOV[i%NCOV.length]}
 function nNewDetails(t,over){
   var fo=list("notefold").sort(function(a,b){return String(a.n).localeCompare(String(b.n))}),subs={};
   nNotes().forEach(function(n){if(n.sb)subs[n.sb]=1});var sk=Object.keys(subs).sort().slice(0,10);
-  nOpenSheet('<div class="grab"></div><div class="shead"><h3>Note details</h3></div><div class="ndn"><label>Subject <em>*</em></label><input id="ndS" type="text" maxlength="60" placeholder="e.g. Physics" autocomplete="off">'+(sk.length?'<div class="nsch" id="ndSc">'+sk.map(function(s){return '<button type="button" class="chip sm" data-s="'+nEsc(s)+'">'+nEsc(s)+'</button>'}).join("")+'</div>':"")+
+  nOpenSheet('<div class="grab"></div><div class="shead"><h3>Note details</h3></div><div class="ndty"><span class="nti" style="background:linear-gradient(145deg,'+nTc(t)[0]+','+nTc(t)[1]+')">'+ic(nType(t.ty)[2],20)+'</span><span><b>'+nEsc(t.n)+'</b><small>'+nEsc(nType(t.ty)[1])+'</small></span></div><div class="ndn"><label>Subject <em>*</em></label><input id="ndS" type="text" maxlength="60" placeholder="e.g. Physics" autocomplete="off">'+(sk.length?'<div class="nsch" id="ndSc">'+sk.map(function(s){return '<button type="button" class="chip sm" data-s="'+nEsc(s)+'">'+nEsc(s)+'</button>'}).join("")+'</div>':"")+
     (fo.length?'<label>Folder</label><select id="ndF"><option value="">No folder</option>'+fo.map(function(f){return '<option value="'+f.id+'"'+(NS.fold===f.id?" selected":"")+'>'+nEsc(f.n)+'</option>'}).join("")+'</select>':"")+
     '<label>Chapter</label><input id="ndC" type="text" maxlength="60" placeholder="Chapter 3" autocomplete="off"><label>Topic</label><input id="ndP" type="text" maxlength="60" placeholder="Newton\'s laws" autocomplete="off"><label>Tags</label><input id="ndG" type="text" maxlength="80" placeholder="exam, important" autocomplete="off"></div><button class="btn" id="ndOk">Create note</button>',function(){
     if($("ndSc"))$("ndSc").onclick=function(e){var b=e.target.closest("button");if(!b)return;$("ndS").value=b.dataset.s;$("ndS").classList.remove("bad")};
@@ -4449,15 +4465,15 @@ function nGetKey(cb,why){
   nPad("Enter your note PIN",why||"",function(pin,done){
     var m=mat("meta").notepin;nDerive(pin,nUnB64(m.s)).then(function(k){return nDec(k,m.c).then(function(t){if(t!=="pocketly")throw 1;nKey=k;nKeyT=Date.now();done(true);cb(k)})}).catch(function(){done(false)})})}
 function nPinCreate(cb){
-  nPad("Create a note PIN","4–8 digits. If you forget it, locked notes cannot be recovered.",function(pin,done){
+  nPad("Create a note PIN","4 digits. If you forget it, locked notes cannot be recovered.",function(pin,done){
     if(pin.length<4){done(false,"Use at least 4 digits");return}
     var salt=crypto.getRandomValues(new Uint8Array(16));
     nDerive(pin,salt).then(function(k){return nEnc(k,"pocketly").then(function(c){put("meta","notepin",{s:nB64(salt),c:c});nKey=k;nKeyT=Date.now();done(true);toast("PIN set");if(cb)cb(k)})}).catch(function(){done(false,"Could not set PIN")})},true)}
 function nPad(title,sub,cb,create){
   var v="";
   nOpenSheet('<div class="grab"></div><h3>'+nEsc(title)+'</h3><p class="nsub">'+nEsc(sub)+'</p><div class="ndots" id="npD"></div><div class="npad" id="npP">'+["1","2","3","4","5","6","7","8","9","","0","⌫"].map(function(k){return k?'<button type="button" data-k="'+k+'">'+k+'</button>':'<i></i>'}).join("")+'</div><div class="nperr" id="npE"></div><button class="btn" id="npOk">'+(create?"Set PIN":"Unlock")+'</button><button class="btn alt" id="npNo">Cancel</button>',function(){
-    function dots(){$("npD").innerHTML=[0,1,2,3,4,5,6,7].slice(0,Math.max(4,v.length)).map(function(i){return '<i class="'+(i<v.length?"on":"")+'"></i>'}).join("")}dots();
-    $("npP").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;if(k==="⌫")v=v.slice(0,-1);else if(v.length<8)v+=k;$("npE").textContent="";dots()};
+    function dots(){$("npD").innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i<v.length?"on":"")+'"></i>'}).join("")}dots();
+    $("npP").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;if(k==="⌫")v=v.slice(0,-1);else if(v.length<4)v+=k;$("npE").textContent="";dots();if(v.length===4&&!$("npOk").disabled)setTimeout(function(){if($("npOk")&&v.length===4)$("npOk").click()},140)};
     $("npNo").onclick=nCloseSheet;
     $("npOk").onclick=function(){$("npOk").disabled=true;cb(v,function(ok,msg){$("npOk").disabled=false;if(ok)nCloseSheet();else{$("npE").textContent=msg||"Wrong PIN";v="";dots()}})}})}
 function nPinMenu(){
@@ -4776,10 +4792,19 @@ function nTop(t,k){
   return sc.sort(function(a,b){return b.v-a.v}).slice(0,k).sort(function(a,b){return a.i-b.i}).map(function(x){return x.s})}
 var GEM_K=["AQ.Ab8RN6JMy16i0iH","gQv8eUh6iWgKG436hVkd0qD","NzUWVNVTHg5w"],GEM_U="https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
 var GEM_M=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],GEM_B="https://generativelanguage.googleapis.com/v1beta/models/";
-function nGemOne(model,prompt,json,simple){
+var GEM_V="https://aiplatform.googleapis.com/v1/publishers/google/models/",GRQ_K=["","",""];
+function nGrqOne(prompt,json){
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
+  var body={model:"llama-3.3-70b-versatile",messages:[{role:"user",content:prompt}],temperature:.3};if(json)body.response_format={type:"json_object"};
+  return fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+GRQ_K.join("")},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(tm);
+    return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}
+      if(!r.ok){var er=new Error((j&&j.error&&j.error.message)||("HTTP "+r.status));er.st=r.status;throw er}
+      var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t){var e2=new Error("Empty answer");e2.st=0;throw e2}return t})})
+  .catch(function(e){clearTimeout(tm);throw e})}
+function nGemOne(model,prompt,json,simple,base){
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},45000);
   var body={contents:[{parts:[{text:prompt}]}]};if(json)body.generationConfig={responseMimeType:"application/json"};
-  var k=GEM_K.join(""),url=GEM_B+model+":generateContent"+(simple?"?key="+encodeURIComponent(k):""),hd=simple?{"Content-Type":"text/plain;charset=UTF-8"}:{"Content-Type":"application/json","X-goog-api-key":k};
+  var k=GEM_K.join(""),url=(base||GEM_B)+model+":generateContent"+(simple?"?key="+encodeURIComponent(k):""),hd=simple?{"Content-Type":"text/plain;charset=UTF-8"}:{"Content-Type":"application/json","X-goog-api-key":k};
   return fetch(url,{method:"POST",headers:hd,body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(tm);
     return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}
       if(!r.ok){var er=new Error((j&&j.error&&j.error.message)||("HTTP "+r.status));er.st=r.status;throw er}
@@ -4788,15 +4813,18 @@ function nGemOne(model,prompt,json,simple){
   .catch(function(e){clearTimeout(tm);throw e})}
 function nGem(prompt,json){
   window.__aiErr="";
-  var steps=[];GEM_M.forEach(function(m){steps.push([m,false]);steps.push([m,true])});
-  var i=0,last=null;
+  var steps=[],vx=/^AQ\./.test(GEM_K[0]),bases=vx?[GEM_V,GEM_B]:[GEM_B,GEM_V];
+  if(GRQ_K.join(""))steps.push(["groq"]);
+  bases.forEach(function(b){["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"].forEach(function(m){steps.push([m,false,b]);steps.push([m,true,b])})});
+  var i=0,last=null,bad=0;
   function next(){
     if(i>=steps.length){var er=last||new Error("AI unavailable");window.__aiErr=er.message||String(er);return Promise.reject(er)}
     var s=steps[i++];
-    return nGemOne(s[0],prompt,json,s[1]).catch(function(e){
+    var pr=s[0]==="groq"?nGrqOne(prompt,json):nGemOne(s[0],prompt,json,s[1],s[2]);
+    return pr.then(function(t){window.__aiOk=s[0]+(s[2]===GEM_V?"@v":"");return t}).catch(function(e){
       last=e;
-      if(e&&(e.st===401||e.st===403)&&s[1])throw e;               /* key rejected on both styles: stop */
-      if(e&&e.st===429){throw e}                                     /* quota */
+      if(e&&e.st===429)throw e;                                    /* quota */
+      if(e&&(e.st===401||e.st===403)){if(s[0]==="groq")return next();if(++bad>=6)throw e}
       return next()})}
   return next().catch(function(e){window.__aiErr=(e&&e.message)||String(e);throw e})}
 function nAiFail(){var m=String(window.__aiErr||"");toast(/API key|403|401|permission|denied/i.test(m)?"AI key was rejected: "+m.slice(0,70):/quota|429|exhaust/i.test(m)?"AI limit reached. Try again later.":navigator.onLine?"AI error: "+(m.slice(0,80)||"could not connect"):"You are offline. Saved AI results still work.")}
@@ -4902,14 +4930,15 @@ function nPrivEntry(){
   $("npriv").classList.remove("hide");$("npriv").scrollTop=0;nPrivGate(nPinSet()?"enter":"create1")}
 function nPrivClose(){PV.open=false;PV.ok=false;PV.first="";nKey=null;$("npriv").classList.add("hide");$("nprivIn").innerHTML="";if(curView==="notes")nRender()}
 function nPrivGate(step){
-  var v="",T={enter:["Private space","Enter your PIN to open your private notes."],create1:["Create your PIN","Choose 4 to 8 digits. If you forget it, private notes cannot be recovered."],create2:["Confirm your PIN","Enter the same PIN once more."]}[step];
-  var keys=["1","2","3","4","5","6","7","8","9","⌫","0","OK"];
+  var v="",T={enter:["Private space","Enter your PIN to open your private notes."],create1:["Create your PIN","Choose a 4-digit PIN. If you forget it, private notes cannot be recovered."],create2:["Confirm your PIN","Enter the same PIN once more."]}[step];
+  var keys=["1","2","3","4","5","6","7","8","9","","0","⌫"];
   var LF='<svg viewBox="0 0 90 110" fill="none" stroke="#c78fa3" stroke-width="2" stroke-linecap="round"><path d="M45 108V20"/><path d="M45 90Q20 84 18 62Q40 66 45 90ZM45 70Q70 64 72 42Q50 46 45 70ZM45 50Q24 44 24 24Q42 28 45 50Z" fill="#e9c4d0" stroke="none"/></svg>';
-  $("nprivIn").innerHTML='<div class="plkd tl"></div><div class="plkd br"></div><div class="plkd lf a">'+LF+'</div><div class="plkd lf b">'+LF+'</div><div class="novh"><button class="round" id="pvBack" aria-label="Back">'+ic("left",20)+'</button></div><div class="plk" id="plk"><div class="em">'+ic("lock",46)+'</div><h2>'+T[0]+'</h2><p>'+T[1]+'</p><div class="ndots" id="pvD"></div><div class="nperr" id="pvE"></div><div class="npad" id="pvP">'+keys.map(function(k){return k==="OK"?'<button type="button" class="go" data-k="OK">'+(step==="enter"?"Unlock":step==="create1"?"Next &rarr;":"Set PIN")+'</button>':'<button type="button" data-k="'+k+'">'+k+'</button>'}).join("")+'</div></div>';
-  function dots(){$("pvD").innerHTML=[0,1,2,3,4,5,6,7].slice(0,Math.max(4,v.length)).map(function(i){return '<i class="'+(i<v.length?"on":"")+'"></i>'}).join("")}dots();
+  $("nprivIn").innerHTML='<div class="plkd tl"></div><div class="plkd br"></div><div class="plkd lf a">'+LF+'</div><div class="plkd lf b">'+LF+'</div><div class="novh"><button class="round" id="pvBack" aria-label="Back">'+ic("left",20)+'</button></div><div class="plk" id="plk"><div class="em">'+ic("lock",46)+'</div><h2>'+T[0]+'</h2><p>'+T[1]+'</p><div class="ndots" id="pvD"></div><div class="nperr" id="pvE"></div><div class="npad" id="pvP">'+keys.map(function(k){return k?'<button type="button" data-k="'+k+'">'+k+'</button>':'<i></i>'}).join("")+'</div></div>';
+  function dots(){$("pvD").innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i<v.length?"on":"")+'"></i>'}).join("")}dots();
   function fail(m){v="";dots();$("pvE").textContent=m;var p=$("plk");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+  var busy=0;
   function submit(){
-    if(v.length<4){fail("Use at least 4 digits");return}
+    if(v.length<4)return;
     if(step==="enter"){var m=mat("meta").notepin;if(!m){fail("No PIN set");return}
       nDerive(v,nUnB64(m.s)).then(function(k){return nDec(k,m.c).then(function(t){if(t!=="pocketly")throw 1;nKey=k;nKeyT=Date.now();PV.ok=true;nPrivRender()})}).catch(function(){fail("Wrong PIN")})}
     else if(step==="create1"){PV.first=v;nPrivGate("create2")}
@@ -4917,13 +4946,14 @@ function nPrivGate(step){
       if(v!==PV.first){PV.first="";nPrivGate("create1");$("pvE").textContent="PINs did not match. Try again.";return}
       var salt=crypto.getRandomValues(new Uint8Array(16));
       nDerive(v,salt).then(function(k){return nEnc(k,"pocketly").then(function(c){put("meta","notepin",{s:nB64(salt),c:c});nKey=k;nKeyT=Date.now();PV.ok=true;toast("PIN set");nPrivRender()})}).catch(function(){fail("Could not set PIN")})}}
-  $("pvP").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;$("pvE").textContent="";
-    if(k==="⌫")v=v.slice(0,-1);else if(k==="OK"){submit();return}else if(v.length<8)v+=k;dots()}}
+  $("pvP").onclick=function(e){var b=e.target.closest("button");if(!b||busy)return;var k=b.dataset.k;$("pvE").textContent="";
+    if(k==="⌫")v=v.slice(0,-1);else if(v.length<4)v+=k;dots();
+    if(v.length===4){busy=1;setTimeout(function(){busy=0;submit()},140)}}}
 function nPrivRender(){
   if(!PV.open||!PV.ok)return;
   var L=nNotes().filter(function(n){return n.lk&&!n.dl}).sort(function(a,b){return (b.u||0)-(a.u||0)}),h='';
   h+='<div class="novh"><button class="round" id="pvBack" aria-label="Back">'+ic("left",20)+'</button><h1 style="flex:1;margin:0;font-family:var(--serif);font-size:26px;font-weight:600">Private</h1><button class="round" id="pvMore" aria-label="Options">'+ic("dots",20)+'</button></div>';
-  h+='<div class="pvh"><span class="lk">'+ic("lock",26)+'</span><b>Private space</b><span>'+(L.length?L.length+(L.length===1?" private note":" private notes"):"Nothing here yet")+' · locked with your PIN</span></div>';
+  h+='<div class="pvh"><span class="pvk">'+ic("lock",26)+'</span><b>Private space</b><span>'+(L.length?L.length+(L.length===1?" private note":" private notes"):"Nothing here yet")+' · locked with your PIN</span></div>';
   h+='<div class="pva"><button type="button" id="pvNew">'+ic("plus",22)+'New private note</button><button type="button" id="pvAdd">'+ic("lock",22)+'Lock existing notes</button></div>';
   h+=L.length?'<h2 class="eyebrow nh">Private notes</h2><div class="nlist">'+L.map(function(n){return nCard(n,true)}).join("")+'</div>':'<div class="nempty">'+ic("lock",30)+'<b>No private notes</b><span>Create one, or lock notes from your main page.</span></div>';
   $("nprivIn").innerHTML=h}
@@ -4994,7 +5024,7 @@ $("hubSet").onclick=function(){show("settings")};
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.19.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.20.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -5118,7 +5148,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["grid","New widgets","11 calendar and task widgets. Open Settings, Widgets to add them to your home screen."],["fileText","Notes, upgraded","Search page, a PIN-locked private space, subject-first new notes, a photo gallery and a glowing toolbar. Summaries now prepare themselves when you are online."],["star","Fresh looks","Golden today in the calendar, redrawn Mochi, Bao and Domino, better sound pickers and widgets."]];
+var WN=[["lock","Easier PIN","Private space and locked notes open as soon as you enter 4 digits. New note types now have icons."],["grid","New widgets","11 calendar and task widgets. Open Settings, Widgets to add them to your home screen."],["fileText","Notes, upgraded","Search page, a PIN-locked private space, subject-first new notes, a photo gallery and a glowing toolbar. Summaries now prepare themselves when you are online."],["star","Fresh looks","Golden today in the calendar, redrawn Mochi, Bao and Domino, better sound pickers and widgets."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
