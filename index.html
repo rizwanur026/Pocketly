@@ -4302,7 +4302,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["AI now uses Groq first. Backup and restore in Settings, daily AI limits. 26 note backgrounds, premium templates, new update bar and notification, new Your spaces title. 4-digit PIN unlocks automatically, new note type icons, Notes box colour, AI fixes. 11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
+var WHATS=["AI now runs through a private server, no keys inside the app. AI now uses Groq first. Backup and restore in Settings, daily AI limits. 26 note backgrounds, premium templates, new update bar and notification, new Your spaces title. 4-digit PIN unlocks automatically, new note type icons, Notes box colour, AI fixes. 11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -4904,9 +4904,9 @@ function nTop(t,k){
   t.toLowerCase().replace(/[^a-zঀ-৿\s]/g," ").split(/\s+/).forEach(function(w){if(w.length>2&&NSTOP.indexOf(w)<0)f[w]=(f[w]||0)+1});
   var sc=ss.map(function(s,i){var w=s.toLowerCase().replace(/[^a-zঀ-৿\s]/g," ").split(/\s+/).filter(function(x){return x.length>2&&NSTOP.indexOf(x)<0}),v=0;w.forEach(function(x){v+=f[x]||0});return {i:i,s:s,v:w.length?v/Math.pow(w.length,.6)+(i===0?1.5:0):0}});
   return sc.sort(function(a,b){return b.v-a.v}).slice(0,k).sort(function(a,b){return a.i-b.i}).map(function(x){return x.s})}
-var GEM_K=["AQ.Ab8RN6JMy16i0iH","gQv8eUh6iWgKG436hVkd0qD","NzUWVNVTHg5w"],GEM_U="https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+var GEM_K=["","",""],GEM_U="https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
 var GEM_M=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],GEM_B="https://generativelanguage.googleapis.com/v1beta/models/";
-var GEM_V="https://aiplatform.googleapis.com/v1/publishers/google/models/",GRQ_K=["gsk_FSccx3UfAAwM3U","SDeR0GWGdyb3FYMXul","Jq2NTZFnbjyTe6fuspqf"],GRQ_M=["llama-3.3-70b-versatile","openai/gpt-oss-120b"],ORK_K=["sk-or-v1-56871aa084841","ffdb1c9d3f3227003cbbf3","5a7daffa7422c01f1356520b5a829"],OR_M=["meta-llama/llama-3.3-70b-instruct:free","google/gemma-3-27b-it:free","mistralai/mistral-small-3.2-24b-instruct:free"];
+var GEM_V="https://aiplatform.googleapis.com/v1/publishers/google/models/",GRQ_K=["","",""],GRQ_M=["llama-3.3-70b-versatile","openai/gpt-oss-120b"],ORK_K=["","",""],OR_M=["meta-llama/llama-3.3-70b-instruct:free","google/gemma-3-27b-it:free","mistralai/mistral-small-3.2-24b-instruct:free"];
 function nGrqOne(prompt,json,model){
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
   var body={model:model,messages:[{role:"user",content:prompt}],temperature:.3};if(json)body.response_format={type:"json_object"};
@@ -4932,7 +4932,7 @@ function nGemOne(model,prompt,json,simple,base){
       var p=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[],t=p.map(function(x){return x.text||""}).join("");
       if(!t){var er2=new Error((j&&j.promptFeedback&&j.promptFeedback.blockReason)?"Blocked: "+j.promptFeedback.blockReason:"Empty answer");er2.st=0;throw er2}return t})})
   .catch(function(e){clearTimeout(tm);throw e})}
-var AI_PROXY="";
+var AI_PROXY="https://rough-poetry-6dac.mdrizwanurrahmanratul.workers.dev";
 function aiUse(k,max){var d=new Date().toISOString().slice(0,10),o={};try{o=JSON.parse(localStorage.getItem("pk_aid")||"{}")}catch(e){}
   if(o.d!==d)o={d:d,a:0,t:0};if((o[k]||0)>=max)return false;o[k]=(o[k]||0)+1;try{localStorage.setItem("pk_aid",JSON.stringify(o))}catch(e){}return true}
 function nProxy(prompt,json){
@@ -5160,7 +5160,7 @@ window.__pkUpdNotify=function(tag,body){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.22.3",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.23.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
