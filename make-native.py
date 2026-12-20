@@ -25,6 +25,11 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.provider.Settings;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
@@ -270,6 +275,86 @@ public class UpdaterPlugin extends Plugin {
                 }
             }
         }).start();
+    }
+
+    private TextToSpeech tts;
+    private boolean ttsOk = false;
+
+    @PluginMethod
+    public void speak(final PluginCall call) {
+        final String text = call.getString("text", "");
+        final String lang = call.getString("lang", "en-US");
+        final float pitch = call.getFloat("pitch", 1.5f);
+        final float rate = call.getFloat("rate", 1f);
+        if (text == null || text.length() == 0) {
+            call.resolve();
+            return;
+        }
+        getActivity().runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (tts != null && ttsOk) {
+                    say(call, text, lang, pitch, rate);
+                    return;
+                }
+                if (tts != null) {
+                    call.reject("busy");
+                    return;
+                }
+                tts = new TextToSpeech(getContext().getApplicationContext(), new TextToSpeech.OnInitListener() {
+                    @Override
+                    public void onInit(int status) {
+                        if (status == TextToSpeech.SUCCESS) {
+                            ttsOk = true;
+                            try {
+                                tts.setAudioAttributes(new AudioAttributes.Builder()
+                                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                            } catch (Exception e) {
+                            }
+                            say(call, text, lang, pitch, rate);
+                        } else {
+                            ttsOk = false;
+                            tts = null;
+                            call.reject("init");
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    private void say(PluginCall call, String text, String lang, float pitch, float rate) {
+        try {
+            int r = tts.setLanguage(Locale.forLanguageTag(lang));
+            JSObject o = new JSObject();
+            if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                o.put("ok", false);
+                o.put("reason", "lang");
+                call.resolve(o);
+                return;
+            }
+            tts.setPitch(pitch);
+            tts.setSpeechRate(rate);
+            Bundle b = new Bundle();
+            b.putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, b, "pk");
+            AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+            o.put("ok", true);
+            o.put("vol", am.getStreamVolume(AudioManager.STREAM_MUSIC));
+            call.resolve(o);
+        } catch (Exception e) {
+            call.reject("tts");
+        }
+    }
+
+    @PluginMethod
+    public void stopSpeak(PluginCall call) {
+        try {
+            if (tts != null && ttsOk) tts.stop();
+        } catch (Exception e) {
+        }
+        call.resolve();
     }
 
     @PluginMethod
@@ -1921,6 +2006,9 @@ def add():
         if name not in m:
             m = m.replace("</manifest>", '    <uses-permission android:name="android.permission.' + name + '" />\n</manifest>')
             changed = True
+    if "android.intent.action.TTS_SERVICE" not in m:
+        m = m.replace("</manifest>", '    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n        </intent>\n    </queries>\n</manifest>')
+        changed = True
     if "com.pocketly.app.TaskWidget" not in m:
         m = m.replace("</application>", RECEIVER + "    </application>")
         changed = True

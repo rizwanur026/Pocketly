@@ -3702,10 +3702,12 @@ function pcMakeOrb(fx){
   $("pcQ").onclick=function(e){var q=e.target.closest("button");if(q)pcAsk(q.textContent)};
 }
 var PV_={v:[],warned:0,u:null};
-function pcVoiceOk(){return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined"}
+function pcNatTts(){try{var C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(e){return false}}
+function pcWebTts(){return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined"}
+function pcVoiceOk(){return pcNatTts()||pcWebTts()}
 function pcVoiceOn(){try{return localStorage.getItem("pk_petvoice")!=="0"}catch(e){return true}}
 function pcVoices(){try{PV_.v=speechSynthesis.getVoices()||[]}catch(e){PV_.v=[]}return PV_.v}
-function pcHush(){try{if(pcVoiceOk())speechSynthesis.cancel()}catch(e){}}
+function pcHush(){try{if(pcNatTts())nat("stopSpeak").catch(function(){});if(pcWebTts())speechSynthesis.cancel()}catch(e){}}
 function pcVoicePick(bn){
   var v=pcVoices(),pre=bn?/^bn/i:/^en/i,c=v.filter(function(x){return pre.test(x.lang||"")||pre.test((x.lang||"").replace("_","-"))});
   var f=c.filter(function(x){return /female|woman|girl|child|samantha|zira|aria|jenny|google/i.test(x.name||"")});
@@ -3714,18 +3716,24 @@ function pcSayText(text,force){
   if(!pcVoiceOk()||(!force&&!pcVoiceOn()))return;
   try{
     var bn=/[\u0980-\u09FF]/.test(text),t=String(text).replace(/^\s*-\s+/gm,"").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF]/gu,"").replace(/[*#_~`]/g,"").replace(/\s+/g," ").trim().slice(0,400);
-    if(!t)return;speechSynthesis.cancel();
+    if(!t)return;var pt0={cat:1.75,panda:1.5,tux:1.35}[PETK]||1.6;
+    if(pcNatTts()){
+      nat("speak",{text:t,lang:bn?"bn-BD":"en-US",pitch:pt0,rate:bn?1:1.08}).then(function(r){
+        if(r&&r.ok===false){if(!PV_.warned){PV_.warned=1;toast(bn?"Bangla voice is not installed. Add it in phone Settings, Text-to-speech.":"This voice language is not installed.")}}
+        else if(r&&r.vol===0&&!PV_.mz){PV_.mz=1;toast("Media volume is off. Turn it up with the volume button.")}
+      }).catch(function(){if(!PV_.warned){PV_.warned=1;toast("Could not use the phone's voice. Check Text-to-speech in Settings.")}});return}
+    if(!pcWebTts())return;speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(t),vo=pcVoicePick(bn);
     if(vo){u.voice=vo;u.lang=vo.lang}else{u.lang=bn?"bn-BD":"en-US";if(bn&&PV_.v.length&&!PV_.warned){PV_.warned=1;toast("No Bangla voice found. Install Bangla in your phone's text-to-speech.")}}
     var pt={cat:1.75,panda:1.5,tux:1.35}[PETK]||1.6;u.pitch=pt;u.rate=bn?1:1.08;u.volume=1;
     PV_.u=u;speechSynthesis.speak(u)
   }catch(e){}}
 function pcVoiceInit(){
-  if(pcVoiceOk()){pcVoices();try{speechSynthesis.addEventListener("voiceschanged",pcVoices)}catch(e){}}
+  if(pcWebTts()){pcVoices();try{speechSynthesis.addEventListener("voiceschanged",pcVoices)}catch(e){}}
   var t=$("pvTg");if(!t)return;
   function paint(){var on=pcVoiceOn()&&pcVoiceOk();t.classList.toggle("on",on);t.setAttribute("aria-checked",on?"true":"false")}
   paint();
-  t.onclick=function(){if(!pcVoiceOk()){toast("This phone can't speak out loud");return}var v=!pcVoiceOn();try{localStorage.setItem("pk_petvoice",v?"1":"0")}catch(e){}if(!v)pcHush();paint();toast(v?"Pet voice on":"Pet voice off");if(v)pcSayText(PETK==="panda"?"Hi! I am Bao.":PETK==="tux"?"Hi! I am Domino.":"Hi! I am Mochi.")}}
+  t.onclick=function(){if(!pcVoiceOk()){toast("Voice needs the Pocketly app or a browser with speech");return}var v=!pcVoiceOn();try{localStorage.setItem("pk_petvoice",v?"1":"0")}catch(e){}if(!v)pcHush();paint();toast(v?"Pet voice on":"Pet voice off");if(v)pcSayText(PETK==="panda"?"Hi! I am Bao.":PETK==="tux"?"Hi! I am Domino.":"Hi! I am Mochi.")}}
 function pcOn(){return navigator.onLine!==false}
 function pcStatus(){
   var on=pcOn();if(PC.orb)PC.orb.classList.toggle("off",!on);
@@ -4633,7 +4641,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Pet chat now understands Bangla and Banglish and replies in বাংলা. Cute pet voice reads answers aloud (Settings to turn off). New black hole button for the pet chat. The pet now gives gentle tips (budget, exams, tasks) and a dot shows on the button. Ask the pet to add an expense, task or exam. It shows a card and saves only after you confirm. Pet knows your page and can read today's spending, budget, tasks and events when you ask. Attach one note to share it. Ask your pet: tap the little orb above the pet to chat. Pet talks setting added. AI now runs through a private server, no keys inside the app. AI now uses Groq first. Backup and restore in Settings, daily AI limits. 26 note backgrounds, premium templates, new update bar and notification, new Your spaces title. 4-digit PIN unlocks automatically, new note type icons, Notes box colour, AI fixes. 11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
+var WHATS=["Pet voice now uses your phone's own voice (follows media volume). Pet chat now understands Bangla and Banglish and replies in বাংলা. Cute pet voice reads answers aloud (Settings to turn off). New black hole button for the pet chat. The pet now gives gentle tips (budget, exams, tasks) and a dot shows on the button. Ask the pet to add an expense, task or exam. It shows a card and saves only after you confirm. Pet knows your page and can read today's spending, budget, tasks and events when you ask. Attach one note to share it. Ask your pet: tap the little orb above the pet to chat. Pet talks setting added. AI now runs through a private server, no keys inside the app. AI now uses Groq first. Backup and restore in Settings, daily AI limits. 26 note backgrounds, premium templates, new update bar and notification, new Your spaces title. 4-digit PIN unlocks automatically, new note type icons, Notes box colour, AI fixes. 11 new home screen widgets (Settings, Widgets). Multi-select attach, toolbar above title, new + button, premium lock screen, smoother scrolling. Notes: search page, private space, subject-first new notes, photo gallery, glowing toolbar. Hidden AI helper. Golden calendar today, new pet looks and sound pickers."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -5492,7 +5500,7 @@ window.__pkUpdNotify=function(tag,body){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.28.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.28.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
