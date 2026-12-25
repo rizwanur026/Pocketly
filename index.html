@@ -1392,6 +1392,9 @@ nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
 @keyframes ki-van{0%{opacity:0}20%{opacity:1}35%{opacity:0}55%{opacity:1}70%{opacity:0}100%{opacity:1}}
 @keyframes ki-stalk{0%{transform:translateX(-340px) scaleY(.8)}70%{transform:translateX(-40px) scaleY(.8)}85%{transform:translateX(-40px) scale(1.1,.75)}100%{transform:none}}
 
+/* pet: no body motion (only the annoyed-hide uses .mo) */
+#petfly:not(.mo),#petfly:not(.mo) *{animation:none!important}
+#petfly.walk .pet svg,#petfly.walk .pet svg *{pointer-events:none!important}
 /* hub fits the screen */
 #app.hubv{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 #v-hub:not(.hide){display:flex;flex-direction:column;min-height:calc(100vh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
@@ -1858,6 +1861,21 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 .k-panda .pet .kt{fill:url(#pS)}
 .k-panda .pet .kp:not(.pp):not(.pear) ellipse{fill:url(#pK)}
 .k-cat .pet .pch,.k-tux .pet .pch{opacity:.6}
+/* LOCK-SHA256: d4797368725ce8ad2e3565432bb56973fb8bddf58583da2e3aea6b0bc79be905 */
+/* ===== LOCKED:HUB-LAYOUT v1 (owner, 25 Dec 2026). Do not edit until the owner says "unlock hub". ===== */
+#v-hub .petzone{flex:none!important;height:135px!important;min-height:135px!important;max-height:135px!important;margin:0!important}
+#v-hub .hgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 8px!important}
+#v-hub .spc.sq{height:90px!important;min-height:90px!important;max-height:90px!important;padding:10px 14px!important;gap:6px!important;border-radius:22px!important;box-sizing:border-box!important}
+#v-hub .spc.sq .ico{width:30px!important;height:30px!important;border-radius:11px!important}
+#v-hub .spc.sq .ico svg{width:17px!important;height:17px!important}
+#v-hub .spc.sq h3{font-size:17px!important}
+#v-hub .spc.sq .go{width:24px!important;height:24px!important}
+#v-hub .hrow{display:flex!important;gap:8px!important;margin:0 0 4px!important;height:114px!important}
+#v-hub .hc2{height:114px!important;min-height:114px!important;max-height:114px!important;padding:10px 14px!important;box-sizing:border-box!important;overflow:hidden!important}
+#v-hub #hubEvBox .hh2{margin-top:6px!important}
+#v-hub #hubSoon .ev{height:68px!important;min-height:68px!important;max-height:68px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}
+#v-hub #hubSoon .ev .ci{width:40px!important;height:40px!important}
+/* ===== END LOCKED:HUB-LAYOUT ===== */
 </style>
 <script src="firebase-config.js"></script>
 </head>
@@ -2195,7 +2213,7 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
       <div class="pkgrid" id="pkGrid"></div>
       <div class="trow" style="margin-top:8px"><b>Pet talks</b></div>
       <div class="seg" id="ptSeg" style="margin-top:6px"><button type="button" data-t="f">Often</button><button type="button" data-t="n">Normal</button><button type="button" data-t="q">Quiet</button><button type="button" data-t="m">Mute</button></div>
-      <div class="trow" style="margin-top:10px"><b>Pet voice</b><button type="button" class="switch" id="pvTg" role="switch" aria-checked="true" aria-label="Pet voice"><i></i></button></div>
+      <div class="trow" style="margin-top:10px"><b>Pet sounds</b><button type="button" class="switch" id="pvTg" role="switch" aria-checked="true" aria-label="Pet sounds"><i></i></button></div>
     </div>
 
     <h2 class="eyebrow">Currency</h2>
@@ -3388,23 +3406,17 @@ function pSay(t,ms,force){
   b.style.bottom=Math.round(97*PS*.55)+"px";pBubFix();
   b.classList.add("on");clearInterval(petBubI);petBubI=setInterval(pBubFix,80);
   pTo(function(){b.classList.remove("on");clearInterval(petBubI)},ms||1900)}
-function pEnd(){pFeel("neutral");if(petE)petE.className="";if(petFly)petFly.classList.remove("dig");petBusy=false;petIdle=Date.now();petNext=1000+Math.random()*2500}
-function petAnim(name,kind){
-  if(!petE)return 0;if(flag("pk_rm"))return 0;
-  var ms=(kind==="i"?INS:ACTS)[name]||0;petE.className="";void petE.offsetWidth;
-  if(name==="hide")petE.style.setProperty("--hx",(PX<innerWidth/2?-(PX+150):(innerWidth-PX+40))+"px");
-  petE.className=(kind==="i"?"i-":"a-")+name;
-  if(name==="dig")petFly.classList.add("dig");
-  pTo(function(){petE.className="";petFly.classList.remove("dig")},ms+40);return ms}
+function pEnd(){pFeel("neutral");if(petE)petE.className="";if(petFly)petFly.classList.remove("dig","mo");petBusy=false;petIdle=Date.now();petNext=1000+Math.random()*2500}
+function petAnim(){return 0}
 function petStop(){
   clearTimeout(petWT);
-  if(petFly&&petFly.classList.contains("walk")){var r=petX.getBoundingClientRect();PX=r.left;petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petFly.classList.remove("walk","fr","m-trot","m-zoom","m-hop","m-sneak")}
+  if(petFly&&petFly.classList.contains("walk")){var r=petX.getBoundingClientRect();PX=r.left;petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";if(petFly.style.transition&&petFly.style.transition!=="none"){PY=Math.round(r.top);petFly.style.transition="none";petFly.style.transform="translate3d(0,"+PY+"px,0)"}petFly.classList.remove("walk","fr","m-trot","m-zoom","m-hop","m-sneak")}
 }
 function petMicroOff(){if(!petFly)return;["lk-l","lk-r","mc-tail","mc-ear","mc-groom","mc-yawn"].forEach(function(k){petFly.classList.remove(k)})}
-function petMicro(){if(petBusy||!petFly)return;var c=petFly.classList,k=rnd(["lk-l","lk-r","mc-tail","mc-ear","mc-groom","mc-yawn","stretch","turn"]),ms=1300;clearTimeout(petMT);petMicroOff();if(k==="stretch"||k==="turn"){petAnim(k,"a");ms=1600}else{c.add(k);if(k==="mc-groom")ms=2300;if(k==="mc-yawn")ms=1800}petIdle=Date.now();petNext=2200+Math.random()*3000;petMT=setTimeout(petMicroOff,ms)}
+function petMicro(){return;if(petBusy||!petFly)return;var c=petFly.classList,k=rnd(["lk-l","lk-r","mc-tail","mc-ear","mc-groom","mc-yawn","stretch","turn"]),ms=1300;clearTimeout(petMT);petMicroOff();if(k==="stretch"||k==="turn"){petAnim(k,"a");ms=1600}else{c.add(k);if(k==="mc-groom")ms=2300;if(k==="mc-yawn")ms=1800}petIdle=Date.now();petNext=2200+Math.random()*3000;petMT=setTimeout(petMicroOff,ms)}
 function petDo(f,mv,text,hold){
   if(petBusy||!petFly||!FEEL[f])return;petStop();petMicroOff();petBusy=true;pClr();petLastF.push(f);if(petLastF.length>3)petLastF.shift();
-  pFeel(f);var ms=0;if(mv===undefined||mv===null){var ml=FEEL[f].mv.split(",");mv=ml.length>1?bagPick("mv"+f,ml):ml[0]}
+  pFeel(f);if(petSndNext){petSndNext=0;pSndFor(f)}var ms=0;if(mv===undefined||mv===null){var ml=FEEL[f].mv.split(",");mv=ml.length>1?bagPick("mv"+f,ml):ml[0]}
   if(mv)ms=petAnim(mv,"a");
   var say=text||phrase(f);
   pTo(function(){pSay(say,Math.max(1800,Math.min(3800,say.length*75)))},ms>1200?400:90);
@@ -3424,19 +3436,34 @@ function petGround(){
   var n=$("nav");if(n&&!n.classList.contains("hide")&&n.offsetHeight)return n.getBoundingClientRect().top+6;
   return innerHeight-18;
 }
-function petPlace(){if(petFly){PY=Math.round(petGround()-97);petFly.style.transform="translate3d(0,"+PY+"px,0)"}}
-function petMoveTo(x,speed,cb,mode){
+var petHome=true,HOMEX=30;
+function petYr(){var mn=52;return {min:mn,max:Math.max(mn+20,innerHeight-97*PS-24)}}
+function petHomeOk(){var z=$("petzone");if(!z)return false;var r=z.getBoundingClientRect();return r.bottom-97>20&&r.bottom<innerHeight+40}
+function petPlace(){if(!petFly)return;
+  if(curView==="hub"&&!petHome){var yr=petYr();PY=Math.round(Math.max(yr.min,Math.min(yr.max,PY)));petFly.style.transition="none";petFly.style.transform="translate3d(0,"+PY+"px,0)";return}
+  PY=Math.round(petGround()-97);petFly.style.transform="translate3d(0,"+PY+"px,0)"}
+function petGoHome(){
+  var x=Math.min(HOMEX,petBounds().max),y=Math.round(petGround()-97);petHome=false;
+  petMoveTo(x,90,function(){petHome=true;petFly.style.transition="none";PY=Math.round(petGround()-97);petFly.style.transform="translate3d(0,"+PY+"px,0)";petNext=5000+Math.random()*7000;if(!petBusy)pFeel("neutral")},"",y)}
+function petMoveTo(x,speed,cb,mode,y){
   if(!petFly){if(cb)cb();return}
-  var b=petBounds();x=Math.max(b.min,Math.min(b.max,x));var dx=x-PX;
-  if(Math.abs(dx)<10){if(cb)cb();return}
-  var dur=Math.max(.45,Math.abs(dx)/(speed||70));
+  var b=petBounds();x=Math.max(b.min,Math.min(b.max,x));var dx=x-PX,dy=(y==null)?0:(y-PY);
+  if(Math.hypot(dx,dy)<10){if(cb)cb();return}
+  var dur=Math.max(.45,Math.hypot(dx,dy)/(speed||70));
   petFly.classList.remove("m-trot","m-zoom","m-hop","m-sneak");if(mode)petFly.classList.add("m-"+mode);
   petFly.classList.add("walk");petFly.classList.toggle("fr",dx>0&&mode!=="moon");
   petX.style.transition="transform "+dur.toFixed(2)+"s linear";
   PX=x;petX.style.transform="translate3d("+x+"px,0,0)";
+  if(y==null)petFly.style.transition="none";else{petFly.style.transition="transform "+dur.toFixed(2)+"s linear";PY=Math.round(y);petFly.style.transform="translate3d(0,"+PY+"px,0)"}
   clearTimeout(petWT);petWT=setTimeout(function(){petFly.classList.remove("walk","fr","m-trot","m-zoom","m-hop","m-sneak");petIdle=Date.now();if(cb)cb()},dur*1000+40);
 }
 function petRoam(){
+  if(curView==="hub"){
+    if(!petHome&&petHomeOk()&&Math.random()<.5){petGoHome();return}
+    var b0=petBounds(),yr=petYr(),x0,y0,k0=0;
+    do{x0=b0.min+Math.random()*(b0.max-b0.min);y0=yr.min+Math.random()*(yr.max-yr.min);k0++}while(Math.hypot(x0-PX,y0-PY)<110&&k0<8);
+    petHome=false;
+    petMoveTo(x0,80+Math.random()*30,function(){petNext=1500+Math.random()*3000;if(!petBusy)pFeel("neutral")},"",y0);return}
   var b=petBounds(),x,k=0;do{x=b.min+Math.random()*(b.max-b.min);k++}while(Math.abs(x-PX)<70&&k<8);
   var r=Math.random(),mode,sp;
   if(r<.4){mode="";sp=55+Math.random()*25}else if(r<.65){mode="trot";sp=115}else if(r<.8){mode="hop";sp=75}else if(r<.9){mode="sneak";sp=35}else{mode="zoom";sp=230}
@@ -3476,7 +3503,7 @@ function petPage(v,first){
   if(!petFly)return;
   ptCancel();petStop();pClr();pFeel("neutral");petBusy=true;petGone=false;var pg=$("pgone");if(pg)pg.classList.remove("on");$("pbub").classList.remove("on");petE.className="";
   PS=v==="hub"?1:.9;petFly.style.setProperty("--ps",PS);
-  var b=petBounds();PX=b.min+Math.random()*(b.max-b.min);
+  var b=petBounds();PX=v==="hub"?Math.min(HOMEX,b.max):b.min+Math.random()*(b.max-b.min);petHome=true;petFly.classList.remove("mo");
   petFly.style.transition="none";petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petPlace();
   petFly.style.visibility="visible";
   var nm=rnd(Object.keys(INS)),ms=petAnim(nm,"i"),r=petMsg(first?"hub":v);
@@ -3498,15 +3525,14 @@ function petAct(c,id,d,pv){
   else if(c==="months"){f=rnd(["thinking","curious"]);t="Budget updated."}
   else if(c==="del"){f=rnd(["surprised","worried","sad"]);t=cx("del")}
   else return;
-  petDo(f,mv,t);
+  petSndNext=1;petDo(f,mv,t);petSndNext=0;
   if(c==="expenses"||c==="taskdone"||c==="events"||c==="tasks")ptSchedule(curView,"act",4200);
 }
 var petGone=false,petPoked=0,petPokeN=0;
 function petLeave(){
   petTaps=[];pClr();petStop();petMicroOff();petBusy=true;petGone=true;if(petE)petE.className="";
   var left=PX<innerWidth/2;petBuzz([40,60,40]);
-  pFeel("angry");pSay(cx("leave"),2200);petAnim("shake","a");
-  pTo(function(){petAnim("shake","a")},1300);
+  pFeel("angry");pSndFor("angry");petFly.classList.add("mo");pSay(cx("leave"),2200);
   pTo(function(){
     pFeel("sad");pSay(rnd(["Bye!","See you later...","Hmph!"]),1400);
     pTo(function(){
@@ -3542,14 +3568,14 @@ function petHideSeek(round){
 function petDodge(){
   petStop();petBusy=true;pClr();petMicroOff();if(petE)petE.className="";
   var b=petBounds(),x,k=0;do{x=b.min+Math.random()*(b.max-b.min);k++}while(Math.abs(x-PX)<130&&k<10);
-  pFeel(rnd(["silly","mischievous","excited"]));pSay(pkTx(rnd(DODGE)),1500);
+  pFeel(rnd(["silly","mischievous","excited"]));pSndFor("excited");pSay(pkTx(rnd(DODGE)),1500);
   petMoveTo(x,rnd([160,230,120]),function(){petBusy=false;pFeel("neutral");petIdle=Date.now();petNext=900+Math.random()*1400},rnd(["zoom","hop","trot"]));
 }
 function petReturn(left){
   if(left===undefined)left=Math.random()<.5;
   var sw=112*PS,hid=left?-160:innerWidth+50;
   function edge(f){return left?-sw*(1-f):innerWidth-sw*f}
-  petGone=false;petBusy=true;PX=hid;petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petPlace();petFly.style.visibility="visible";
+  petFly.classList.add("mo");petGone=false;petBusy=true;PX=hid;petX.style.transition="none";petX.style.transform="translate3d("+PX+"px,0,0)";petPlace();petFly.style.visibility="visible";
   petFly.classList.remove("fr");petFly.classList.toggle("fr",!left);
   function slide(x,ms){petX.style.transition="transform "+ms+"ms ease-out";PX=x;petX.style.transform="translate3d("+x+"px,0,0)"}
   function look(){petFly.classList.remove("lk-l","lk-r");petFly.classList.add(left?"lk-r":"lk-l")}
@@ -3562,13 +3588,15 @@ function petReturn(left){
   pTo(function(){slide(hid,450)},6000);
   pTo(function(){slide(edge(.6),700);pFeel("shy")},6700);
   pTo(function(){petFly.classList.remove("lk-l","lk-r");pFeel("happy");var b=petBounds();var x=b.min+(b.max-b.min)*(.25+Math.random()*.5);petFly.classList.add("walk");petFly.classList.toggle("fr",x>PX);slide(x,1100);pSay(cx("back"),2600)},7500);
-  pTo(function(){petFly.classList.remove("walk","fr");petBump({love:-2});pEnd()},8800);
+  pTo(function(){petFly.classList.remove("walk","fr","mo");petBump({love:-2});pEnd()},8800);
 }
 function petRegion(t){var el=t&&t.closest?t:null;if(!el)return"body";
   if(el.closest(".ptail"))return"tail";if(el.closest(".ft"))return"feet";if(el.closest(".ear,.pear"))return"ear";
   if(el.closest(".eo,.tsc,.pp,.pu,.xg"))return"eye";if(el.closest(".pn,.msm,.mfr,.mo"))return"nose";if(el.closest(".phead"))return"head";return"body"}
 function petBuzz(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
-function petTap(t){
+function petTap(t){petSndNext=1;try{petTap0(t)}finally{petSndNext=0}}
+var petSndNext=0;
+function petTap0(t){
   var now=Date.now();petTaps=petTaps.filter(function(x){return now-x<2600});petTaps.push(now);
   if(petGone)return;
   if(petPoked){var dtp=now-petPoked;if(dtp>12000){petPoked=0}else if(dtp>350){petPokeN++;if(petPokeN>=2){petPoked=0;petLeave();return}}}
@@ -3589,7 +3617,7 @@ function petTap(t){
   else if(r==="head")petDo(rnd(["love","happy","shy","cheering"]));
   else{if(PET.hunger>75&&Math.random()<.6){petDo("hungry");return}petDo(rnd(["ticklish","ticklish","silly","excited","proud","singing","curious","cool","cheering"]))}
 }
-function petPurrStart(){purring=true;if(petFly.classList.contains("walk"))petStop();pClr();petBusy=true;petMicroOff();if(petE)petE.className="";pFeel("purring");petFly.classList.add("pur");pSay(phrase("purring"),2800);petBump({love:8,fun:4});
+function petPurrStart(){pSndFor("love");purring=true;if(petFly.classList.contains("walk"))petStop();pClr();petBusy=true;petMicroOff();if(petE)petE.className="";pFeel("purring");petFly.classList.add("pur");pSay(phrase("purring"),2800);petBump({love:8,fun:4});
   petVib=setInterval(function(){petBuzz(22)},170);pTo(petPurrEnd,12000)}
 function petPurrEnd(){if(!purring)return;purring=false;clearInterval(petVib);petFly.classList.remove("pur");pClr();pTo(pEnd,900)}
 function petApplyKind(){if(!petFly)return;Object.keys(PETN).forEach(function(k){petFly.classList.remove("k-"+k)});petFly.classList.add("k-"+PETK)}
@@ -3604,7 +3632,7 @@ var PKDESC={cat:"Baby cat",panda:"Pixel panda",tux:"Tuxedo puppy",ham:"Baby hams
 function renderPets(){
   var g=$("pkGrid");if(!g)return;g.innerHTML="";
   Object.keys(PETN).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="pko"+(k===PETK?" on":"");b.innerHTML=PKSVG[k]+"<b></b><span></span>";b.children[1].textContent=PETN[k];b.children[2].textContent=PKDESC[k];
-    b.onclick=function(){PETK=k;try{localStorage.setItem("pk_petk",k)}catch(e){}petApplyKind();renderPets();if(petFly){pClr();petStop();petBusy=false;petMicroOff();petDo("excited","jump","Hi! I'm "+PETN[k]+"!")}};g.appendChild(b)})
+    b.onclick=function(){PETK=k;try{localStorage.setItem("pk_petk",k)}catch(e){}petApplyKind();renderPets();if(petFly){pClr();petStop();petBusy=false;petMicroOff();pSndFor("excited");petDo("excited",null,"Hi! I'm "+PETN[k]+"!")}};g.appendChild(b)})
 }
 window.__hs=petHideSeek;window.__pet=function(f,mv,t){petBusy=false;petDo(f,mv||null,t)};
 window.__petPage=function(v){curView=v;petPage(v)};
@@ -3638,13 +3666,6 @@ function petInit(){
   var sy=0,st=0,fastAt=0;
   window.addEventListener("scroll",function(){var n=Date.now(),y=window.scrollY;if(st&&n-st<120){if(Math.abs(y-sy)>260&&n-fastAt>30000&&!petBusy&&Math.random()<.4){fastAt=n;petDo("dizzy","dizzy",cx("fast"))}}sy=y;st=n},{passive:true});
   window.addEventListener("resize",function(){var b=petBounds();PX=Math.min(Math.max(PX,b.min),b.max);fx.style.transition="none";fx.style.transform="translate3d("+PX+"px,0,0)";f.style.transition="none";petPlace()});
-  document.addEventListener("pointerdown",function(e){
-    if(petBusy||petFly.classList.contains("walk")||(e.target.closest&&e.target.closest("#petsvg")))return;
-    var r=petX.getBoundingClientRect(),cx=r.left+112*PS/2,left=e.clientX<cx;
-    petFly.classList.remove("lk-l","lk-r");petFly.classList.add(left?"lk-l":"lk-r");
-    setTimeout(function(){petFly.classList.remove("lk-l","lk-r")},1100);
-    if(Math.random()<.07&&Math.abs(e.clientX-cx)>80)petMoveTo(e.clientX-112*PS/2,150,function(){petDo("excited",null,"Here I am!")});
-  },true);
   document.addEventListener("visibilitychange",function(){
     if(document.hidden){petHid=Date.now();petSaveSt();return}
     if(petHid&&Date.now()-petHid>40000){petBump({love:4});setTimeout(function(){petDo(rnd(["love","excited","happy"]),null,cx("back"))},500)}
@@ -3660,49 +3681,63 @@ function petInit(){
     var tk=PTALK(),mult=tk==="f"?.55:tk==="q"?2.2:1;
     if(Date.now()-petIdle<petNext*mult)return;
     var rr=Math.random();
-    if(tk==="m"){if(rr<.3)petMicro();else petRoam();return}
-    if(rr<.1){petHideSeek();return}
-    if(rr<.17){petMicro();return}
+    if(tk==="m"){petRoam();return}
+    if(curView==="hub"){if(!petHome||rr<.4)petRoam();else petDo(petThink());return}
     if(rr<.52){petRoam();return}
     petDo(petThink())
   },1000);
 }
 
 /* ---------- Pet talk: the pet looks at your data and speaks (AI, English) ---------- */
-var PVV={cat:[1.75,1.05],panda:[1.4,.92],tux:[1.2,1.12],ham:[2,1.25],dra:[.75,.92],pen:[1.5,1]};
-var PV_={v:[],warned:0,u:null};
-function pcNatTts(){try{var C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}catch(e){return false}}
-function pcWebTts(){return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined"}
-function pcVoiceOk(){return pcNatTts()||pcWebTts()}
+/* ---------- Pet sounds (no speech): every pet has its own sounds ---------- */
+var PSX=null,PSNDT=0;
+function pcVoiceOk(){return !!(window.AudioContext||window.webkitAudioContext)}
 function pcVoiceOn(){try{return localStorage.getItem("pk_petvoice")!=="0"}catch(e){return true}}
-function pcVoices(){try{PV_.v=speechSynthesis.getVoices()||[]}catch(e){PV_.v=[]}return PV_.v}
-function pcHush(){try{if(pcNatTts())nat("stopSpeak").catch(function(){});if(pcWebTts())speechSynthesis.cancel()}catch(e){}}
-function pcVoicePick(bn){
-  var v=pcVoices(),pre=bn?/^bn/i:/^en/i,c=v.filter(function(x){return pre.test(x.lang||"")||pre.test((x.lang||"").replace("_","-"))});
-  var f=c.filter(function(x){return /female|woman|girl|child|samantha|zira|aria|jenny|google/i.test(x.name||"")});
-  return f[0]||c[0]||null}
-function pcSayText(text,force){
-  if(!pcVoiceOk()||(!force&&!pcVoiceOn()))return;
-  try{
-    var bn=/[\u0980-\u09FF]/.test(text),t=String(text).replace(/^\s*-\s+/gm,"").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF]/gu,"").replace(/[*#_~`]/g,"").replace(/\s+/g," ").trim().slice(0,400);
-    if(!t)return;var pv0=PVV[PETK]||[1.6,1.05],pt0=pv0[0];
-    if(pcNatTts()){
-      nat("speak",{text:t,lang:bn?"bn-BD":"en-US",pitch:pt0,rate:pv0[1]}).then(function(r){
-        if(r&&r.ok===false){if(!PV_.warned){PV_.warned=1;toast(bn?"Bangla voice is not installed. Add it in phone Settings, Text-to-speech.":"This voice language is not installed.")}}
-        else if(r&&r.vol===0&&!PV_.mz){PV_.mz=1;toast("Media volume is off. Turn it up with the volume button.")}
-      }).catch(function(){if(!PV_.warned){PV_.warned=1;toast("Could not use the phone's voice. Check Text-to-speech in Settings.")}});return}
-    if(!pcWebTts())return;speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(t),vo=pcVoicePick(bn);
-    if(vo){u.voice=vo;u.lang=vo.lang}else{u.lang=bn?"bn-BD":"en-US";if(bn&&PV_.v.length&&!PV_.warned){PV_.warned=1;toast("No Bangla voice found. Install Bangla in your phone's text-to-speech.")}}
-    var pv=PVV[PETK]||[1.6,1.05];u.pitch=pv[0];u.rate=pv[1];u.volume=1;
-    PV_.u=u;speechSynthesis.speak(u)
-  }catch(e){}}
+function pcHush(){}
+var PSC={happy:"joy",proud:"joy",cool:"joy",relieved:"joy",singing:"joy",determined:"joy",curious:"talk",thinking:"talk",pondering:"talk",confused:"talk",talking:"talk",listening:"talk",idea:"excited",excited:"excited",cheering:"excited",silly:"excited",mischievous:"excited",ticklish:"excited",love:"love",purring:"love",shy:"love",eating:"hungry",hungry:"hungry",angry:"angry",grumpy:"angry",sad:"sad",crying:"sad",lonely:"sad",bored:"sad",sleepy:"sleepy",sleeping:"sleepy",sprawl:"sleepy",tired:"sleepy",surprised:"surprise",shocked:"surprise",scared:"surprise",dizzy:"surprise",worried:"surprise"};
+function psEng(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  PSX=PSX||new AC();if(PSX.state==="suspended")PSX.resume();
+  var c=PSX,t0=c.currentTime+.02;
+  function T(type,f0,f1,t,d,v,lp,am,vib){
+    var o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter(),s=t0+t;
+    o.type=type;o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),s+d);
+    fl.type="lowpass";fl.frequency.value=lp||5000;
+    g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+Math.min(.04,d*.2));g.gain.exponentialRampToValueAtTime(.0001,s+d);
+    o.connect(fl);fl.connect(g);g.connect(c.destination);
+    if(am){var l=c.createOscillator(),lg=c.createGain();l.frequency.value=am;lg.gain.setValueAtTime(v*.7,s);lg.gain.linearRampToValueAtTime(0,s+d);l.connect(lg);lg.connect(g.gain);l.start(s);l.stop(s+d+.05)}
+    if(vib){var vo=c.createOscillator(),vg=c.createGain();vo.frequency.value=vib[0];vg.gain.value=vib[1];vo.connect(vg);vg.connect(o.frequency);vo.start(s);vo.stop(s+d+.05)}
+    o.start(s);o.stop(s+d+.05)}
+  function N(t,d,v,f,q){
+    var n=Math.max(64,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0),i;for(i=0;i<n;i++)a[i]=Math.random()*2-1;
+    var s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(),st=t0+t;s.buffer=b;fl.type="bandpass";fl.frequency.value=f;fl.Q.value=q||1;
+    g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(v,st+d*.15);g.gain.exponentialRampToValueAtTime(.0001,st+d);
+    s.connect(fl);fl.connect(g);g.connect(c.destination);s.start(st);s.stop(st+d+.02)}
+  return {T:T,N:N}}
+var PSND=(function(){
+  function meow(E,t,s){s=s||1;t=t||0;E.T("triangle",480*s,880*s,t,.16,.1,3500,0,[6,12]);E.T("triangle",880*s,540*s,t+.16,.3,.1,3500,0,[6,14])}
+  function bark(E,t,s){s=s||1;t=t||0;E.T("sawtooth",420*s,190*s,t,.12,.12,1800);E.N(t,.08,.07,1500,.7)}
+  function squeak(E,t,s){s=s||1;t=t||0;E.T("sine",1900*s,2800*s,t,.09,.09,7000)}
+  function roar(E,s){s=s||1;E.T("sawtooth",170*s,65*s,0,.7,.14,900,38);E.T("square",85*s,45*s,0,.7,.07,400,30);E.N(0,.6,.06,900,.6)}
+  function honk(E,t,s){s=s||1;t=t||0;E.T("square",440*s,360*s,t,.2,.08,1300);E.T("sawtooth",880*s,720*s,t,.2,.03,1800)}
+  function chirps(E,f,n,gap){var i;for(i=0;i<n;i++)E.T("sine",f+i*120,f*1.45+i*120,i*gap,.08,.08,6000)}
+  function ticks(E,f,n,gap,v){var i;for(i=0;i<n;i++)E.N(i*gap,.04,v||.08,f,2)}
+  return {
+  cat:{talk:function(E){meow(E)},joy:function(E){chirps(E,1100,3,.1)},excited:function(E){chirps(E,1200,2,.09);meow(E,.3,1.15)},love:function(E){E.T("sawtooth",70,60,0,1.1,.09,400,24)},angry:function(E){E.N(0,.6,.12,5500,.8);E.N(.05,.5,.05,3000,1)},sad:function(E){E.T("triangle",760,380,0,.7,.1,2500,0,[5,16])},sleepy:function(E){E.T("sawtooth",65,58,0,.8,.05,300,20)},surprise:function(E){E.T("triangle",900,1250,0,.12,.1,4000)},hungry:function(E){meow(E,0,.9);meow(E,.6,.95)}},
+  tux:{talk:function(E){bark(E)},joy:function(E){bark(E,0,1.1);bark(E,.18,1.15)},excited:function(E){bark(E,0,1.1);bark(E,.15,1.15);bark(E,.3,1.2)},love:function(E){E.T("sine",500,760,0,.25,.09,3000,0,[5,10]);E.T("sine",760,520,.25,.3,.09,3000,0,[5,10])},angry:function(E){E.T("sawtooth",95,80,0,.8,.12,500,32);E.N(0,.7,.05,300,.8)},sad:function(E){E.T("sine",800,420,0,.8,.1,2500,0,[6,14])},sleepy:function(E){E.N(0,.5,.05,400,.6);E.T("sine",300,220,.3,.5,.04,700)},surprise:function(E){E.T("square",600,1100,0,.1,.09,3000)},hungry:function(E){E.T("sine",700,500,0,.3,.08,2500,0,[6,12]);bark(E,.4,.95)}},
+  panda:{talk:function(E){E.T("sine",240,210,0,.35,.14,900,0,[5,8])},joy:function(E){E.T("sine",220,300,0,.25,.14,900);E.T("sine",300,260,.28,.3,.14,900)},excited:function(E){E.T("sine",700,1100,0,.2,.1,3000,0,[10,40]);E.T("sine",760,1200,.25,.2,.1,3000,0,[10,40])},love:function(E){E.T("sine",330,380,0,.5,.1,1000,0,[4,6])},angry:function(E){E.T("sawtooth",120,80,0,.35,.12,600,18);E.T("sawtooth",120,80,.45,.35,.12,600,18)},sad:function(E){E.T("sine",300,200,0,.7,.1,800,0,[5,10])},sleepy:function(E){E.N(0,.7,.08,200,.5);E.N(.9,.7,.08,200,.5)},surprise:function(E){E.T("sine",500,900,0,.12,.1,3000)},hungry:function(E){ticks(E,1000,4,.12,.1);E.T("sine",240,210,.5,.3,.1,900)}},
+  ham:{talk:function(E){squeak(E)},joy:function(E){squeak(E);squeak(E,.14,1.1)},excited:function(E){var i;for(i=0;i<6;i++)squeak(E,i*.07,1+i*.04)},love:function(E){E.T("sine",1500,1700,0,.4,.07,6000,0,[14,60])},angry:function(E){ticks(E,3500,6,.05,.1);E.T("sine",1800,1400,.3,.15,.07,4000)},sad:function(E){E.T("sine",2200,1200,0,.6,.08,5000,0,[8,40])},sleepy:function(E){E.T("sine",900,700,0,.5,.04,2000)},surprise:function(E){squeak(E,0,1.25);squeak(E,.1,1.4)},hungry:function(E){ticks(E,2500,7,.06,.09)}},
+  dra:{talk:function(E){E.T("sawtooth",110,90,0,.4,.1,500,22)},joy:function(E){E.T("sine",700,1300,0,.12,.09,4000,0,[20,50]);E.T("sine",800,1400,.16,.12,.09,4000,0,[20,50])},excited:function(E){roar(E,1.5);E.T("sine",800,1400,.7,.12,.09,4000,0,[20,50])},love:function(E){E.T("sawtooth",60,55,0,1,.08,300,16)},angry:function(E){roar(E,1)},sad:function(E){E.T("sine",520,300,0,.7,.09,1500,0,[6,12])},sleepy:function(E){E.T("sawtooth",50,45,0,.9,.06,250,6)},surprise:function(E){E.N(0,.18,.1,1200,.7);E.T("square",200,140,0,.1,.06,900)},hungry:function(E){E.T("sawtooth",70,45,0,.6,.08,300,11);E.N(.7,.4,.06,700,.4)}},
+  pen:{talk:function(E){honk(E)},joy:function(E){honk(E,0,1.15);honk(E,.26,1.25)},excited:function(E){chirps(E,1400,4,.09);honk(E,.45,1.2)},love:function(E){E.T("sine",600,520,0,.5,.08,1500,0,[6,10])},angry:function(E){E.T("sawtooth",700,420,0,.3,.11,2500,28);E.T("sawtooth",700,420,.4,.3,.11,2500,28)},sad:function(E){E.T("square",380,240,0,.7,.07,900,0,[5,8])},sleepy:function(E){E.N(0,.6,.04,500,.5)},surprise:function(E){E.T("square",500,900,0,.12,.09,2500)},hungry:function(E){honk(E,0,.9);chirps(E,1500,2,.1)}}}})();
+function pSndFor(f){
+  if(!pcVoiceOn())return;
+  var n=Date.now();if(n-PSNDT<900)return;PSNDT=n;
+  try{var E=psEng();if(!E)return;var s=PSND[PETK]||PSND.cat,c=PSC[f]||f;(s[c]||s.talk)(E)}catch(e){}}
 function pcVoiceInit(){
-  if(pcWebTts()){pcVoices();try{speechSynthesis.addEventListener("voiceschanged",pcVoices)}catch(e){}}
   var t=$("pvTg");if(!t)return;
   function paint(){var on=pcVoiceOn()&&pcVoiceOk();t.classList.toggle("on",on);t.setAttribute("aria-checked",on?"true":"false")}
   paint();
-  t.onclick=function(){if(!pcVoiceOk()){toast("Voice needs the Pocketly app or a browser with speech");return}var v=!pcVoiceOn();try{localStorage.setItem("pk_petvoice",v?"1":"0")}catch(e){}if(!v)pcHush();paint();toast(v?"Pet voice on":"Pet voice off");if(v)pcSayText(PETK==="panda"?"Hi! I am Bao.":PETK==="tux"?"Hi! I am Domino.":"Hi! I am Mochi.")}}
+  t.onclick=function(){if(!pcVoiceOk()){toast("Sounds are not supported on this device");return}var v=!pcVoiceOn();try{localStorage.setItem("pk_petvoice",v?"1":"0")}catch(e){}paint();toast(v?"Pet sounds on":"Pet sounds off");if(v){PSNDT=0;pSndFor("joy")}}}
 
 var PTP={cat:"You are Mochi, a smart, graceful cream cat with a little sass. You are warm, caring and gently teasing. Say meow only very rarely.",
 panda:"You are Bao, a cozy baby panda who loves food and bamboo. You are sleepy, sweet, funny and kind, but honest. Mention bamboo or snacks only sometimes.",
@@ -3776,22 +3811,6 @@ function ptRun(v,why){
     PT.seen[v]={sig:sig,at:Date.now()};ptSay(r,v,tok,0)}
   var p;try{p=nGem(ptPrompt(snap),false)}catch(e){fin(e);return}
   p.then(function(t){fin(null,t)},function(e){fin(e||new Error("ai"))})}
-var PSX=null;
-function ptSound(){
-  try{
-    if(!pcVoiceOn())return 0;
-    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return 0;
-    PSX=PSX||new AC();if(PSX.state==="suspended")PSX.resume();
-    var c=PSX,t=c.currentTime+.02,k=PETK;
-    function tone(type,f0,f1,t0,d,v,lp){var o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d);fl.type="lowpass";fl.frequency.value=lp||6000;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+d*.15);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.02)}
-    if(k==="cat"){tone("triangle",520,900,t,.18,.1,3000);tone("triangle",900,560,t+.18,.28,.1,3000)}
-    else if(k==="panda"){tone("sine",230,200,t,.4,.14,900)}
-    else if(k==="tux"){tone("sawtooth",360,190,t,.11,.12,1400);tone("sawtooth",380,200,t+.17,.13,.12,1400)}
-    else if(k==="ham"){tone("sine",1900,2700,t,.09,.09);tone("sine",2000,2900,t+.13,.09,.09)}
-    else if(k==="dra"){tone("sawtooth",120,70,t,.5,.14,500);tone("square",60,45,t,.5,.07,300)}
-    else if(k==="pen"){tone("square",430,360,t,.15,.08,1200);tone("square",450,380,t+.2,.15,.08,1200)}
-    return 650
-  }catch(e){return 0}}
 function ptSay(r,v,tok,n){
   if(tok!==PT.tok||v!==curView||!petFly||petGone||document.hidden)return;
   if(petBusy||purring){if(n<14)setTimeout(function(){ptSay(r,v,tok,n+1)},700);return}
@@ -3800,8 +3819,8 @@ function ptSay(r,v,tok,n){
   var dur=Math.max(3400,Math.min(10000,r.t.length*72)),f=FEEL[r.m]?r.m:"happy";
   pFeel(f);
   pTo(function(){var pe=$("pet");if(pe)pe.classList.add("f-talking");pSay(r.t,dur,true)},300);
-  var dl=ptSound();setTimeout(function(){if(tok===PT.tok)pcSayText(r.t)},dl);
-  pTo(function(){pEnd()},dur+dl+700)}
+  pSndFor(f);
+  pTo(function(){pEnd()},dur+700)}
 window.__pt={snap:ptSnap,prompt:function(){return ptPrompt(ptSnap())},run:ptRun,parse:ptParse};
 
 var tdTimer=0,tdIdx=0,tdList=[];
@@ -3839,7 +3858,7 @@ function renderHub(ev){
       setTimeout(function(){tdIdx=(tdIdx+1)%tdList.length;paintTd(tdList[tdIdx]);bx.classList.remove("out")},320)},4000);
     tb.onclick=function(){calSel=todayStr();var q=calSel.split("-");calView=new Date(+q[0],+q[1]-1,1);show("cal");renderCal()};
   }
-  var soon=up.slice(0,2);$("hubEvBox").classList.toggle("hide",!soon.length);
+  var soon=up.slice(0,3);$("hubEvBox").classList.toggle("hide",!soon.length);
   var l=$("hubSoon");l.innerHTML="";soon.forEach(function(e,i){l.appendChild(evRow(e,i,function(x){calSel=x.date;var p=x.date.split("-");calView=new Date(+p[0],+p[1]-1,1);show("cal");renderCal()}))});
   pushWidget(tAll,tSt);
 }
@@ -4520,7 +4539,7 @@ function renderSettings(){
   renderPets();
   var s=$("hubSetSub");if(s)s.textContent=(CFG_OK&&user&&user.email)?user.email:"Account, theme, reminders";
 }
-var WHATS=["Six baby pets: Mochi (cat), Bao (pixel panda), Domino (puppy) and new Nibble the hamster, Ember the dragon and Pebble the penguin. Pets talk about your money, tasks and exams in their own voice and sound. Settings: Pet talks and Pet voice."];
+var WHATS=["The pet now lives in a home spot on the hub and roams the whole screen. No voice any more, only pet sounds. The hub shows 3 upcoming events with fixed card sizes."];
 document.querySelectorAll("#themeSeg button").forEach(function(b){b.onclick=function(){themePref=b.dataset.t;try{localStorage.setItem("khoroch_theme",themePref)}catch(e){}applyTheme();renderSettings()}});
 try{if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(themePref==="auto")applyTheme()})}catch(e){}
 /* ================= NOTES MODULE ================= */
@@ -5378,7 +5397,7 @@ window.__pkUpdNotify=function(tag,body){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.30.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.31.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
@@ -5503,7 +5522,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&!isNativ
 }else if(!isNative()){badge("Browser mode","")}else{apkBoot()}
 
 /* ---- what's new popup: first 2 opens after an update ---- */
-var WN=[["sparkle","3 new baby pets","Meet Nibble the hamster, Ember the dragon and Pebble the penguin. Domino is now a puppy, and every pet has its own voice and sound. Pick one in Settings."],["sparkle","Talking pet","The pet checks your page, spending, tasks and exams, then tells you what it thinks, out loud or in the bubble."],["image","Note backgrounds","Open a note, tap the three dots, then Background. 26 papers, colours and patterns, plus richer templates."],["lock","Easier PIN","Private space and locked notes open as soon as you enter 4 digits. New note types now have icons."],["grid","New widgets","11 calendar and task widgets. Open Settings, Widgets to add them to your home screen."],["fileText","Notes, upgraded","Search page, a PIN-locked private space, subject-first new notes, a photo gallery and a glowing toolbar. Summaries now prepare themselves when you are online."],["star","Fresh looks","Golden today in the calendar, redrawn Mochi, Bao and Domino, better sound pickers and widgets."]];
+var WN=[["sparkle","Pet home and roaming","Your pet has a home spot on the hub and walks around the whole screen. Hold on, tap it too much and it hides."],["sparkle","Pet sounds","No voice any more. Every pet has its own sounds for happy, angry, sleepy and more. Settings, Pet sounds."],["calendar","3 upcoming events","The hub now shows 3 upcoming events, with tidier fixed-size cards."],["sparkle","Talking pet","The pet checks your page, spending, tasks and exams, then tells you what it thinks in the bubble, with its own sounds."],["image","Note backgrounds","Open a note, tap the three dots, then Background. 26 papers, colours and patterns, plus richer templates."],["lock","Easier PIN","Private space and locked notes open as soon as you enter 4 digits. New note types now have icons."],["grid","New widgets","11 calendar and task widgets. Open Settings, Widgets to add them to your home screen."],["fileText","Notes, upgraded","Search page, a PIN-locked private space, subject-first new notes, a photo gallery and a glowing toolbar. Summaries now prepare themselves when you are online."],["star","Fresh looks","Golden today in the calendar, redrawn Mochi, Bao and Domino, better sound pickers and widgets."]];
 function wnClose(){var b=$("wnBg");if(b)b.classList.remove("show")}
 function wnMaybe(tries){
   var c=0,v="";try{v=localStorage.getItem("pk_wnv")||"";c=parseInt(localStorage.getItem("pk_wnc"),10)||0}catch(e){}
