@@ -1,6 +1,6 @@
 {
   "name": "pocketly",
-  "version": "3.31.2",
+  "version": "3.32.0",
   "private": true,
   "dependencies": {
     "@capacitor/android": "^6.1.0",
