@@ -1862,8 +1862,8 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 .k-panda .pet .kp:not(.pp):not(.pear) ellipse{fill:url(#pK)}
 .k-cat .pet .pch,.k-tux .pet .pch{opacity:.6}
 /* LOCK-SHA256: 0 */
-/* LOCK-SHA256: 3d66df789f20cb57734ddb19c570b20fb7556ef85a6b6342fa6177262ad94b45 */
-/* ===== LOCKED:HUB-LAYOUT v2 (owner, 25 Dec 2026). Do not edit until the owner says "unlock hub". ===== */
+/* LOCK-SHA256: e551123f6148d59556b5ecb52918b44189b4c4e2dc817a0f734884b4536f57b7 */
+/* ===== LOCKED:HUB-LAYOUT v3 (owner, 25 Dec 2026). Do not edit until the owner says "unlock hub". ===== */
 #v-hub .petzone{flex:none!important;height:135px!important;min-height:135px!important;max-height:135px!important;margin:0!important}
 #v-hub .hgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:90px!important;gap:8px!important;margin:0 0 8px!important}
 #v-hub .spc.sq{width:auto!important;min-width:0!important;height:90px!important;min-height:90px!important;max-height:90px!important;padding:12px 16px!important;gap:0!important;border-radius:26px!important;box-sizing:border-box!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
@@ -1874,8 +1874,9 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 #v-hub .spc.sq .go{width:22px!important;height:22px!important;margin-left:auto!important;flex:none!important}
 #v-hub .spc.sq .xnote{height:34px!important;margin:0!important;overflow:hidden!important;font-size:12px!important;line-height:17px!important}
 #v-hub .spc.sq .xnote b,#v-hub .spc.sq .xnote i{font-size:12px!important;line-height:17px!important;margin:0!important;display:inline!important}
-#v-hub .hrow{display:flex!important;gap:10px!important;margin:0 0 4px!important;height:136px!important;align-items:stretch!important}
-#v-hub .hc2{height:136px!important;min-height:0!important;max-height:136px!important;padding:14px 16px!important;gap:0!important;border-radius:24px!important;box-sizing:border-box!important;justify-content:space-between!important}
+#v-hub .hrow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:136px!important;gap:8px!important;margin:0 0 4px!important;height:136px!important;align-items:stretch!important}
+#v-hub .hrow .hc2{width:auto!important;min-width:0!important;flex:none!important;height:136px!important;min-height:136px!important;max-height:136px!important;padding:14px 16px!important;gap:0!important;border-radius:24px!important;box-sizing:border-box!important;justify-content:space-between!important;overflow:hidden!important}
+#v-hub .hrow:has(.hc2.hide) .hc2:not(.hide){grid-column:1/-1!important}
 #v-hub #hubEvBox .hh2{margin-top:4px!important}
 #v-hub #hubSoon .ev{height:64px!important;min-height:64px!important;max-height:64px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}
 #v-hub #hubSoon .ev .ci{width:40px!important;height:40px!important}
@@ -5401,7 +5402,7 @@ window.__pkUpdNotify=function(tag,body){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.31.1",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.31.2",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
