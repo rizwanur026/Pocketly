@@ -1862,12 +1862,12 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 .k-panda .pet .kp:not(.pp):not(.pear) ellipse{fill:url(#pK)}
 .k-cat .pet .pch,.k-tux .pet .pch{opacity:.6}
 /* LOCK-SHA256: 0 */
-/* LOCK-SHA256: 0a0b213492b4a74f60bee91a44b5c0279a286687122d7ee2b13efdfe8b5e9df2 */
-/* ===== LOCKED:HUB-LAYOUT v4 (owner, 26 Dec 2026). One screen, no scroll. Do not edit until the owner says "unlock hub". ===== */
+/* LOCK-SHA256: 1cadbdbd20d0462ba2583f778b70032234fda46806ed4d0d3b567dfbba324625 */
+/* ===== LOCKED:HUB-LAYOUT v5 (owner, 26 Dec 2026). One screen, no scroll. Do not edit until the owner says "unlock hub". ===== */
 html:has(#v-hub:not(.hide)),body:has(#v-hub:not(.hide)){overflow:hidden!important;height:100dvh!important}
-#app:has(#v-hub:not(.hide)){min-height:0!important;height:100dvh!important;box-sizing:border-box!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;overflow:hidden!important}
-#v-hub:not(.hide){--u:clamp(.94px,calc((100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/806),1.15px);--ch:calc(var(--u)*90);--rh:calc(var(--u)*136);--eh:calc(var(--u)*62);--g:calc(var(--u)*8);height:100%!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
-#v-hub::-webkit-scrollbar{display:none}
+#app:has(#v-hub:not(.hide)){min-height:0!important;height:100dvh!important;box-sizing:border-box!important;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
+#v-hub:not(.hide){--u:clamp(.94px,calc((100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/806),1.15px);--ch:calc(var(--u)*90);--rh:calc(var(--u)*136);--eh:calc(var(--u)*62);--g:calc(var(--u)*8);height:100%!important;min-height:0!important;overflow:visible!important}
+#app:has(#v-hub:not(.hide))::-webkit-scrollbar{display:none}
 #v-hub .hubtop{flex:none!important}
 #v-hub .petzone{flex:1 1 0!important;height:auto!important;min-height:calc(var(--u)*84)!important;max-height:none!important;margin:0!important}
 #v-hub .hgrid{flex:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:var(--ch)!important;gap:var(--g)!important;margin:0 0 var(--g)!important}
@@ -5414,7 +5414,7 @@ window.__pkUpdNotify=function(tag,body){
 })();
 
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
-var APP_VERSION="3.32.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.32.1",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
