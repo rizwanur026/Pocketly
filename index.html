@@ -1686,6 +1686,8 @@ body[data-sp="cal"] .sheet-bg{--ink:linear-gradient(160deg,#53358f,#34216b 62%,#
 .qzo{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
 .qzo.ok{border-color:#2e9e5b;background:rgba(46,158,91,.18)}.qzo.bad{border-color:#d24848;background:rgba(210,72,72,.18)}
 .qzu{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:14px;padding:6px 14px;font-size:13px}
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],[contenteditable="true"] *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
 /* ---- baby shape ---- */
 /* ---- kind switches ---- */
 /* LOCK-SHA256: 0 */
@@ -1933,7 +1935,7 @@ html:has(#v-hub:not(.hide)),body:has(#v-hub:not(.hide)){overflow:hidden!importan
     <div class="card">
       <div class="rail" id="bgMonths"></div>
       <label>Budget (<span class="cur">৳</span>)</label>
-      <input id="bgInput" type="number" inputmode="decimal" placeholder="6500">
+      <input id="bgInput" type="number" inputmode="decimal" placeholder="2000">
       <div class="hintx" id="bgHint">This budget is only for the month you pick. Every month needs its own budget.</div>
       <button class="btn" id="bgSave">Save budget</button>
     </div>
@@ -2224,11 +2226,22 @@ var P={
 function ic(n,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||P.Other)+'</svg>'}
 function paintIcons(){document.querySelectorAll("[data-ic]").forEach(function(el){
   var n=el.getAttribute("data-ic"),s=n==="plus"?26:(el.parentNode.className==="pill"?18:21);el.innerHTML=ic(n,s)})}
+P.washer='<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="14" r="4.5"/><path d="M8 6.5h.01M11 6.5h.01"/>';
+P.donate='<path d="M12 11s-4-2.4-4-5a2.2 2.2 0 0 1 4-1.3A2.2 2.2 0 0 1 16 6c0 2.6-4 5-4 5z"/><path d="M3 15h4l4 2h3a1.5 1.5 0 0 1 0 3h-4M14 18l5-2a1.5 1.5 0 0 1 1.5 2.5L15 22H7l-4-1"/>';
+P.shirt='<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>';
+P.ball='<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l5-1M14.500 15.500 17 20M9.500 15.500 7 20M8 11l-5-1"/>';
+P.plane='<path d="M21 4 3 11l7 3 3 7z M10 14l5-5"/>';
+P.cake='<path d="M4 21V12h16v9zM4 16c2 2 4-2 8 0s6-2 8 0M12 12V8M12 5h.01"/>';
+P.leaf='<path d="M5 19C4 9 11 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>';
+P.umbrella='<path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/>';
+var ICW_N=[[/haircut|salon|barber|parlou?r/,"scissors",20],[/laundry|dhobi/,"washer",195],[/donat|charity|zakat|sadaka|fitra/,"donate",145],[/shirt|cloth|dress|pant|panjabi|saree/,"shirt",265],[/football|cricket|sport|tournament/,"ball",130],[/flight|travel|trip|tour/,"plane",205],[/birthday|cake/,"cake",330]];
+function regIcons(){if(!store)return;var m=mat("meta").aicons;if(!m)return;Object.keys(m).forEach(function(k){if(/^ai_/.test(k)&&okPath(m[k]))P[k]='<path d="'+m[k]+'"/>'})}
+function okPath(d){return typeof d==="string"&&d.length<900&&/^[Mm][MmLlHhVvCcSsQqTtAaZz0-9 ,.\-]+$/.test(d)}
 var ICW_X=[[/\b(bus|rickshaw|cng|auto|uber|pathao|taxi|metro|train|ferry|fare|ride|bike|launch)\b/,"bus",215],[/\b(tea|coffee|cha|juice|drink|milk|shake|lassi|water)\b/,"cup",25],[/lunch|dinner|breakfast|snack|food|rice|biryani|burger|pizza|fruit|meal|canteen|cafe|restaurant|fuchka|chips|bread|egg|chicken|khichuri|noodles|sandwich/,"utensils",35],[/medicine|doctor|pharmacy|clinic|hospital|vitamin|pill|dentist|checkup|test fee/,"pill",5],[/movie|cinema|netflix|film|youtube|spotify|subscription|concert|outing/,"film",310],[/game|gaming|pubg|steam|\bff\b|ludo/,"gamepad",300],[/recharge|data pack|internet|wifi|\bsim\b|broadband|\bgp\b|robi|banglalink|airtel|mobile/,"wifi",175],[/book|notebook|pencil|\bpen\b|stationery|print|photocopy|xerox|guide|exam fee|marker/,"book",265],[/electric|current bill|power|gas bill|utility/,"bolt",50],[/rent|house|room|flat|hostel|mess/,"home",345],[/gift|donat|zakat|charity|eid|birthday|present/,"gift",350],[/haircut|salon|barber|laundry|soap|shampoo|dhobi/,"scissors",20],[/shop|market|grocer|cloth|shirt|shoe|bag|bazar|dress|pant/,"bag",150],[/fuel|petrol|octane|parking|toll/,"car",205],[/lend|loan|borrow|gave|owe|repay/,"Lend",150]];
 var ICW_E=[[/exam|final|mid|quiz|\bct\d?\b|test|viva/,"fileText",355],[/assign|project|submit|presentation|homework|deadline/,"clip",215],[/lab|report|experiment|practical/,"flask",175],[/class|lecture|tutorial|course|batch/,"cap",150],[/fee|payment|tuition|bill|scholarship|form fill/,"wallet",35],[/birthday|party|wedding|eid|gift|festival|puja/,"gift",350],[/trip|tour|travel|flight|journey|picnic|bus|train/,"bus",215],[/doctor|dentist|hospital|checkup|vaccine/,"pill",5],[/meet|call|interview|appointment|seminar|workshop/,"phone",205],[/goal|revise|syllabus|study|read|notes|chapter/,"book",265]];
 function autoIcon(txt,dom){var l=(txt||"").toLowerCase().trim();if(!l)return null;
   var C=ctags();for(var q=0;q<C.length;q++)if((" "+l+" ").indexOf(" "+C[q].n.toLowerCase()+" ")>=0)return [C[q].i,C[q].h];
-  var L=(dom==="e"?ICW_E:ICW_X).concat(typeof TKW!=="undefined"?TKW:[]);
+  var L=(dom==="e"?ICW_E:ICW_N.concat(ICW_X)).concat(typeof TKW!=="undefined"?TKW:[]);
   for(var i=0;i<L.length;i++)if(L[i][0].test(l))return [L[i][1],L[i][2]];return null}
 function tone(el,cat){el.style.setProperty("--h",HUE[cat]!=null?HUE[cat]:215);el.style.setProperty("--s",(SAT[cat]!=null?SAT[cat]:70)+"%")}
 
@@ -2289,8 +2302,9 @@ function mat(c){var r=store.remote[c],ops=store.ops,n=ops.length,l=ops[n-1],k=ma
   ops.forEach(function(o){if(o.c===c){if(o.del)delete m[o.id];else m[o.id]=o.d}});
   matC[c]={s:store,r:r,n:n,l:l,m:m};return m}
 function list(c){var m=mat(c);return Object.keys(m).map(function(k){var o=Object.assign({},m[k]);o.id=k;return o})}
+function monthShort(d){return d.toLocaleString("en-US",d.getFullYear()===now0().getFullYear()?{month:"short"}:{month:"short",year:"numeric"})}
 function cfgFor(M,key){
-  var o=M[key];return {budget:o?(+o.budget||+o.income||0):0,mod:o&&o.mod||0};
+  var o=M[key];return {budget:o&&(+o.budget||+o.income)||2000,mod:o&&o.mod||0};
 }
 
 /* ---------- cloud sync (Firebase, hidden + automatic) ---------- */
@@ -2545,7 +2559,7 @@ function purgeSavings(){
 function render(){
   if(!store)return;
   try{nHook()}catch(e){}
-  purgeSavings();purgeOld();
+  regIcons();purgeSavings();purgeOld();
   var E=list("expenses"),M=mat("months");
   var key=mkey(view),cfg=cfgFor(M,key);
   var list0=E.filter(function(e){return e.date.slice(0,7)===key}).sort(byNew);
@@ -2554,7 +2568,7 @@ function render(){
   var now=now0(),isCur=mkey(now)===key;
   $("prev").style.opacity=mkey(view)<=START?".3":"1";
   var first=(user&&user.name?user.name.split(" ")[0]:"");
-  $("monthLabel").textContent=view.toLocaleString("en-US",{month:"short",year:"numeric"});
+  $("monthLabel").textContent=monthShort(view);
   $("left").textContent=money(bud-spent-savM);
   $("heroInc").innerHTML="Spent <b>"+money(spent)+"</b>";
   $("heroSpent").innerHTML=bud>0?"<b>"+Math.round((spent+Math.max(0,savM))/bud*100)+"%</b> used":"";
@@ -2591,7 +2605,7 @@ function monthList(){var out=[],n=now0();for(var i=0;i<12;i++){var d=new Date(n.
 function monthName(d){return d.toLocaleString("en-US",{month:"long",year:"numeric"})}
 function renderBudget(E,bud,key,spent,savM){
   var M=mat("months"),ml=monthList(),left=bud-spent;
-  $("bgMonth").textContent=view.toLocaleString("en-US",{month:"long",year:"numeric"});
+  $("bgMonth").textContent=view.toLocaleString("en-US",{month:"long"});
   $("bgLeft").textContent=money(left);
   $("bgBar").style.width=(bud>0?Math.min(100,spent/bud*100):0)+"%";
   $("bgUsed").innerHTML="Spent <b>"+money(spent)+"</b>";
@@ -2603,12 +2617,12 @@ function renderBudget(E,bud,key,spent,savM){
     b.textContent=m.d.toLocaleString("en-US",{month:"short"})+(m.d.getMonth()===0||m===ml[0]?" "+m.d.getFullYear():"");
     b.onclick=function(){bgKey=m.k;$("bgInput").value="";renderBudget(E,bud,key,spent,savM)};rail.appendChild(b);
   });
-  var cur=M[bgKey]&&+M[bgKey].budget||0;
+  var cur=cfgFor(M,bgKey).budget;
   var md=ml.filter(function(m){return m.k===bgKey})[0].d;
   $("bgEditT").textContent=(cur?"Change budget":"Set budget")+" · "+md.toLocaleString("en-US",{month:"long"});
   $("bgSave").textContent=cur?"Update budget":"Save budget";
   if(document.activeElement!==$("bgInput")&&!$("bgInput").value)$("bgInput").value=cur||"";
-  $("bgHint").textContent=bgKey===ml[0].k?"This budget is only for "+md.toLocaleString("en-US",{month:"long"})+". Next month needs its own budget.":"You can plan ahead for up to 12 months.";
+  $("bgHint").textContent="Every month starts at "+money(2000)+". Change it here for any month.";
   var hist=Object.keys(M).filter(function(k){return +M[k].budget>0}).sort().reverse(),hb=$("bgHist");hb.innerHTML="";
   if(!hist.length){hb.innerHTML='<div class="empty">No budgets yet.</div>';return}
   hist.forEach(function(k,i){
@@ -2616,7 +2630,7 @@ function renderBudget(E,bud,key,spent,savM){
     var o=M[k],row=document.createElement("div");row.className="item";row.style.animationDelay=Math.min(i,8)*30+"ms";row.style.cursor="pointer";
     var dot=document.createElement("div");dot.className="ci";dot.style.setProperty("--h",k===mkey(now0())?42:215);dot.innerHTML=ic("calendar",20);
     var t=document.createElement("div");t.className="t";var b=document.createElement("b");b.textContent=monthName(d);
-    var sub=document.createElement("span");sub.textContent="Spent "+money(sp)+(o.mod?" · edited "+new Date(o.mod).getDate()+" "+new Date(o.mod).toLocaleString("en-US",{month:"short"}):"");
+    var sub=document.createElement("span");sub.textContent="Spent "+money(sp);
     t.appendChild(b);t.appendChild(sub);
     var a=document.createElement("div");a.className="a";a.textContent=money(+o.budget);
     row.appendChild(dot);row.appendChild(t);row.appendChild(a);
@@ -2709,7 +2723,7 @@ function mrShift(n){var k=mrKey||mrDefault(),p=k.split("-"),d=new Date(+p[0],+p[
 function renderMonthReport(){
   var box=$("mrCard");if(!box||!store)return;
   var k=mrKey||mrDefault(),p=k.split("-"),d0=new Date(+p[0],+p[1]-1,1),nowk=mkey(now0()),isCur=k===nowk;
-  $("mrMon").textContent=d0.toLocaleString("en-US",{month:"short",year:"numeric"});
+  $("mrMon").textContent=monthShort(d0);
   $("mrPrev").style.opacity=k<=START?".3":"1";$("mrNext").style.opacity=k>=nowk?".3":"1";
   var ALL=list("expenses"),E=ALL.filter(function(e){return e.date.slice(0,7)===k}),M=mat("months"),bud=cfgFor(M,k).budget,spent=sum(E);
   var dim=new Date(+p[0],+p[1],0).getDate(),dd=isCur?now0().getDate():dim,left=bud-spent,pct=bud>0?Math.round(spent/bud*100):0;
@@ -3011,7 +3025,7 @@ if(!calFlowT)calFlowT=setInterval(calFlowTick,4000);
 function renderGrid(ev){
   try{pushCal()}catch(e){}
   var y=calView.getFullYear(),m=calView.getMonth(),g=$("cgrid"),dw=$("dow");
-  $("calMonthLabel").textContent=calView.toLocaleString("en-US",{month:"short",year:"numeric"});
+  $("calMonthLabel").textContent=monthShort(calView);
   $("cMon").textContent=calView.toLocaleString("en-US",{month:"long"});$("cYr").textContent=y;
   var mk=y+"-"+pad(m+1),inM=ev.filter(function(e){return e.date.slice(0,7)===mk});
   $("cCount").textContent=inM.length?inM.length+(inM.length===1?" event":" events"):"No events";
@@ -4803,16 +4817,19 @@ window.__pkUpdNotify=function(tag,body){
 setTimeout(function(){if(remOn()&&notifAvail())ensureNotif().then(function(){syncNotifs(true);syncTaskRem()});else syncTaskRem()},3000);
 
 /* ---------- custom tags, event card, quiz notes ---------- */
-function ctags(g){if(!store)return [];var m=mat("meta").ctags,a=m&&m.list||[];return g?a.filter(function(c){return c.g===g}):a}
+function ctags(g){if(!store)return [];regIcons();var m=mat("meta").ctags,a=m&&m.list||[];return g?a.filter(function(c){return c.g===g}):a}
 function pickIcon(name,cb){
   var a=autoIcon(name,"x"),done=false;
   function fin(i,h){if(done)return;done=true;cb(P[i]?i:"Other",h)}
   if(!navigator.onLine){fin(a?a[0]:"star",a?a[1]:215);return}
   toast("Choosing an icon…");
   setTimeout(function(){fin(a?a[0]:"star",a?a[1]:215)},8000);
-  nGem("Pick the best icon for the tag \""+name+"\" (may be Bangla). Choose only from: "+Object.keys(P).join(", ")+". Reply as: iconName,hue (hue 0-359). Nothing else.",false)
-    .then(function(r){var m=/([A-Za-z0-9_-]+)\s*,\s*(\d{1,3})/.exec(r);if(m&&P[m[1]])fin(m[1],+m[2]%360);else fin(a?a[0]:"star",a?a[1]:215)})
-    .catch(function(){fin(a?a[0]:"star",a?a[1]:215)});
+  function def(){fin(a?a[0]:"star",a?a[1]:215)}
+  nGem("Choose an icon for the tag \""+name+"\" (may be Bangla or Banglish). If one of these clearly shows its meaning, reply only: iconName,hue. Names: "+Object.keys(P).filter(function(k){return !/^ai_/.test(k)}).join(", ")+". Otherwise draw a new simple line icon for a 24x24 viewBox, stroke only, and reply only: draw,hue,SVG path d. Hue is 0-359.",false)
+    .then(function(r){if(done)return;r=r.replace(/[`"]/g,"").trim();var m=/^draw\s*,\s*(\d{1,3})\s*,\s*([^\n]+)/i.exec(r);
+      if(m&&okPath(m[2].trim())){var k="ai_"+Date.now().toString(36),all=Object.assign({},mat("meta").aicons||{});all[k]=m[2].trim();P[k]='<path d="'+all[k]+'"/>';put("meta","aicons",all);fin(k,+m[1]%360);return}
+      m=/([A-Za-z0-9_-]+)\s*,\s*(\d{1,3})/.exec(r);if(m&&P[m[1]])fin(m[1],+m[2]%360);else def()})
+    .catch(def);
 }
 function addTag(g,pick,redraw){
   nAsk("New tag","Tag name","","Add",function(n){pickIcon(n,function(i,h){
@@ -4853,7 +4870,7 @@ function nQzView(){
   }
   draw();
 }
-var APP_VERSION="3.36.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.37.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
