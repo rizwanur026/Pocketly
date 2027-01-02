@@ -4242,15 +4242,17 @@ function nDecoSvg(b,pos){var f={tr:"",tl:"translate(100 0) scale(-1 1)",br:"tran
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400" class="ndx '+pos+'"><g transform="'+f+'">'+b.art+'</g></svg>'}
 
 /* ---- PDF that copies the note exactly as it looks on screen ---- */
-function nPdfNote(onP){
-  var ed=$("neEd"),ti=$("neT"),was=ed.style.display;ed.style.display="";
-  var b=NBGM[NE.doc.bg||"none"]||NBGM.none,vs=getComputedStyle($("v-note"));
+function nPdfNote(onP,opt){
+  opt=opt||{};var real=$("neEd"),ed=real,ti=$("neT"),was=ed.style.display,tmp=null;ed.style.display="";
+  if(opt.html){tmp=document.createElement("div");tmp.className="ned";tmp.innerHTML=opt.html;real.parentNode.insertBefore(tmp,real);real.style.display="none";ed=tmp}
+  function ink(e,col){if(!opt.plain)return col;for(var p=e;p&&p!==ed;p=p.parentNode)if(p.style&&p.style.color||p.getAttribute&&p.getAttribute("color"))return col;return "#1a1a1a"}
+  var b=opt.plain?{c:"#ffffff"}:NBGM[NE.doc.bg||"none"]||NBGM.none,vs=getComputedStyle($("v-note"));
   var er=ed.getBoundingClientRect(),W=1240,H=1754,M=80,k=(W-2*M)/er.width,ops=[];
   function clear(c){return !c||c==="transparent"||/,\s*0\)$/.test(c)}
   function op(t,h,f){ops.push({t:t,b:t+h,f:f})}
   var ts=getComputedStyle(ti),fs=parseFloat(ts.fontSize),tf=ts.fontStyle+" "+ts.fontWeight+" "+fs+"px "+ts.fontFamily,m=document.createElement("canvas").getContext("2d"),y=0,line="";
   m.font=tf;var lines=[];(ti.value||"Untitled").split(/\s+/).forEach(function(w){var t=line?line+" "+w:w;if(line&&m.measureText(t).width>er.width){lines.push(line);line=w}else line=t});lines.push(line);
-  lines.forEach(function(l){var top=y;op(top,fs*1.35,function(c,dy){c.font=tf;c.fillStyle=ts.color;c.textBaseline="middle";c.fillText(l,0,top-dy+fs*.68)});y+=fs*1.35});
+  lines.forEach(function(l){var top=y;op(top,fs*1.35,function(c,dy){c.font=tf;c.fillStyle=opt.plain?"#1a1a1a":ts.color;c.textBaseline="middle";c.fillText(l,0,top-dy+fs*.68)});y+=fs*1.35});
   var ly=y+10;op(ly,4,function(c,dy){c.fillStyle="#b08a3e";c.fillRect(0,ly-dy,72,3)});
   var off=ly+26,body=[];
   function R(r){return {x:r.left-er.left,y:r.top-er.top+off,w:r.width,h:r.height}}
@@ -4258,13 +4260,13 @@ function nPdfNote(onP){
     var s=getComputedStyle(e);if(s.display==="none")return;
     [].forEach.call(e.getClientRects(),function(cr){
       var r=R(cr);if(!r.w||!r.h)return;
-      if(!clear(s.backgroundColor))body.push({t:r.y,b:r.y+r.h,box:1,f:function(c,dy){c.fillStyle=s.backgroundColor;c.fillRect(r.x,r.y-dy,r.w,r.h)}});
+      var bc=s.backgroundColor;if(!clear(bc))body.push({t:r.y,b:r.y+r.h,box:1,f:function(c,dy){c.fillStyle=bc;c.fillRect(r.x,r.y-dy,r.w,r.h)}});
       ["Top","Right","Bottom","Left"].forEach(function(d){var w=parseFloat(s["border"+d+"Width"]),col=s["border"+d+"Color"];if(!w||clear(col)||s["border"+d+"Style"]==="none")return;
         var x=d==="Right"?r.x+r.w-w:r.x,yy=d==="Bottom"?r.y+r.h-w:r.y,ww=d==="Left"||d==="Right"?w:r.w,hh=d==="Top"||d==="Bottom"?w:r.h;
         body.push({t:yy,b:yy+hh,box:1,f:function(c,dy){c.fillStyle=col;c.fillRect(x,yy-dy,ww,hh)}})});
       if(e.tagName==="IMG"&&/^(data|blob):/.test(e.src))body.push({t:r.y,b:r.y+r.h,f:function(c,dy){c.drawImage(e,r.x,r.y-dy,r.w,r.h)}});
-      if(e.tagName==="LI"){var ck=e.parentNode.classList.contains("ck"),ol=e.parentNode.tagName==="OL",n=[].indexOf.call(e.parentNode.children,e)+1,on=e.classList.contains("on"),f=s.fontSize+" "+s.fontFamily,lh=parseFloat(s.lineHeight)||26;
-        body.push({t:r.y,b:r.y+lh,f:function(c,dy){var my=r.y-dy+lh/2;c.fillStyle=s.color;c.strokeStyle="#8a3b5e";c.lineWidth=2;c.font=f;c.textBaseline="middle";
+      if(e.tagName==="LI"){var ck=e.parentNode.classList.contains("ck"),ol=e.parentNode.tagName==="OL",n=[].indexOf.call(e.parentNode.children,e)+1,on=e.classList.contains("on"),f=s.fontSize+" "+s.fontFamily,lc=ink(e,s.color),lh=parseFloat(s.lineHeight)||26;
+        body.push({t:r.y,b:r.y+lh,f:function(c,dy){var my=r.y-dy+lh/2;c.fillStyle=lc;c.strokeStyle="#8a3b5e";c.lineWidth=2;c.font=f;c.textBaseline="middle";
           if(ck){c.strokeRect(r.x+4,my-9,18,18);if(on)c.fillText("✓",r.x+6,my)}else c.fillText(ol?n+".":"•",r.x-(ol?20:14),my)}})}
     })});
   var tw=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),node,rg=document.createRange();
@@ -4275,8 +4277,8 @@ function nPdfNote(onP){
       rg.setStart(node,x.index);rg.setEnd(node,x.index+x[0].length);var parts=[[x[0],rg.getClientRects()[0]]];
       if(rg.getClientRects().length>1){parts=Array.from(new Intl.Segmenter().segment(x[0])).map(function(g){rg.setStart(node,x.index+g.index);rg.setEnd(node,x.index+g.index+g.segment.length);return [g.segment,rg.getClientRects()[0]]})}
       parts.forEach(function(q){if(!q[1])return;(function(txt,r,col,font,u,st){body.push({t:r.y,b:r.y+r.h,f:function(c,dy){c.font=font;c.fillStyle=col;c.textBaseline="middle";c.fillText(txt,r.x,r.y-dy+r.h/2);if(u)c.fillRect(r.x,r.y-dy+r.h*.9,r.w,1.2);if(st)c.fillRect(r.x,r.y-dy+r.h*.52,r.w,1.2)}})})
-        (q[0],R(q[1]),s.color,s.fontStyle+" "+s.fontWeight+" "+s.fontSize+" "+s.fontFamily,under,strike)})}}
-  ed.style.display=was;
+        (q[0],R(q[1]),ink(e,s.color),s.fontStyle+" "+s.fontWeight+" "+s.fontSize+" "+s.fontFamily,under,strike)})}}
+  if(tmp)tmp.remove();real.style.display=was;
   ops=ops.concat(body);
   var ph=(H-2*M)/k,end=Math.max.apply(null,ops.map(function(o){return o.b})),starts=[0];
   while(end>starts[starts.length-1]+ph){var s0=starts[starts.length-1],cut=s0+ph,moved=true;
@@ -4554,11 +4556,27 @@ function nSaveOut(name,mime,bytes){
     if(isNative()){nat("saveFile",{name:name,mime:mime,data:nB64(bytes)}).then(function(r){res("saved:"+((r&&r.path)||"Downloads"))}).catch(fb);return}
     if(window.showSaveFilePicker){window.showSaveFilePicker({suggestedName:name}).then(function(h){return h.createWritable().then(function(w){return w.write(bytes).then(function(){return w.close()})})}).then(function(){res("picked")}).catch(fb);return}
     fb()})}
-function nExportAs(kind){
+function nPdfMenu(){
+  nMenu("PDF",[
+    {t:"With theme",s:"Looks like your note",i:"image",f:function(){nExportAs("pdf")}},
+    {t:"Without theme",s:"White page, black text",i:"fileText",f:function(){nExportAs("pdf",{plain:true})}},
+    {t:"AI designed",s:"AI reorganises it into a clean document",i:"sparkle",f:function(){
+      if(NE.doc.lk){toast("AI export is off for locked notes");return}
+      askConfirm("Send this note to AI?","The note text goes to an online AI service. Don't use this for passwords or seed phrases.","Send",nAiPdf,"sparkle")}}])}
+function nAiPdf(){
+  var text=nH2T($("neEd").innerHTML).trim(),id=NE.id;
+  if(!text){toast("The note is empty");return}
+  if(text.length>12000){toast("Too long for AI export. Split the note first.");return}
+  toast("AI is designing your PDF…");
+  nGem("Rewrite this note as a well organised document. Keep the same language, and keep every fact, name and number unchanged. Add no new facts. Use clear headings, short paragraphs, bullet lists, bold key terms and a table only if the data is tabular. Reply with HTML only, using h2,h3,p,ul,ol,li,b,i,blockquote,table,tr,td.\n\n"+text,false).then(function(r){
+    if(!NE||NE.id!==id)return;
+    var html=nSan(r.replace(/```(html)?/g,"").trim());if(!nH2T(html).trim())throw 0;
+    nExportAs("pdf",{plain:true,html:html})}).catch(function(){toast("AI export failed. Try again.")})}
+function nExportAs(kind,opt){
   if(NE.doc.lk&&!nKey){toast("Unlock the note first");return}
   var base=(NE.doc.t||"note").replace(/[^\wঀ-৿\- ]+/g,"").trim().slice(0,40)||"note",name=base+"."+kind,e=nExportDoc();
   var h=nProg("Creating "+name+" …"),mime={txt:"text/plain",md:"text/markdown",pdf:"application/pdf"}[kind];
-  var job=kind==="pdf"?nPdfNote(function(p){h.set(p)}):Promise.resolve(new TextEncoder().encode(kind==="md"?e.md:e.txt));
+  var job=kind==="pdf"?nPdfNote(function(p){h.set(p)},opt):Promise.resolve(new TextEncoder().encode(kind==="md"?e.md:e.txt));
   job.then(function(b){h.set(95,"Saving "+name+" …");return nSaveOut(name,mime,b)}).then(function(r){
     h.end();setTimeout(function(){toast(r.indexOf("saved:")===0?"Saved to "+r.slice(6):r==="cancel"?"Not saved":r==="chooser"?"Choose where to save":"Saved "+name)},450)})
   .catch(function(){h.end();toast("Could not create the file")})}
@@ -4566,7 +4584,7 @@ function nExport(){
   nMenu("Export",[
     {t:"Text file (.txt)",s:"Plain text",i:"fileText",f:function(){nExportAs("txt")}},
     {t:"Markdown (.md)",s:"Keeps headings and lists",i:"code",f:function(){nExportAs("md")}},
-    {t:"PDF (.pdf)",s:"Ready to print or share",i:"download",f:function(){nExportAs("pdf")}}])}
+    {t:"PDF (.pdf)",s:"Ready to print or share",i:"download",f:nPdfMenu}])}
 
 /* ---- flashcards / quiz ---- */
 function nCards(){
@@ -4983,7 +5001,7 @@ function nQzView(){
   }
   draw();
 }
-var APP_VERSION="3.40.0",swReg=null,pendingSW=null,applying=false;
+var APP_VERSION="3.41.0",swReg=null,pendingSW=null,applying=false;
 $("verTxt").textContent="Version "+APP_VERSION;
 var APK={repo:String(window.UPDATE_REPO||""),build:+window.APP_BUILD||0,latest:null,busy:false,timer:null};
 if(isNative())badge("Up to date","ok");
